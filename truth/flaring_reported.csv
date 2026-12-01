@@ -1,7 +1,0 @@
-operator,scope,year,value,unit,source,notes
-BW Energy,group operated sites,2023,820,mmscf flared,BW Energy Annual Report 2025 environmental metrics,"CHECK scope: may include Golfinho (Brazil), operated from Aug 2023"
-BW Energy,group operated sites,2024,1055,mmscf flared,BW Energy Annual Report 2025 environmental metrics,flaring intensity 79.8 scf/boe
-BW Energy,group operated sites,2025,1146,mmscf flared,BW Energy Annual Report 2025 environmental metrics,flaring intensity 78.0 scf/boe; report says Gabon flaring rose with production
-Maurel & Prom,operated perimeter (Ezanga + Mnazi Bay),2020,119.6,kt CO2e from flaring,M&P URD 2025 climate targets,baseline year; Mnazi Bay is a gas field with negligible flaring so this is ~Ezanga
-Maurel & Prom,operated perimeter (Ezanga + Mnazi Bay),2024,74.2,kt CO2e from flaring,M&P URD 2025 climate targets,
-Maurel & Prom,operated perimeter (Ezanga + Mnazi Bay),2025,92.3,kt CO2e from flaring,M&P URD 2025 climate targets,"+24% while Ezanga oil fell 6%: flare-to-oil ratio is NOT stable"
