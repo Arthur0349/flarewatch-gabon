@@ -1,0 +1,8 @@
+field,operator,period_start,period_end,value,unit,basis,gross_bopd,source,notes
+Dussafu,BW Energy,2024-01-01,2024-12-31,27700,bopd,gross,27700,BW Energy Annual Report 2025 p.26,"gross field production; includes MaBoMo start-up in 2024"
+Dussafu,BW Energy,2025-01-01,2025-12-31,33200,bopd,gross,33200,BW Energy Annual Report 2025 p.26,"gross; MaBoMo 10.2 mmboe of 12.1 mmbbl total (reserves statement)"
+Ezanga,Maurel & Prom,2024-01-01,2024-12-31,15582,bopd,M&P 80% working interest,19478,M&P URD 2025 sec.1.5,gross = value / 0.80
+Ezanga,Maurel & Prom,2025-01-01,2025-03-31,15684,bopd,M&P 80% working interest,19605,M&P URD 2025 sec.1.5,
+Ezanga,Maurel & Prom,2025-04-01,2025-06-30,15350,bopd,M&P 80% working interest,19188,M&P URD 2025 sec.1.5,
+Ezanga,Maurel & Prom,2025-07-01,2025-09-30,14910,bopd,M&P 80% working interest,18638,M&P URD 2025 sec.1.5,
+Ezanga,Maurel & Prom,2025-10-01,2025-12-31,12735,bopd,M&P 80% working interest,15919,M&P URD 2025 sec.1.5,"export pipeline pressure issues Nov-Dec 2025: a real outage to detect"
