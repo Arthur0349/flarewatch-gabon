@@ -1,0 +1,5 @@
+field,operator,site_id,complex,lat,lon,confidence,evidence,next_check
+Dussafu (FPSO BW Adolo / Tortue),BW Energy,1347,C28,-4.244,10.818,high,"Dark 2012-mid 2018, first active Sept 2018 = Tortue first oil; far south offshore; heat moved with reported output in 2 of 3 years 2020-23","Confirm FPSO on imagery; MaBoMo (2024) absent from catalog"
+Etame Marin (former FPSO Petroleo Nautipa),Vaalco Energy,1281,C25,-3.755,10.528,medium,"Offshore south; goes dark Oct 2022, matching Vaalco's switch to a new FSO in 2022","Find where Etame flares after 2022 (platforms?); check Vaalco maps"
+Ezanga (central processing, likely Onal area),Maurel & Prom,1339,C11,-1.089,10.246,medium,"Only large oil flare in the lakes area south of Lambarene where Ezanga sits; heat fell 2019-22 with output and with M&P reported flaring","Confirm Onal/CEPP on imagery; check whether other Ezanga fields flare elsewhere"
+Unknown (biggest flarer),unknown,"1367,1306,1294,1257",C01,-3.914,10.943,open,"4 sites, 15% of Gabon flaring since 2012, steady then declining from 2021","Top OSINT priority: onshore or offshore? which operator?"

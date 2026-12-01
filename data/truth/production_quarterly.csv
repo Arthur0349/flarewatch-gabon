@@ -1,4 +1,35 @@
-field,operator,period_start,period_end,value,unit,basis,source_url,notes
-Dussafu,BW Energy,2025-01-01,2025-12-31,24400,bopd,gross operated? CHECK,https://ecofinagency.com/news-industry/0602-52651-oil-producer-bw-energy-lifts-gabon-oil-output-in-2025-revenue-dips-on-lower-prices,"2025 average, mainly Dussafu; confirm gross vs net in BW annual report"
-Etame Marin,Vaalco Energy,2026-07-01,2026-09-30,9577,boepd,working interest,https://www.riotimesonline.com/vaalco-gabon-oil-output-jumps-34-5-percent-2026/,"Q3 2026; convert to gross using Vaalco WI before modelling"
-Ezanga,Maurel & Prom,2026-01-01,2026-09-30,13710,bopd,M&P 80% share,https://www.riotimesonline.com/maurel-prom-gabon-sales-up-22-percent-2026/,"9M 2026; gross = value / 0.80"
+field,operator,period_start,period_end,value,unit,basis,gross_bopd,source,notes
+Ezanga,Maurel & Prom,2019-01-01,2019-03-31,19733,bopd,M&P 80% WI,24666,M&P URD 2019 (FR) production table,
+Ezanga,Maurel & Prom,2019-04-01,2019-06-30,20316,bopd,M&P 80% WI,25395,M&P URD 2019,
+Ezanga,Maurel & Prom,2019-07-01,2019-09-30,20654,bopd,M&P 80% WI,25818,M&P URD 2019,
+Ezanga,Maurel & Prom,2019-10-01,2019-12-31,18612,bopd,M&P 80% WI,23265,M&P URD 2019,
+Ezanga,Maurel & Prom,2020-01-01,2020-03-31,19594,bopd,M&P 80% WI,24493,M&P URD 2020,
+Ezanga,Maurel & Prom,2020-04-01,2020-06-30,16675,bopd,M&P 80% WI,20844,M&P URD 2020,"gross capped near 19,000 b/d in 2020 (OPEC+ quota period)"
+Ezanga,Maurel & Prom,2020-07-01,2020-09-30,16245,bopd,M&P 80% WI,20306,M&P URD 2020,
+Ezanga,Maurel & Prom,2020-10-01,2020-12-31,15096,bopd,M&P 80% WI,18870,M&P URD 2020,
+Ezanga,Maurel & Prom,2021-01-01,2021-03-31,15120,bopd,M&P 80% WI,18900,M&P URD 2021,
+Ezanga,Maurel & Prom,2021-04-01,2021-06-30,15256,bopd,M&P 80% WI,19070,M&P URD 2021,
+Ezanga,Maurel & Prom,2021-07-01,2021-09-30,15104,bopd,M&P 80% WI,18880,M&P URD 2021,
+Ezanga,Maurel & Prom,2021-10-01,2021-12-31,16668,bopd,M&P 80% WI,20835,M&P URD 2021,
+Ezanga,Maurel & Prom,2022-01-01,2022-03-31,14222,bopd,M&P 80% WI,17778,M&P URD 2022,
+Ezanga,Maurel & Prom,2022-04-01,2022-06-30,13439,bopd,M&P 80% WI,16799,M&P URD 2022,
+Ezanga,Maurel & Prom,2022-07-01,2022-09-30,15253,bopd,M&P 80% WI,19066,M&P URD 2022,
+Ezanga,Maurel & Prom,2022-10-01,2022-12-31,15670,bopd,M&P 80% WI,19588,M&P URD 2022,"printed truncated ('15,65'); derived from the 14,646 annual average"
+Ezanga,Maurel & Prom,2023-01-01,2023-03-31,15839,bopd,M&P 80% WI,19799,M&P URD 2023,
+Ezanga,Maurel & Prom,2023-04-01,2023-06-30,15719,bopd,M&P 80% WI,19649,M&P URD 2023,
+Ezanga,Maurel & Prom,2023-07-01,2023-09-30,15574,bopd,M&P 80% WI,19468,M&P URD 2023,
+Ezanga,Maurel & Prom,2023-10-01,2023-12-31,14300,bopd,M&P 80% WI,17875,M&P URD 2023,
+Ezanga,Maurel & Prom,2024-01-01,2024-12-31,15582,bopd,M&P 80% WI,19478,M&P URD 2025,
+Ezanga,Maurel & Prom,2025-01-01,2025-03-31,15684,bopd,M&P 80% WI,19605,M&P URD 2025,
+Ezanga,Maurel & Prom,2025-04-01,2025-06-30,15350,bopd,M&P 80% WI,19188,M&P URD 2025,
+Ezanga,Maurel & Prom,2025-07-01,2025-09-30,14910,bopd,M&P 80% WI,18638,M&P URD 2025,
+Ezanga,Maurel & Prom,2025-10-01,2025-12-31,12735,bopd,M&P 80% WI,15919,M&P URD 2025,"export pipeline pressure issues Nov-Dec 2025"
+Dussafu,BW Energy,2020-01-01,2020-12-31,14100,bopd,gross,14100,BW Energy AR 2020,uptime 86%
+Dussafu,BW Energy,2021-01-01,2021-12-31,11300,bopd,gross,11300,BW Energy AR 2021,uptime 88%
+Dussafu,BW Energy,2022-01-01,2022-12-31,10600,bopd,gross,10600,BW Energy AR 2022,uptime 89%
+Dussafu,BW Energy,2023-01-01,2023-12-31,17100,bopd,gross,17100,BW Energy AR 2023,
+Dussafu,BW Energy,2024-01-01,2024-12-31,27700,bopd,gross,27700,BW Energy AR 2025,MaBoMo start-up 2024
+Dussafu,BW Energy,2025-01-01,2025-12-31,33200,bopd,gross,33200,BW Energy AR 2025,
+Etame Marin,Vaalco Energy,2023-01-01,2023-12-31,8759,bopd,Vaalco NRI (net of royalty),,Vaalco 10-K 2025 reserves reconciliation,"3,197 MBbl/365; gross not derivable without royalty rate: per-field k absorbs a constant share"
+Etame Marin,Vaalco Energy,2024-01-01,2024-12-31,7604,bopd,Vaalco NRI,,Vaalco 10-K 2025,"2,783 MBbl/366"
+Etame Marin,Vaalco Energy,2025-01-01,2025-12-31,6945,bopd,Vaalco NRI,,Vaalco 10-K 2025,"2,535 MBbl/365"

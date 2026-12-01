@@ -1,0 +1,14 @@
+operator,scope,year,value,unit,source,notes
+BW Energy,operated sites = Dussafu only,2019,337,mmscf flared,BW Energy AR 2020,
+BW Energy,operated sites = Dussafu only,2020,346,mmscf flared,BW Energy AR 2020,
+BW Energy,operated sites = Dussafu only,2021,485,mmscf flared,BW Energy AR 2022,
+BW Energy,operated sites = Dussafu only,2022,533,mmscf flared,BW Energy AR 2022/2023,
+BW Energy,group operated (Dussafu + Golfinho from Aug 2023),2023,820,mmscf flared,BW Energy AR 2023,mixed scope: not comparable to Gabon alone
+BW Energy,group operated,2024,1055,mmscf flared,BW Energy AR 2025,mixed scope
+BW Energy,group operated,2025,1146,mmscf flared,BW Energy AR 2025,mixed scope
+Maurel & Prom,Ezanga + Mnazi Bay (gas field; ~Ezanga),2020,119.6,kt CO2e from flaring,M&P URD 2022/2025,
+Maurel & Prom,Ezanga + Mnazi Bay,2021,78.0,kt CO2e from flaring,M&P URD 2022,
+Maurel & Prom,Ezanga + Mnazi Bay,2022,63.3,kt CO2e from flaring,M&P URD 2022/2023,
+Maurel & Prom,Ezanga + Mnazi Bay,2023,65.6,kt CO2e from flaring,M&P URD 2023,
+Maurel & Prom,Ezanga + Mnazi Bay,2024,74.2,kt CO2e from flaring,M&P URD 2025,
+Maurel & Prom,Ezanga + Mnazi Bay,2025,92.3,kt CO2e from flaring,M&P URD 2025,"+24% while oil -6%"
