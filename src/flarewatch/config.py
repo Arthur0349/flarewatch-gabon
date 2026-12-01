@@ -1,4 +1,4 @@
-"""Load YAML settings so no number is hard-coded in the pipeline."""
+"""Paths and YAML settings shared by the pipeline."""
 from pathlib import Path
 import yaml
 
@@ -8,7 +8,3 @@ DATA = ROOT / "data"
 
 def load_settings() -> dict:
     return yaml.safe_load((ROOT / "config" / "settings.yaml").read_text())
-
-
-def load_fields() -> list[dict]:
-    return yaml.safe_load((ROOT / "config" / "fields.yaml").read_text())["fields"]
