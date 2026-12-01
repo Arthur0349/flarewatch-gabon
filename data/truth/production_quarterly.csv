@@ -1,0 +1,4 @@
+field,operator,period_start,period_end,value,unit,basis,source_url,notes
+Dussafu,BW Energy,2025-01-01,2025-12-31,24400,bopd,gross operated? CHECK,https://ecofinagency.com/news-industry/0602-52651-oil-producer-bw-energy-lifts-gabon-oil-output-in-2025-revenue-dips-on-lower-prices,"2025 average, mainly Dussafu; confirm gross vs net in BW annual report"
+Etame Marin,Vaalco Energy,2026-07-01,2026-09-30,9577,boepd,working interest,https://www.riotimesonline.com/vaalco-gabon-oil-output-jumps-34-5-percent-2026/,"Q3 2026; convert to gross using Vaalco WI before modelling"
+Ezanga,Maurel & Prom,2026-01-01,2026-09-30,13710,bopd,M&P 80% share,https://www.riotimesonline.com/maurel-prom-gabon-sales-up-22-percent-2026/,"9M 2026; gross = value / 0.80"

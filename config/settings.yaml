@@ -1,0 +1,33 @@
+# Flarewatch Gabon: all tunable settings live here, not in code.
+
+region:
+  name: Gabon
+  # Bounding box (degrees). Extended west to cover offshore permits (Etame, Dussafu).
+  lon_min: 7.5
+  lon_max: 14.6
+  lat_min: -4.5
+  lat_max: 2.4
+
+# VIIRS Nightfire (VNF) column names. CHECK against the header of your first
+# downloaded file and edit here if they differ (EOG has changed names between versions).
+vnf_columns:
+  date: Date_Mscan
+  lat: Lat_GMTCO
+  lon: Lon_GMTCO
+  temp_k: Temp_BB
+  radiant_heat_mw: RH
+
+filters:
+  min_temp_k: 1400        # gas flares burn ~1600-2000 K; biomass fires are cooler
+  min_nights_per_site: 10 # a site must be seen on at least this many nights to count as a flare
+
+clustering:
+  eps_km: 1.0             # detections within ~1 km belong to the same flare site
+  min_samples: 5
+
+outage:
+  dark_clear_nights: 5    # flag a site dark after N consecutive clear-sky nights without detection
+
+drift:
+  max_error_pct: 20       # alarm if a field's model error exceeds this...
+  quarters_in_row: 2      # ...for this many quarters in a row
