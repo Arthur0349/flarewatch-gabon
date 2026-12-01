@@ -1,0 +1,29 @@
+# Results v2: NASA FIRMS, June 2024 to Dec 2026
+
+## Headline
+Flares catch **big on/off events**, not production levels or moderate disruptions.
+
+| Test | Expected | Satellite shows | Verdict |
+| --- | --- | --- | --- |
+| Tortue (Dussafu) first oil, Sept 2018 | New flare | Site 1347 lights up Sept 2018 | Caught |
+| Etame production-ship removal, 2022 | Flare stops | Site 1281 dark from Oct 2022 | Caught |
+| Etame shut-in for FSO hook-up, late 2022 | Flares dim | All 4 C01 platforms weak or silent Sep-Dec 2022 | Caught |
+| Dussafu output +20%, 2025 vs 2024 | More flaring | Heat per clear pass +80% | Right direction |
+| Etame output -9%, 2025 vs 2024 | Less flaring | Heat per clear pass +24% | Wrong direction |
+| Ezanga pipeline problems, Nov-Dec 2025 (-15% q/q) | Flare dims | Same as Nov-Dec 2024 | Not caught |
+
+## What we learned
+- Operators change how much gas they flare (gas reinjection, fuel use, reduction programmes), so flaring drifts
+  away from oil output. Moderate changes (5-20%) are drowned by that drift and by cloud noise.
+- Start-ups, shut-downs and facility swaps are large, binary changes: those show clearly.
+- Ezanga match is now doubtful: M&P reports +24% flaring in 2025, site 1339 is flat. Either Ezanga flares
+  elsewhere too, or 1339 is not Ezanga. Downgraded to low confidence.
+- MaBoMo (Dussafu, 2024) has no flare of its own: its oil is piped to FPSO BW Adolo, where gas is flared.
+- Two new persistent hot spots near oil areas (Cap Lopez area; 4-5 km from complex C09) for OSINT.
+
+## Method notes
+Night detections from three VIIRS satellites, matched to the 2012-2021 EOG catalog within 1 km.
+A pass is 'clear' for a site if a frequently-seen oil flare within 150 km was detected on it (FIRMS has no cloud flag).
+Etame's cloud proxy rests on a single reference flare: weakest of the three.
+
+Reproduce: put FIRMS CSVs in data/raw/firms/, then `PYTHONPATH=src python analysis/firms_tests.py`.

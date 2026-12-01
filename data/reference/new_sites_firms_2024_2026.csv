@@ -1,0 +1,24 @@
+lat,lon,nights,first,last,median_frp_mw,median_bright_k,note
+-0.7756,11.9162,523,2024-06-01,2026-11-27,2.34,314.52,persistent inland heat source away from oil areas: industrial? (OSINT)
+2.1545,13.9468,442,2024-06-02,2026-11-25,1.57,308.565,persistent inland heat source away from oil areas: industrial? (OSINT)
+-0.7248,8.7321,307,2024-06-03,2026-11-21,1.8,312.42,Port-Gentil / Cap Lopez area: oil-related? OSINT
+-0.374,11.8529,267,2024-06-05,2026-11-27,0.91,304.81,"low heat, inland: likely biomass/industrial"
+0.2673,13.4699,254,2024-06-13,2026-11-24,0.96,304.515,"low heat, inland: likely biomass/industrial"
+-1.7712,9.8224,226,2024-06-01,2026-11-27,1.34,311.1,4-5 km from complex C09 (onshore oil): new flare? OSINT
+-0.2964,12.1225,190,2024-06-01,2026-11-25,0.945,304.855,"low heat, inland: likely biomass/industrial"
+0.3098,11.6614,182,2024-06-04,2026-11-14,0.92,304.55,"low heat, inland: likely biomass/industrial"
+-0.0495,14.0159,148,2024-07-07,2026-12-01,0.72,303.44,"low heat, inland: likely biomass/industrial"
+-4.4822,12.0382,144,2024-06-03,2026-09-20,0.72,303.08,"low heat, inland: likely biomass/industrial"
+-4.483,12.0691,115,2025-05-19,2026-11-27,0.9,304.54,"low heat, inland: likely biomass/industrial"
+-0.6008,12.9173,92,2024-06-01,2026-11-07,0.8,303.93,"low heat, inland: likely biomass/industrial"
+-1.0676,11.8617,79,2024-06-01,2026-11-07,0.86,304.405,"low heat, inland: likely biomass/industrial"
+1.4111,9.2295,66,2024-06-05,2026-11-13,3.11,312.45,"low heat, inland: likely biomass/industrial"
+-0.2677,10.4233,63,2024-10-01,2026-11-27,0.99,304.77,"low heat, inland: likely biomass/industrial"
+0.2792,11.6946,61,2024-06-19,2026-11-11,0.86,303.36,"low heat, inland: likely biomass/industrial"
+-0.0303,13.6806,60,2024-09-22,2026-11-25,0.73,302.555,"low heat, inland: likely biomass/industrial"
+1.8835,11.9139,58,2024-08-01,2026-11-27,0.71,302.555,"low heat, inland: likely biomass/industrial"
+-4.4152,11.0372,50,2024-06-12,2026-10-11,0.74,304.93,"low heat, inland: likely biomass/industrial"
+-1.902,11.2335,47,2024-06-05,2026-12-01,0.84,304.2,"low heat, inland: likely biomass/industrial"
+-1.971,14.251,45,2024-06-03,2026-09-17,1.35,305.9,"low heat, inland: likely biomass/industrial"
+0.4057,9.8945,45,2025-03-24,2026-12-01,1.225,307.405,"low heat, inland: likely biomass/industrial"
+-1.7997,9.8055,42,2024-06-03,2026-11-14,1.425,311.4,4-5 km from complex C09 (onshore oil): new flare? OSINT
