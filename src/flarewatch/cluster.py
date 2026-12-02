@@ -2,6 +2,7 @@
 import numpy as np
 import pandas as pd
 from sklearn.cluster import DBSCAN
+
 from .config import load_settings
 
 EARTH_RADIUS_KM = 6371.0

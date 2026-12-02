@@ -6,6 +6,7 @@ passed in by you; by default every night is treated as clear, which
 OVERSTATES outages. Treat dark flags as 'to check', not as facts.
 """
 import pandas as pd
+
 from .config import load_settings
 
 

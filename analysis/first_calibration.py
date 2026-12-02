@@ -1,9 +1,12 @@
 """Reproduce the first calibration: PYTHONPATH=src python analysis/first_calibration.py"""
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
+
 from flarewatch import eog_monthly
 
 m = eog_monthly.monthly(min_clear_obs=2)
-m["q"] = m.month.dt.asfreq("Q"); m["year"] = m.month.dt.year
+m["q"] = m.month.dt.asfreq("Q")
+m["year"] = m.month.dt.year
 t = pd.read_csv("data/truth/production_quarterly.csv", parse_dates=["period_start", "period_end"])
 t = t[t.period_end <= "2023-12-31"]  # satellite monthly data ends May 2024
 
@@ -20,7 +23,8 @@ def run(site, field, freq, train_until):
     k = tr.truth.sum() / tr.heat.sum()
     err = (100 * (k * te.heat - te.truth) / te.truth).abs().mean()
     base = (100 * (tr.truth.mean() - te.truth) / te.truth).abs().mean()
-    d = df.diff().dropna(); hit = (np.sign(d.heat) == np.sign(d.truth)).mean()
+    d = df.diff().dropna()
+    hit = (np.sign(d.heat) == np.sign(d.truth)).mean()
     print(f"{field:8s} level error {err:5.1f}% | naive baseline {base:5.1f}% | direction right {hit:.0%} of {len(d)} moves")
 
 run(1339, "Ezanga", "Q", 2021)

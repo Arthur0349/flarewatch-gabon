@@ -17,7 +17,8 @@ Flares catch **big on/off events**, not production levels or moderate disruption
   away from oil output. Moderate changes (5-20%) are drowned by that drift and by cloud noise.
 - Start-ups, shut-downs and facility swaps are large, binary changes: those show clearly.
 - Ezanga match is now doubtful: M&P reports +24% flaring in 2025, site 1339 is flat. Either Ezanga flares
-  elsewhere too, or 1339 is not Ezanga. Downgraded to low confidence.
+  elsewhere too, or 1339 is not Ezanga. Location stays medium (map label at the site); the signal match is low.
+  `data/reference/field_matches.csv` carries this rating and the dashboard reads it from there.
 - MaBoMo (Dussafu, 2024) has no flare of its own: its oil is piped to FPSO BW Adolo, where gas is flared.
 - Two new persistent hot spots near oil areas (Cap Lopez area; 4-5 km from complex C09) for OSINT.
 

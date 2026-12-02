@@ -1,0 +1,149 @@
+field,date,heat,det_rate,passes,n_reference_flares
+Etame Marin platforms,2024-06,2.149,0.583,24,1
+Etame Marin platforms,2024-07,2.568,0.6,5,1
+Etame Marin platforms,2024-08,1.663,0.714,14,1
+Etame Marin platforms,2024-09,1.688,0.444,9,1
+Etame Marin platforms,2024-10,0.203,0.077,13,1
+Etame Marin platforms,2024-11,0.562,0.4,5,1
+Etame Marin platforms,2024-12,1.469,0.444,9,1
+Etame Marin platforms,2025-01,2.885,0.6,20,1
+Etame Marin platforms,2025-02,2.385,0.5,22,1
+Etame Marin platforms,2025-03,1.424,0.385,13,1
+Etame Marin platforms,2025-04,2.313,0.667,15,1
+Etame Marin platforms,2025-05,1.806,0.417,12,1
+Etame Marin platforms,2025-06,1.101,0.36,25,1
+Etame Marin platforms,2025-07,1.751,0.6,10,1
+Etame Marin platforms,2025-08,0.698,0.2,5,1
+Etame Marin platforms,2025-09,0.0,0.0,5,1
+Etame Marin platforms,2025-10,1.561,0.375,8,1
+Etame Marin platforms,2025-11,2.135,0.5,6,1
+Etame Marin platforms,2025-12,3.265,0.625,8,1
+Etame Marin platforms,2026-01,2.3,0.727,11,1
+Etame Marin platforms,2026-02,4.243,0.727,11,1
+Etame Marin platforms,2026-03,3.87,0.714,7,1
+Etame Marin platforms,2026-04,2.328,0.833,6,1
+Etame Marin platforms,2026-05,1.697,0.5,14,1
+Etame Marin platforms,2026-06,1.729,0.6,15,1
+Etame Marin platforms,2026-07,2.441,0.714,14,1
+Etame Marin platforms,2026-08,0.546,0.4,5,1
+Etame Marin platforms,2026-09,1.17,0.4,10,1
+Etame Marin platforms,2026-11,4.496,0.714,7,1
+Etame Marin (former FPSO Petroleo Nautipa),2024-06,0.0,0.0,49,4
+Etame Marin (former FPSO Petroleo Nautipa),2024-07,0.0,0.0,20,4
+Etame Marin (former FPSO Petroleo Nautipa),2024-08,0.0,0.0,25,4
+Etame Marin (former FPSO Petroleo Nautipa),2024-09,0.0,0.0,14,4
+Etame Marin (former FPSO Petroleo Nautipa),2024-10,0.0,0.0,14,4
+Etame Marin (former FPSO Petroleo Nautipa),2024-11,0.0,0.0,13,4
+Etame Marin (former FPSO Petroleo Nautipa),2024-12,0.0,0.0,19,4
+Etame Marin (former FPSO Petroleo Nautipa),2025-01,0.0,0.0,29,4
+Etame Marin (former FPSO Petroleo Nautipa),2025-02,0.0,0.0,23,4
+Etame Marin (former FPSO Petroleo Nautipa),2025-03,0.0,0.0,21,4
+Etame Marin (former FPSO Petroleo Nautipa),2025-04,0.0,0.0,21,4
+Etame Marin (former FPSO Petroleo Nautipa),2025-05,0.0,0.0,20,4
+Etame Marin (former FPSO Petroleo Nautipa),2025-06,0.0,0.0,35,4
+Etame Marin (former FPSO Petroleo Nautipa),2025-07,0.0,0.0,16,4
+Etame Marin (former FPSO Petroleo Nautipa),2025-08,0.0,0.0,27,4
+Etame Marin (former FPSO Petroleo Nautipa),2025-09,0.0,0.0,10,4
+Etame Marin (former FPSO Petroleo Nautipa),2025-10,0.0,0.0,15,4
+Etame Marin (former FPSO Petroleo Nautipa),2025-11,0.0,0.0,13,4
+Etame Marin (former FPSO Petroleo Nautipa),2025-12,0.0,0.0,20,4
+Etame Marin (former FPSO Petroleo Nautipa),2026-01,0.0,0.0,23,4
+Etame Marin (former FPSO Petroleo Nautipa),2026-02,0.0,0.0,18,4
+Etame Marin (former FPSO Petroleo Nautipa),2026-03,0.0,0.0,16,4
+Etame Marin (former FPSO Petroleo Nautipa),2026-04,0.0,0.0,17,4
+Etame Marin (former FPSO Petroleo Nautipa),2026-05,0.0,0.0,24,4
+Etame Marin (former FPSO Petroleo Nautipa),2026-06,0.0,0.0,29,4
+Etame Marin (former FPSO Petroleo Nautipa),2026-07,0.0,0.0,35,4
+Etame Marin (former FPSO Petroleo Nautipa),2026-08,0.0,0.0,15,4
+Etame Marin (former FPSO Petroleo Nautipa),2026-09,0.0,0.0,14,4
+Etame Marin (former FPSO Petroleo Nautipa),2026-10,0.0,0.0,7,4
+Etame Marin (former FPSO Petroleo Nautipa),2026-11,0.0,0.0,10,4
+Dussafu (FPSO BW Adolo / Tortue),2024-06,0.475,0.342,38,3
+Dussafu (FPSO BW Adolo / Tortue),2024-07,0.176,0.167,18,3
+Dussafu (FPSO BW Adolo / Tortue),2024-08,0.591,0.421,19,3
+Dussafu (FPSO BW Adolo / Tortue),2024-09,0.913,0.444,9,3
+Dussafu (FPSO BW Adolo / Tortue),2024-11,0.175,0.2,10,3
+Dussafu (FPSO BW Adolo / Tortue),2024-12,0.753,0.286,14,3
+Dussafu (FPSO BW Adolo / Tortue),2025-01,1.093,0.571,21,3
+Dussafu (FPSO BW Adolo / Tortue),2025-02,2.185,0.917,12,3
+Dussafu (FPSO BW Adolo / Tortue),2025-03,0.847,0.385,13,3
+Dussafu (FPSO BW Adolo / Tortue),2025-04,1.489,0.625,16,3
+Dussafu (FPSO BW Adolo / Tortue),2025-05,0.738,0.385,13,3
+Dussafu (FPSO BW Adolo / Tortue),2025-06,1.141,0.474,19,3
+Dussafu (FPSO BW Adolo / Tortue),2025-07,1.047,0.5,12,3
+Dussafu (FPSO BW Adolo / Tortue),2025-08,0.06,0.043,23,3
+Dussafu (FPSO BW Adolo / Tortue),2025-09,0.0,0.0,5,3
+Dussafu (FPSO BW Adolo / Tortue),2025-10,0.34,0.222,9,3
+Dussafu (FPSO BW Adolo / Tortue),2025-11,0.846,0.3,10,3
+Dussafu (FPSO BW Adolo / Tortue),2025-12,0.628,0.294,17,3
+Dussafu (FPSO BW Adolo / Tortue),2026-01,0.676,0.4,20,3
+Dussafu (FPSO BW Adolo / Tortue),2026-02,1.621,0.533,15,3
+Dussafu (FPSO BW Adolo / Tortue),2026-03,1.094,0.357,14,3
+Dussafu (FPSO BW Adolo / Tortue),2026-04,0.878,0.312,16,3
+Dussafu (FPSO BW Adolo / Tortue),2026-05,0.545,0.412,17,3
+Dussafu (FPSO BW Adolo / Tortue),2026-06,0.361,0.391,23,3
+Dussafu (FPSO BW Adolo / Tortue),2026-07,0.306,0.323,31,3
+Dussafu (FPSO BW Adolo / Tortue),2026-08,0.106,0.167,12,3
+Dussafu (FPSO BW Adolo / Tortue),2026-09,0.574,0.5,8,3
+Dussafu (FPSO BW Adolo / Tortue),2026-10,0.0,0.0,5,3
+Dussafu (FPSO BW Adolo / Tortue),2026-11,1.467,0.571,7,3
+Ezanga central production facility (Onal area),2024-06,0.192,0.133,60,8
+Ezanga central production facility (Onal area),2024-07,0.215,0.146,41,8
+Ezanga central production facility (Onal area),2024-08,0.383,0.222,36,8
+Ezanga central production facility (Onal area),2024-09,0.173,0.105,19,8
+Ezanga central production facility (Onal area),2024-10,0.116,0.091,11,8
+Ezanga central production facility (Onal area),2024-11,0.102,0.08,25,8
+Ezanga central production facility (Onal area),2024-12,0.219,0.154,39,8
+Ezanga central production facility (Onal area),2025-01,0.358,0.303,33,8
+Ezanga central production facility (Onal area),2025-02,0.076,0.069,29,8
+Ezanga central production facility (Onal area),2025-03,0.28,0.241,29,8
+Ezanga central production facility (Onal area),2025-04,0.431,0.211,38,8
+Ezanga central production facility (Onal area),2025-05,0.416,0.207,29,8
+Ezanga central production facility (Onal area),2025-06,0.0,0.0,46,8
+Ezanga central production facility (Onal area),2025-07,0.358,0.18,50,8
+Ezanga central production facility (Onal area),2025-08,0.083,0.1,50,8
+Ezanga central production facility (Onal area),2025-09,0.125,0.031,32,8
+Ezanga central production facility (Onal area),2025-10,0.0,0.0,17,8
+Ezanga central production facility (Onal area),2025-11,0.098,0.08,25,8
+Ezanga central production facility (Onal area),2025-12,0.161,0.111,36,8
+Ezanga central production facility (Onal area),2026-01,0.156,0.111,45,8
+Ezanga central production facility (Onal area),2026-02,0.216,0.156,32,8
+Ezanga central production facility (Onal area),2026-03,0.478,0.323,31,8
+Ezanga central production facility (Onal area),2026-04,0.234,0.103,29,8
+Ezanga central production facility (Onal area),2026-05,0.068,0.074,68,8
+Ezanga central production facility (Onal area),2026-06,0.257,0.138,58,8
+Ezanga central production facility (Onal area),2026-07,0.306,0.233,43,8
+Ezanga central production facility (Onal area),2026-08,0.139,0.071,28,8
+Ezanga central production facility (Onal area),2026-09,0.167,0.111,36,8
+Ezanga central production facility (Onal area),2026-10,0.061,0.074,27,8
+Ezanga central production facility (Onal area),2026-11,0.187,0.087,23,8
+PG2 (Port-Gentil peninsula),2024-06,0.358,0.229,48,6
+PG2 (Port-Gentil peninsula),2024-07,0.83,0.286,28,6
+PG2 (Port-Gentil peninsula),2024-08,0.226,0.172,29,6
+PG2 (Port-Gentil peninsula),2024-09,0.424,0.25,8,6
+PG2 (Port-Gentil peninsula),2024-10,0.377,0.25,12,6
+PG2 (Port-Gentil peninsula),2024-11,0.0,0.0,11,6
+PG2 (Port-Gentil peninsula),2024-12,0.226,0.087,23,6
+PG2 (Port-Gentil peninsula),2025-01,0.394,0.276,29,6
+PG2 (Port-Gentil peninsula),2025-02,1.532,0.588,17,6
+PG2 (Port-Gentil peninsula),2025-03,1.543,0.476,21,6
+PG2 (Port-Gentil peninsula),2025-04,0.304,0.214,28,6
+PG2 (Port-Gentil peninsula),2025-05,0.674,0.333,24,6
+PG2 (Port-Gentil peninsula),2025-06,0.123,0.069,29,6
+PG2 (Port-Gentil peninsula),2025-07,0.285,0.107,28,6
+PG2 (Port-Gentil peninsula),2025-08,0.834,0.311,45,6
+PG2 (Port-Gentil peninsula),2025-09,1.03,0.467,15,6
+PG2 (Port-Gentil peninsula),2025-10,0.785,0.3,20,6
+PG2 (Port-Gentil peninsula),2025-11,1.412,0.474,19,6
+PG2 (Port-Gentil peninsula),2025-12,0.472,0.233,30,6
+PG2 (Port-Gentil peninsula),2026-01,0.097,0.094,32,6
+PG2 (Port-Gentil peninsula),2026-02,0.511,0.25,24,6
+PG2 (Port-Gentil peninsula),2026-03,0.536,0.231,26,6
+PG2 (Port-Gentil peninsula),2026-04,0.748,0.333,27,6
+PG2 (Port-Gentil peninsula),2026-05,1.335,0.477,44,6
+PG2 (Port-Gentil peninsula),2026-06,1.964,0.545,44,6
+PG2 (Port-Gentil peninsula),2026-07,1.372,0.429,35,6
+PG2 (Port-Gentil peninsula),2026-08,0.653,0.211,19,6
+PG2 (Port-Gentil peninsula),2026-09,1.611,0.552,29,6
+PG2 (Port-Gentil peninsula),2026-10,1.669,0.423,26,6
+PG2 (Port-Gentil peninsula),2026-11,1.896,0.611,18,6

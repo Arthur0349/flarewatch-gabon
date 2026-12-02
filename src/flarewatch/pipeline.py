@@ -1,6 +1,6 @@
 """Run everything: python -m flarewatch.pipeline (from the src/ folder, or with PYTHONPATH=src)."""
+from . import aggregate, cluster, ingest
 from .config import DATA
-from . import ingest, cluster, aggregate
 
 OUT = DATA / "processed"
 

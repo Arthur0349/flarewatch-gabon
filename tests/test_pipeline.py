@@ -1,7 +1,8 @@
 """Synthetic test: two fake flares (one goes dark) plus random bush fires."""
 import numpy as np
 import pandas as pd
-from flarewatch import cluster, aggregate, model
+
+from flarewatch import aggregate, cluster, model
 
 
 def fake_detections(seed=0):

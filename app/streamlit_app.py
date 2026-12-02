@@ -1,7 +1,8 @@
 """Flarewatch Gabon dashboard: `streamlit run app/streamlit_app.py` from the repo root.
 
-Reads data/reference (EOG 2012-2024 sites and monthly data, field matches), data/truth
-(reported production) and, if present, the FIRMS CSVs in data/raw/firms (June 2024 onwards).
+Reads data/reference (EOG 2012-2024 sites and monthly data, field matches, events), data/truth
+(reported production) and FIRMS (June 2024 onwards): the raw CSVs in data/raw/firms if present,
+otherwise the committed summary data/reference/firms_monthly_fields.csv (used online).
 """
 import sys
 from pathlib import Path
@@ -17,12 +18,7 @@ sys.path.insert(0, str(ROOT / "src"))
 REF, TRUTH = ROOT / "data" / "reference", ROOT / "data" / "truth"
 ORANGE, GREY, BLUE = "#F0702A", "#8A8F98", "#4C9BE8"
 
-# Known events per field, used as markers on the charts
-EVENTS = {
-    "Dussafu": [("2018-09-01", "Tortue first oil"), ("2024-01-01", "MaBoMo on stream (2024)")],
-    "Etame": [("2022-09-01", "Shut-in, switch to new FSO")],
-    "Ezanga": [("2020-04-01", "Output cap (OPEC+ period)"), ("2025-11-01", "Export pipeline problems")],
-}
+from flarewatch import fields  # noqa: E402  (needs the sys.path line above)
 
 st.set_page_config(page_title="Flarewatch Gabon", layout="wide")
 
@@ -38,25 +34,25 @@ def load():
 
 
 @st.cache_data(show_spinner="Reading FIRMS detections...")
-def firms_monthly(site_ids: tuple[int, ...]):
+def firms_monthly(field: str, site_ids: tuple[int, ...]):
+    """Raw FIRMS CSVs if present (local), else the committed monthly summary (online)."""
+    from flarewatch import firms
     try:
-        from flarewatch import firms
         d = firms.match_sites(firms.load_night())
+        return firms.monthly_signal(firms.clear_pass_signal(d, list(site_ids)))
     except FileNotFoundError:
-        return None
-    c = firms.clear_pass_signal(d, list(site_ids))
-    m = c.assign(date=c.date.dt.to_period("M").dt.to_timestamp()).groupby("date").agg(
-        heat=("frp", "mean"), passes=("frp", "size"))
-    return m[m.passes >= 3].reset_index()
+        summary = REF / "firms_monthly_fields.csv"
+        if not summary.exists():
+            return None
+        f = pd.read_csv(summary, parse_dates=["date"])
+        return f[f.field == field].reset_index(drop=True)
 
 
 sites, monthly, matches, truth = load()
+events = fields.events()
+caught, scored = fields.score_summary()
 
-field_sites = {}
-for _, r in matches.iterrows():
-    ids = [int(x) for x in str(r["site_id"]).split(",") if x.strip().isdigit()]
-    if ids:
-        field_sites[r["field"]] = ids
+field_sites = fields.field_sites()
 site_field = {sid: f for f, ids in field_sites.items() for sid in ids}
 
 oil = sites[sites.type == "upstream"].copy()
@@ -74,7 +70,7 @@ c1, c2, c3, c4 = st.columns(4)
 c1.metric("Oil flare sites tracked", len(oil))
 c2.metric("Matched to a field by OSINT", int(oil.identified.sum()))
 c3.metric("Gas flared, 2012 to May 2024", f"{oil.bcm_total.sum():.1f} bcm")
-c4.metric("Events caught", "3 of 6")
+c4.metric("Events caught", f"{caught} of {scored}")
 
 tab_map, tab_field, tab_find, tab_method = st.tabs(["Map", "Field explorer", "Findings", "Method and sources"])
 
@@ -115,14 +111,13 @@ with tab_field:
 
     eog = (monthly[monthly.site_id.isin(ids) & (monthly.clear_obs >= 2)]
            .groupby("date").mean_rh_mw.sum().reset_index(name="heat"))
-    fr = firms_monthly(tuple(ids))
+    fr = firms_monthly(field, tuple(ids))
     t = truth[truth.field.str.startswith(key)].copy()
     t["bopd"] = t.gross_bopd.fillna(t.value)
 
     x_dom = [pd.Timestamp("2012-01-01"), pd.Timestamp("2027-01-01")]
     x = alt.X("date:T", scale=alt.Scale(domain=x_dom), axis=alt.Axis(format="%Y", tickCount="year", title=None))
-    ev = pd.DataFrame(EVENTS.get(key, []), columns=["date", "event"])
-    ev["date"] = pd.to_datetime(ev["date"]) if len(ev) else ev["date"]
+    ev = events.loc[(events.field == key) & events.label.notna(), ["date", "label"]].rename(columns={"label": "event"})
     rules = alt.Chart(ev).mark_rule(color="#FFD166", strokeDash=[4, 3]).encode(x=x, tooltip=["event"])
     rule_text = alt.Chart(ev).mark_text(color="#FFD166", align="left", dx=4, dy=-4, fontSize=11, baseline="top").encode(
         x=x, y=alt.value(4), text="event")
@@ -158,14 +153,8 @@ with tab_field:
 # ---------------------------------------------------------------- findings
 with tab_find:
     st.markdown("### What the satellite catches")
-    res = pd.DataFrame({
-        "Event": ["Dussafu first oil, Sept 2018", "Etame production ship removed, 2022",
-                  "Etame shut-in for new storage vessel, late 2022", "Dussafu output +20%, 2025",
-                  "Etame output -9%, 2025", "Ezanga pipeline problems, Nov-Dec 2025"],
-        "Satellite": ["New flare appears that month", "Flare goes dark for good", "All 4 platform flares go quiet",
-                      "Flare heat +80%", "Flare heat +24%", "No change vs the year before"],
-        "Result": ["Caught", "Caught", "Caught", "Right direction", "Wrong direction", "Missed"],
-    })
+    res = (events.query("scored").sort_values("date")
+           .rename(columns={"event": "Event", "satellite": "Satellite", "result": "Result"})[["Event", "Satellite", "Result"]])
     colors = {"Caught": "#3BB273", "Right direction": "#8FCB9B", "Wrong direction": "#E07A5F", "Missed": "#E07A5F"}
     st.dataframe(res.style.map(lambda v: f"color: {colors.get(v, '')}; font-weight: 600", subset=["Result"]),
                  hide_index=True, width="stretch")

@@ -1,5 +1,9 @@
 # Flarewatch Gabon
 
+[![ci](https://github.com/Arthur0349/flarewatch-gabon/actions/workflows/ci.yml/badge.svg)](https://github.com/Arthur0349/flarewatch-gabon/actions/workflows/ci.yml)
+
+**Live dashboard:** LIEN_STREAMLIT
+
 **Can gas flares seen from space tell a commodity desk what is happening on Gabon's oil fields?**
 
 This project matches 14 years of night-time satellite flare detections (2012-2026) to Gabon's oil
@@ -25,12 +29,12 @@ Details: [`docs/RESULTS_v1.md`](docs/RESULTS_v1.md) (2012-2023) and [`docs/RESUL
 
 ## Sites identified (OSINT)
 
-| Field | Operator | How it was identified |
-| --- | --- | --- |
-| Etame Marin platforms (C01) | Vaalco (probable) | Platform + flare structure seen at all 4 sites on Sentinel-2 |
-| Dussafu, FPSO BW Adolo (C28) | BW Energy | Flare first appears the month of first oil |
-| Ezanga central production facility (C11) | Maurel & Prom | Map label "Centre de Production M&P" at the site |
-| PG2, Port-Gentil peninsula (C13) | Total Gabon per map label | Map label at the site |
+| Field | Operator | How it was identified | Confidence |
+| --- | --- | --- | --- |
+| Etame Marin platforms (C01) | Vaalco (probable) | Platform + flare structure seen at all 4 sites on Sentinel-2 | High |
+| Dussafu, FPSO BW Adolo (C28) | BW Energy | Flare first appears the month of first oil | High |
+| Ezanga central production facility (C11) | Maurel & Prom | Map label "Centre de Production M&P" at the site | Medium: flare flat in 2025 while M&P reports +24% flaring |
+| PG2, Port-Gentil peninsula (C13) | Total Gabon per map label | Map label at the site | High (location) |
 
 Full evidence: [`data/reference/field_matches.csv`](data/reference/field_matches.csv). One new hot spot near
 Port-Gentil was checked and ruled out (bare plot, likely waste burning).
@@ -43,22 +47,29 @@ pip install -r requirements.txt
 PYTHONPATH=src pytest -q                                 # test
 PYTHONPATH=src python analysis/first_calibration.py      # 2012-2023 results
 PYTHONPATH=src python analysis/firms_tests.py            # 2024-2026 results (needs FIRMS CSVs, below)
+PYTHONPATH=src python analysis/export_firms_monthly.py   # small FIRMS summary for the online dashboard
 streamlit run app/streamlit_app.py                       # dashboard
 ```
 
 FIRMS data: request a VIIRS archive download for the box `7.5,-4.5,14.6,2.4` (lon/lat) at
 [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/download/) and put the CSVs in `data/raw/firms/` (not tracked by git).
+The dashboard reads them if present, otherwise the committed summary `data/reference/firms_monthly_fields.csv`.
+
+Settings (clustering, FIRMS matching and cloud-proxy thresholds) live in `config/settings.yaml`. Field site IDs,
+confidence and evidence live in `data/reference/field_matches.csv`; dated events and how the satellite scored on
+them in `data/reference/events.csv`. Code and dashboard read both, nothing is hard-coded.
 
 ## Repository
 
 | Path | Contents |
 | --- | --- |
-| `src/flarewatch/` | Loaders (`eog_monthly`, `firms`), clustering and model code |
+| `src/flarewatch/` | Loaders (`eog_monthly`, `firms`, `fields`), clustering and model code |
 | `analysis/` | Scripts that reproduce the results |
-| `data/reference/` | Flare sites and monthly data for Gabon, field matches, new hot spots |
+| `data/reference/` | Flare sites and monthly data for Gabon, field matches, events, new hot spots, FIRMS summary |
 | `data/truth/` | Production and flaring reported by operators, with sources |
 | `docs/` | Results notes, OSINT guide, Google Earth layer |
 | `app/` | Streamlit dashboard |
+| `tests/` | Unit tests (cloud proxy, model split, reference data) and a synthetic end-to-end test |
 
 ## Data sources and credits
 

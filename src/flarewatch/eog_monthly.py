@@ -11,9 +11,10 @@ Key columns in the monthly file:
   bcm                EOG's estimate of gas flared that month (billion m3)
   active             1 if EOG flags the site active that month
 
-Site IDs here are EOG catalog IDs, so config/fields.yaml flare_site_ids should use them.
+Site IDs here are EOG catalog IDs, the same IDs used in data/reference/field_matches.csv.
 """
 import pandas as pd
+
 from .config import DATA
 
 REF = DATA / "reference"
