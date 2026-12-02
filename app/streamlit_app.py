@@ -18,7 +18,14 @@ sys.path.insert(0, str(ROOT / "src"))
 REF, TRUTH = ROOT / "data" / "reference", ROOT / "data" / "truth"
 ORANGE, GREY, BLUE = "#F0702A", "#8A8F98", "#4C9BE8"
 
-from flarewatch import fields  # noqa: E402  (needs the sys.path line above)
+import importlib  # noqa: E402
+
+from flarewatch import eog_monthly, fields, firms  # noqa: E402  (needs the sys.path line above)
+
+# Streamlit reruns only this file on a code change; modules under src/ stay cached in memory,
+# so a push that changes both would mix new app code with old package code. Reload them each run.
+for _m in (eog_monthly, fields, firms):
+    importlib.reload(_m)
 
 st.set_page_config(page_title="Flarewatch Gabon", layout="wide")
 
@@ -36,7 +43,6 @@ def load():
 @st.cache_data(show_spinner="Reading FIRMS detections...")
 def firms_monthly(field: str, site_ids: tuple[int, ...]):
     """Raw FIRMS CSVs if present (local), else the committed monthly summary (online)."""
-    from flarewatch import firms
     try:
         d = firms.match_sites(firms.load_night())
         return firms.monthly_signal(firms.clear_pass_signal(d, list(site_ids)))

@@ -41,6 +41,7 @@ Details: [`docs/RESULTS_v1.md`](docs/RESULTS_v1.md) (2012-2023) and [`docs/RESUL
 | Dussafu, FPSO BW Adolo (C28) | BW Energy | Flare first appears the month of first oil | High |
 | Ezanga central production facility (C11) | Maurel & Prom | Map label "Centre de Production M&P" at the site | Medium: flare flat in 2025 while M&P reports +24% flaring |
 | PG2, Port-Gentil peninsula (C13) | Total Gabon per map label | Map label at the site | High (location) |
+| Rabi, Rabi-Kounga licence (C03) | Assala Gabon per GEM | Field point in GEM's extraction tracker 0.8 km from the site | High (location) |
 
 Full evidence: [`data/reference/field_matches.csv`](data/reference/field_matches.csv). One new hot spot near
 Port-Gentil was checked and ruled out (bare plot, likely waste burning).
@@ -54,6 +55,7 @@ PYTHONPATH=src pytest -q                                 # test
 PYTHONPATH=src python analysis/first_calibration.py      # 2012-2023 results
 PYTHONPATH=src python analysis/firms_tests.py            # 2024-2026 results (needs FIRMS CSVs, below)
 PYTHONPATH=src python analysis/export_firms_monthly.py   # small FIRMS summary for the online dashboard
+PYTHONPATH=src python analysis/osm_candidates.py         # OSM features near unidentified sites (needs the Geofabrik file, below)
 streamlit run app/streamlit_app.py                       # dashboard
 ```
 
@@ -83,6 +85,10 @@ them in `data/reference/events.csv`. Code and dashboard read both, nothing is ha
   Colorado School of Mines (Elvidge et al., 2013, *Remote Sensing* 5(9)). Subject to EOG's data terms.
 - **NASA FIRMS** VIIRS active fire detections (S-NPP, NOAA-20, NOAA-21).
 - **Copernicus Sentinel-2** imagery, via Copernicus Browser.
+- **Global Energy Monitor**, Global Oil and Gas Extraction Tracker, March 2026 release (CC BY 4.0). Only 2 Gabon fields
+  listed; its Ezanga point is offshore near Mayumba, about 320 km from the onshore facility, so not used for Ezanga.
+- **OpenStreetMap** contributors (ODbL), via the Geofabrik Gabon extract (`analysis/osm_candidates.py`; put
+  `gabon-latest.osm.pbf` from download.geofabrik.de/africa in `data/raw/`).
 - **Production and flaring:** annual reports of BW Energy, Maurel & Prom and Vaalco Energy (10-K).
 
 ## Limits and next steps
