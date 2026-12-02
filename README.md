@@ -55,6 +55,7 @@ PYTHONPATH=src pytest -q                                 # test
 PYTHONPATH=src python analysis/first_calibration.py      # 2012-2023 results
 PYTHONPATH=src python analysis/firms_tests.py            # 2024-2026 results (needs FIRMS CSVs, below)
 PYTHONPATH=src python analysis/export_firms_monthly.py   # small FIRMS summary for the online dashboard
+PYTHONPATH=src python analysis/startups.py              # look for the 2025-26 onshore start-ups in FIRMS
 PYTHONPATH=src python analysis/osm_candidates.py         # OSM features near unidentified sites (needs the Geofabrik file, below)
 streamlit run app/streamlit_app.py                       # dashboard
 ```

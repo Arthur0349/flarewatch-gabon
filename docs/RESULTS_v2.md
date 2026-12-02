@@ -22,6 +22,12 @@ August (when the monthly signal is complete), the satellite led by about 6 weeks
 market knew it would happen: the satellite gave its timing. In 2026 the operator disclosed the October maintenance
 mid-month, so no lead.
 
+## Start-up tests (to run: `analysis/startups.py`)
+Two onshore fields started recently, both at operators that publish far less than BW Energy:
+- Autour (KOREG, first Gabonese private operator), first oil 27 Nov 2025 (World Oil, 28 Nov 2025).
+- Grand N'Gongui (Assala, owned by Gabon Oil Company since 2024), first oil reported 16 Apr 2026 (World Oil).
+The script looks for new persistent hot spots that appear around those dates, and for known flares that get busier.
+
 ## What we learned
 - Operators change how much gas they flare (gas reinjection, fuel use, reduction programmes), so flaring drifts
   away from oil output. Moderate changes (5-20%) are drowned by that drift and by cloud noise.

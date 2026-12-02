@@ -1,0 +1,5 @@
+complex,site_id,site_bcm,dist_km,name,operator,kind,osm_id,osm_lat,osm_lon
+C02,1357,0.507,1.89,SR4,,landuse=industrial,way/696457810,-1.58941152,9.990592160000002
+C09,1345,0.078,0.18,Diga5,,landuse=industrial,way/701099046,-1.7776811600000002,9.81253682
+C03,1320,0.063,1.89,Rabi Kounga,,landuse=quarry,way/802495231,-1.9434453909090907,9.8587374
+C09,1300,0.051,1.65,Diga5,,landuse=industrial,way/701099046,-1.7776811600000002,9.81253682
