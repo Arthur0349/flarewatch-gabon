@@ -28,6 +28,18 @@ Two onshore fields started recently, both at operators that publish far less tha
 - Grand N'Gongui (Assala, owned by Gabon Oil Company since 2024), first oil reported 16 Apr 2026 (World Oil).
 The script looks for new persistent hot spots that appear around those dates, and for known flares that get busier.
 
+Results (Dec 2026):
+- Grand N'Gongui: catalog site 1319 (complex C19, -2.42 / 9.87) was dark from Sep 2025 to Apr 2026 (0-3% of clear
+  passes), then lit up in May 2026 (21%, 20-29% through July) and faded from September (15%, 10%, 4% in Nov). The
+  same months of 2025 were at 4-6%, and the median site shows no change, so this is not seasonal or sensor drift.
+  Timing fits a start-up; location does not yet (press puts GNG south of Gamba, 1319 is ~30 km NNW of it).
+  Rated 'Probable' until Sentinel-2 or a licence map settles it. No lead: Assala announced first oil in mid-April.
+  The autumn fade is worth watching: either gas handling came on line, or the ramp-up stalled.
+- Autour (KOREG): nothing usable. Expected start rate was ~1,000 b/d, probably too small a flare for FIRMS, and
+  sources disagree on its province. The one new hot spot near the date (-3.85 / 13.14) was seen on 9 nights only.
+- Also noted: C09 site 1326 heats up from Sep 2025 (peaks Dec-Feb), then turns erratic; not a clean step. C03 site
+  1277 rises May-Jul 2026 but did the same in 2025: seasonal, not an event.
+
 ## What we learned
 - Operators change how much gas they flare (gas reinjection, fuel use, reduction programmes), so flaring drifts
   away from oil output. Moderate changes (5-20%) are drowned by that drift and by cloud noise.
