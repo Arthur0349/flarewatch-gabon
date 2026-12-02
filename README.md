@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/Arthur0349/flarewatch-gabon/actions/workflows/ci.yml/badge.svg)](https://github.com/Arthur0349/flarewatch-gabon/actions/workflows/ci.yml)
 
-**Live dashboard:** LIEN_STREAMLIT
+**Live dashboard:** [flarewatch-gabon.streamlit.app](https://flarewatch-gabon.streamlit.app/)
 
 **Can gas flares seen from space tell a commodity desk what is happening on Gabon's oil fields?**
 
