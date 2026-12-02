@@ -11,6 +11,16 @@ Flares catch **big on/off events**, not production levels or moderate disruption
 | Dussafu output +20%, 2025 vs 2024 | More flaring | Heat per clear pass +80% | Right direction |
 | Etame output -9%, 2025 vs 2024 | Less flaring | Heat per clear pass +24% | Wrong direction |
 | Ezanga pipeline problems, Nov-Dec 2025 (-15% q/q) | Flare dims | Same as Nov-Dec 2024 | Not caught |
+| Dussafu annual maintenance (3 weeks), Q3 2025 | Flare dims | Seen on 1 of 23 clear passes in Aug, 0 of 5 in Sep (vs ~50% Jun-Jul) | Caught, ~6 weeks before disclosure |
+| Dussafu well shut in (pump failure), most of Q3 2026 | Less flaring | Heat per clear pass 1.6 MW (Feb) down to 0.1 MW (Aug) | Right direction |
+| Dussafu maintenance moved to Oct 2026 | Flare dims | 0 of 5 clear passes in Oct | Caught (thin sample), no lead |
+
+## Lead time (added Dec 2026)
+BW Energy first disclosed the 2025 maintenance in its Q3 operational update of 15 Oct 2025. The Q2 results press
+release (1 Aug 2025) does not mention it; the full Q2 report PDF is still to be checked. Counting from the end of
+August (when the monthly signal is complete), the satellite led by about 6 weeks. The maintenance is annual, so the
+market knew it would happen: the satellite gave its timing. In 2026 the operator disclosed the October maintenance
+mid-month, so no lead.
 
 ## What we learned
 - Operators change how much gas they flare (gas reinjection, fuel use, reduction programmes), so flaring drifts

@@ -19,3 +19,10 @@ def test_scored_events_have_a_result():
     assert e.loc[e.scored, "result"].notna().all()
     caught, scored = fields.score_summary()
     assert 0 < caught <= scored
+
+
+def test_lead_days_counts_from_end_of_seen_month():
+    import pandas as pd
+    e = pd.DataFrame({"seen": ["2025-08", None], "announced": pd.to_datetime(["2025-10-15", None])})
+    assert fields.lead_days(e).iloc[0] == 45
+    assert pd.isna(fields.lead_days(e).iloc[1])

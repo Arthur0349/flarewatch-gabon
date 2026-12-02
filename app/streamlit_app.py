@@ -153,8 +153,14 @@ with tab_field:
 # ---------------------------------------------------------------- findings
 with tab_find:
     st.markdown("### What the satellite catches")
-    res = (events.query("scored").sort_values("date")
-           .rename(columns={"event": "Event", "satellite": "Satellite", "result": "Result"})[["Event", "Satellite", "Result"]])
+    def lead_text(d):
+        if pd.isna(d):
+            return ""
+        return f"{d / 7:.0f} weeks ahead" if d >= 7 else "none (operator first or same time)"
+
+    res = (events.query("scored").sort_values("date").assign(lead=lambda d: d.lead_days.map(lead_text))
+           .rename(columns={"event": "Event", "satellite": "Satellite", "result": "Result", "lead": "Lead vs announcement"})
+           [["Event", "Satellite", "Result", "Lead vs announcement"]])
     colors = {"Caught": "#3BB273", "Right direction": "#8FCB9B", "Wrong direction": "#E07A5F", "Missed": "#E07A5F"}
     st.dataframe(res.style.map(lambda v: f"color: {colors.get(v, '')}; font-weight: 600", subset=["Result"]),
                  hide_index=True, width="stretch")
@@ -162,7 +168,9 @@ with tab_find:
         "- **Levels fail:** estimating barrels from flare heat did worse than a naive average (32-43% error vs 16-23%).\n"
         "- **Why:** operators keep changing how much gas they flare rather than reuse. Maurel & Prom cut flaring 47% "
         "from 2020 to 2022 while output fell 13%, then raised it 24% in 2025 while output fell 6%.\n"
-        "- **What works:** big binary changes (start-ups, shutdowns, facility swaps) stand out clearly.")
+        "- **What works:** big binary changes (start-ups, shutdowns, facility swaps) stand out clearly.\n"
+        "- **Lead time:** Dussafu's 2025 maintenance shows as a dark flare in August; BW Energy disclosed it on "
+        "15 October, about 6 weeks after the August data closed. In 2026 the operator spoke the same month.")
     yearly = (monthly[monthly.type == "upstream"].assign(year=lambda d: d.date.dt.year)
               .query("year >= 2013 and year <= 2023").groupby("year").bcm.sum().reset_index())
     st.altair_chart(alt.Chart(yearly).mark_bar(color=ORANGE).encode(

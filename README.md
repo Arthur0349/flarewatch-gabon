@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/Arthur0349/flarewatch-gabon/actions/workflows/ci.yml/badge.svg)](https://github.com/Arthur0349/flarewatch-gabon/actions/workflows/ci.yml)
 
-**Live dashboard:** LIEN_STREAMLIT
+**Live dashboard:** [flarewatch-gabon.streamlit.app](https://flarewatch-gabon.streamlit.app/)
 
 **Can gas flares seen from space tell a commodity desk what is happening on Gabon's oil fields?**
 
@@ -14,14 +14,20 @@ reported by the operators.
 
 Flares reveal **big on/off events**, not production levels or moderate disruptions.
 
-| Event | What the satellite shows | Result |
-| --- | --- | --- |
-| Dussafu (BW Energy) first oil, Sept 2018 | A new flare appears that month | Caught |
-| Etame (Vaalco) production ship removed, 2022 | Its flare goes dark for good | Caught |
-| Etame shut-in to connect a new storage vessel, late 2022 | All 4 platform flares go quiet | Caught |
-| Dussafu output +20%, 2025 | Flare heat +80% | Right direction |
-| Etame output -9%, 2025 | Flare heat +24% | Wrong direction |
-| Ezanga (Maurel & Prom) pipeline problems, Nov-Dec 2025 | No change | Missed |
+| Event | What the satellite shows | Result | Lead vs announcement |
+| --- | --- | --- | --- |
+| Dussafu (BW Energy) first oil, Sept 2018 | A new flare appears that month | Caught |  |
+| Etame (Vaalco) production ship removed, 2022 | Its flare goes dark for good | Caught |  |
+| Etame shut-in to connect a new storage vessel, late 2022 | All 4 platform flares go quiet | Caught |  |
+| Dussafu output +20%, 2025 | Flare heat +80% | Right direction |  |
+| Etame output -9%, 2025 | Flare heat +24% | Wrong direction |  |
+| Ezanga (Maurel & Prom) pipeline problems, Nov-Dec 2025 | No change | Missed |  |
+| Dussafu annual maintenance (3 weeks), Q3 2025 | Flare almost dark Aug-Sep (1 of 23 clear passes in Aug) | Caught | ~6 weeks (BW Energy disclosed it 15 Oct 2025) |
+| Dussafu well shut in (pump failure), Q3 2026 | Flare heat falls through the summer | Right direction | |
+| Dussafu maintenance moved to October 2026 | No detection in October (only 5 clear passes) | Caught | None (disclosed mid-month) |
+
+Lead time is counted conservatively, from the end of the month the satellite shows the event. Note the 2025
+maintenance was annual, so its occurrence was expected: the satellite pinned down its timing.
 
 Estimating barrels from flare heat does worse than a naive average (32-43% error against 16-23%):
 operators keep changing how much gas they flare rather than reuse, so flaring drifts away from oil output.

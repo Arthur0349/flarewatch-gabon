@@ -1,7 +1,9 @@
 """Field definitions read from data/reference: the single source for site IDs and known events.
 
 field_matches.csv  one row per identified field: operator, EOG site IDs, confidence, evidence
-events.csv         dated events per field (label = chart marker), and how the satellite scored on them
+events.csv         dated events per field (label = chart marker), how the satellite scored on them,
+                   and for lead-time tests: `seen` (month the satellite shows it) and `announced`
+                   (date of the operator's first public statement)
 """
 import pandas as pd
 
@@ -33,9 +35,20 @@ def sites_for(prefix: str) -> list[int]:
 
 
 def events() -> pd.DataFrame:
-    e = pd.read_csv(REF / "events.csv", parse_dates=["date"])
+    e = pd.read_csv(REF / "events.csv", parse_dates=["date", "announced"])
     e["scored"] = e["scored"].eq("yes")
+    e["lead_days"] = lead_days(e)
     return e
+
+
+def lead_days(e: pd.DataFrame) -> pd.Series:
+    """Days between the satellite signal being usable and the operator's announcement.
+
+    Conservative: a monthly signal only counts once its month has closed, so the clock starts
+    at the END of the `seen` month. Negative = the operator spoke first.
+    """
+    seen_end = pd.PeriodIndex(e["seen"], freq="M").end_time.normalize()
+    return (pd.to_datetime(e["announced"]) - seen_end).dt.days
 
 
 def score_summary() -> tuple[int, int]:
