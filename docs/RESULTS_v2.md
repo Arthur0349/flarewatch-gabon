@@ -33,7 +33,11 @@ Results (Dec 2026):
   passes), then lit up in May 2026 (21%, 20-29% through July) and faded from September (15%, 10%, 4% in Nov). The
   same months of 2025 were at 4-6%, and the median site shows no change, so this is not seasonal or sensor drift.
   Timing fits a start-up; location does not yet (press puts GNG south of Gamba, 1319 is ~30 km NNW of it).
-  Rated 'Probable' until Sentinel-2 or a licence map settles it. No lead: Assala announced first oil in mid-April.
+  Site identified Dec 2026 on Google satellite imagery: 1319 is Assala's ATORA production facility (processing
+  plant, camp, lagoon jetty, cluster well pad, and two flare pits 300 m north with a visible flame). Atora (Atora II
+  licence) borders Mutamba Iroru II, the GNG licence: Assala's Magoga-A well (Mar 2026) was drilled from one into
+  the other. So GNG output or gas may be routed through Atora, but that is not confirmed.
+  Rated 'Probable' until the link to GNG is confirmed. No lead: Assala announced first oil in mid-April.
   The autumn fade is worth watching: either gas handling came on line, or the ramp-up stalled.
 - Autour (KOREG): nothing usable. Expected start rate was ~1,000 b/d, probably too small a flare for FIRMS, and
   sources disagree on its province. The one new hot spot near the date (-3.85 / 13.14) was seen on 9 nights only.
