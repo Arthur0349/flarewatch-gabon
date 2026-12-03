@@ -50,3 +50,11 @@ def test_log_is_append_only(tmp_path, monkeypatch):
     assert len(live.log_new(longer, "2026-12-05")) == 0
     log = pd.read_csv(tmp_path / "alerts.csv")
     assert len(log) == 1 and log.logged_on.iloc[0] == "2026-12-03"
+
+
+def test_empty_satellite_answer_does_not_break_matching():
+    import io
+    empty = pd.read_csv(io.StringIO(API.splitlines()[0] + "\n"), dtype={"acq_time": str, "version": str})
+    d = pd.concat([empty.astype(object), api_frame()], ignore_index=True)
+    det, passes = live.split(live.normalise(d))
+    assert list(det.site_id) == [1339]

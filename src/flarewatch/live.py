@@ -34,6 +34,10 @@ DET_COLS = ["acq_date", "acq_time", "satellite", "latitude", "longitude", "frp",
 def normalise(d: pd.DataFrame) -> pd.DataFrame:
     """FIRMS rows (download tool or API) -> night rows with the columns the alarm needs."""
     d = d[d.daynight == "N"].copy()
+    # an empty answer from one satellite turns columns into 'object' when concatenated: force numbers
+    for c in ("latitude", "longitude", "frp"):
+        d[c] = pd.to_numeric(d[c], errors="coerce")
+    d = d.dropna(subset=["latitude", "longitude"])
     d["satellite"] = d.satellite.astype(str).map(SAT).fillna(d.satellite.astype(str))
     d["acq_time"] = d.acq_time.astype(str).str.zfill(4)
     d["date"] = pd.to_datetime(d.acq_date)
