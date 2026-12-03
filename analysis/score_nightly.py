@@ -1,35 +1,50 @@
-"""Score the nightly FIRMS alarm against disclosed events: PYTHONPATH=src python analysis/score_nightly.py
+"""Score the nightly FIRMS alarm against disclosed events: PYTHONPATH=src python analysis/score_nightly.py [--quick]
 
-Needs the FIRMS CSVs in data/raw/firms/, including the 2012+ history downloaded with the
-custom box 7.5,-4.5,14.6,2.4 (a 'Country = Gabon' download drops all offshore detections).
+Runs from the committed history (data/processed/night_*.csv.gz), so no raw download is needed.
+Compares rule-v1 with three null models (src/flarewatch/nulls.py): uniform random dates (the original v3
+test), same time of year, and dates with a similar number of clear passes. Each is run on three event lists:
+the v3 list (built before the alarm review), the reviewed list, and the reviewed list without the one event
+found after seeing its alarm (Hibiscus / Ruche, `found_via = after_alarm`).
 """
+import sys
+
 import pandas as pd
 
-from flarewatch import firms, nightly
+from flarewatch import live, nightly, nulls
 from flarewatch.config import DATA
 
-d = firms.match_sites(firms.load_night())
-det = d[d.site_id > 0]
-passes = d[["pass_id", "date", "satellite"]].drop_duplicates("pass_id")
-cl = nightly.field_passes(det, passes)
-eps = nightly.episodes(nightly.alarms(cl))
+N = 300 if "--quick" in sys.argv else 2000
+det, passes = live.load_history()
+det = det[det.site_id > 0]
+passes = passes[["pass_id", "date", "satellite"]].drop_duplicates("pass_id")
+cl, a, eps = live.run_alarm(det, passes)
 
 truth = pd.read_csv(DATA / "reference" / "outage_truth.csv", parse_dates=["start", "end"])
 active = {"Etame": ("2013-01-01", "2026-11-30"), "Dussafu": ("2018-10-01", "2026-11-30"),
           "Ezanga": ("2013-01-01", "2026-11-30")}
-h, n, good, ne, caught = nightly.score(truth, eps)
-rnd = nightly.permutation(truth, eps, active)
-print(f"FIRMS night detections {d.date.min():%Y-%m-%d} to {d.date.max():%Y-%m-%d}")
-print(f"Events caught: {h} of {n} (random dates: {rnd.caught.mean():.1f}; p = {(rnd.caught >= h).mean():.3f})")
-print(f"Alarm episodes matching an event: {good} of {ne} ({good / max(ne, 1):.0%}; random: {rnd.precision.mean():.0%})")
-for f, start, alarm in caught:
+lists = {
+    "v3 list (before review)": truth[truth.found_via == "disclosure_search"],
+    "reviewed list": truth,
+    "reviewed, without after-alarm": truth[truth.found_via != "after_alarm"],
+}
+print(f"FIRMS night detections {det.date.min():%Y-%m-%d} to {det.date.max():%Y-%m-%d}, {N} random draws per null")
+rows = []
+for name, t in lists.items():
+    h, n, good, ne, caught = nightly.score(t, eps)
+    for how in ("uniform", "season", "clear"):
+        r = nulls.matched_permutation(t, eps, active, how=how, cl=cl, n=N)
+        rows.append({"events": name, "null": how, "caught": f"{h} of {n}", "chance": round(r.caught.mean(), 2),
+                     "p": round((r.caught >= h).mean(), 4), "precision": f"{good}/{ne} ({good / max(ne, 1):.0%})",
+                     "chance precision": f"{r.precision.mean():.0%}"})
+pd.set_option("display.width", 200)
+print(pd.DataFrame(rows).to_string(index=False))
+print("p is not corrected for the 4 window/threshold settings tried (multiply by 4 for a Bonferroni bound).")
+for f, start, alarm in nightly.score(truth, eps)[4]:
     print(f"  caught {f} event of {start}: first alarm {alarm}")
-# Robustness: only events dated to the day (date_confidence exact/approx). Wide month/quarter windows are
-# already fair (random dates keep the same durations), but this shows how much rests on them.
 day = truth[truth.date_confidence.isin(["exact", "approx"]) & (truth.kind != "partial")]
 h2, n2, _, _, _ = nightly.score(day, eps)
-rnd2 = nightly.permutation(day, eps, active)
-print(f"Day-dated events only: {h2} of {n2} (random: {rnd2.caught.mean():.1f}; p = {(rnd2.caught >= h2).mean():.3f})")
-print(f"Alarm episodes per year, all {cl.unit.nunique()} fields: {len(eps) / 14.9:.1f}")
-pd.set_option("display.width", 200)
+r2 = nulls.matched_permutation(day, eps, active, how="season", n=N)
+print(f"Day-dated events only: {h2} of {n2} (same-season chance: {r2.caught.mean():.1f}; p = {(r2.caught >= h2).mean():.3f})")
+print(f"Alarm episodes per year, all {cl.unit.nunique()} units: {len(eps) / 14.9:.1f}; "
+      f"on the 3 scored fields: {eps.field.isin(active).sum() / 14.9:.1f}")
 print(eps[eps.field.isin(active)].to_string(index=False))

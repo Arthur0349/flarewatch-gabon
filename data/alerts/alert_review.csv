@@ -1,0 +1,15 @@
+unit,kind,first_alarm,field,status,first_disclosure,lead_days,evidence,reviewed_on
+C01,drop,2013-09-03,Etame,unexplained,,,"Q3 2013 drilling and workover programme, platform output curtailed during rig moves; no dated stop found",2026-12-03
+C01,drop,2018-09-20,Etame,false_alarm,,,"Q3 2018 production above guidance after the Avouma workovers; 1-day alarm",2026-12-03
+C01,drop,2019-08-26,Etame,confirmed,2019-05-08,-110,"VAALCO Q3 2019: ~9-day full-field shutdown in August 2019 (planned, flagged in advance)",2026-12-03
+C01,drop,2019-10-09,Etame,partial,,,"Jack-up on the platform (Etame 9P appraisal) and three wells shut in, no field stop",2026-12-03
+C01,drop,2020-09-28,Etame,confirmed,2020-08-06,-53,"VAALCO: 6-day full-field turnaround in September 2020 (planned, flagged in advance)",2026-12-03
+C01,drop,2020-11-02,Etame,partial,2021-03-09,127,"VAALCO Q4 2020: production curtailed for Gabon's OPEC+ quota",2026-12-03
+C01,drop,2020-12-10,Etame,partial,2021-03-09,89,"Same OPEC+ curtailment as the November 2020 alarm",2026-12-03
+C01,drop,2022-09-29,Etame,confirmed,2022-03-01,-212,"VAALCO: FPSO disconnected late Sep 2022, first oil to FSO 18 Oct (planned, flagged in advance)",2026-12-03
+C01,drop,2024-10-18,Etame,false_alarm,,,"VAALCO: July 2025 was the first full-field maintenance since the 2022 FSO; Oct-Nov 2024 liftings normal",2026-12-03
+C11,drop,2019-11-02,Ezanga,false_alarm,,,"M&P: no production interruption in 2019",2026-12-03
+C28,drop,2025-08-15,Dussafu,confirmed,2025-10-15,61,"BW Energy Q3 2025 update (15 Oct): three weeks of planned maintenance; not in the 1 Aug 2025 H1 results release (full H1 report not checked)",2026-12-03
+C28,rise,2018-10-29,Dussafu,confirmed,2018-09-20,-39,"Tortue first oil Sept 2018; alarm 8 days after the scoring window, scored as a miss",2026-12-03
+C28,rise,2023-05-08,Dussafu,confirmed,2023-04-10,-28,"Hibiscus / Ruche first oil 10 Apr 2023; event found after seeing this alarm (found_via = after_alarm)",2026-12-03
+C28,rise,2023-06-17,Dussafu,corroborated,,,"Second Hibiscus / Ruche well mid-June 2023, Q2 output more than doubled; outside the scoring window of the first-oil event",2026-12-03

@@ -1,0 +1,72 @@
+# Pre-registration: prospective test of rule-v1 (written 3 Dec 2026)
+
+The historical tests cannot settle whether the alarm works: the truth list, the corrections and the
+settings were all chosen with the 2012-2026 events in view (docs/RESULTS_v3.md, docs/REVIEW_4.md). This file
+fixes, before any prospective alarm exists, what will be counted, when, and what counts as success.
+It is changed only by appending dated amendments at the bottom, never by editing the text above them.
+
+## 1. What is frozen
+- **Rule:** git tag `rule-v1` (commit `f0693f9`, 3 Dec 2026). `nightly.field_passes`, `nightly.alarms`,
+  `nightly.episodes`, the site catalog and the field names used by `python -m flarewatch.live` do not change
+  during the test window. A rule-v2 may run beside it, logged with `rule = rule-v2`, and is evaluated separately.
+- **Log:** `data/alerts/alerts.csv` is append-only. Rows with `logged_on = backfill` are history; prospective
+  alarms are the rows with a real `logged_on` date. The GitHub issue opened for each alarm is its timestamp.
+- **Historical truth list:** `data/reference/outage_truth.csv` rows dated before 3 Dec 2026 are not edited or
+  added to during the window.
+
+## 2. Window and dates
+- **Alarms counted:** episodes whose first alarm falls between 3 Dec 2026 and 2 Dec 2028 (two years).
+- **Interim report:** 30 Jun 2027 and 31 Jan 2028. Descriptive only: no success or failure call, no rule change.
+- **Final classification:** by 31 Mar 2029, after the operators' Q4 2028 updates.
+
+## 3. Fields
+- **Primary:** Etame (Vaalco), Dussafu (BW Energy), Ezanga (Maurel & Prom). These operators publish
+  field-level operational news, so an alarm can be checked.
+- **Secondary:** all other units. Reported (status counts, alarms per year) but not part of the success call,
+  because most have no operator disclosure to check against.
+
+## 4. How alarms are classified (`data/alerts/alert_review.csv`)
+Each alarm gets one status, with the evidence and the date of the review:
+
+| Status | Meaning |
+| --- | --- |
+| `pending` | Not yet reviewed, or the operator has not reported on that quarter yet |
+| `confirmed` | An operator disclosure, independent of the satellite, dates a full stop or start-up inside the scoring window (3 days before to 21 days after the event) |
+| `partial` | Operator documents a real but partial change (curtailment, some wells shut in) |
+| `corroborated` | No operator statement, but other independent evidence (output change, press, vessel movements) supports an event |
+| `unexplained` | Nothing found after checking the operator's next quarterly update |
+| `false_alarm` | The operator documents normal operations over the window |
+| `observation_artifact` | Too few clear passes or a known sensor problem explains the alarm |
+
+`first_disclosure` is the first public statement by anyone (operator, press, regulator) that the event was
+planned or under way; `lead_days = first_disclosure - first_alarm`. Positive means the satellite was first.
+Advance guidance of a planned maintenance counts as a disclosure.
+
+## 5. How events are found (recall)
+Every quarter, within 30 days of the last of the three operators' operational updates, the updates are read
+in full and every stop, start-up or curtailment of 5 days or more on the three fields is added to
+`outage_truth.csv` with `found_via = prospective_sweep`. An event found only by checking an alarm is added with
+`found_via = after_alarm`: it can confirm that alarm (precision) but is left out of recall.
+
+## 6. Data
+Lead time is measured on what the daily run actually produced (NRT data). The monthly NRT/archive check
+(`analysis/parity_check.py`, `data/alerts/parity.json`) is a validity condition: if a primary field's
+detection rate on clear passes differs by more than 0.10 between NRT and archive, or an alarm episode appears
+in one and not the other, that period is re-scored on archive data and both results are reported.
+
+## 7. Success criteria (primary fields)
+Chance reference, from the historical same-season null: 14% of alarms match an event by luck.
+
+- **Supports the alarm:** at least 3 alarms, at least 30% `confirmed`, and at least one `confirmed` alarm
+  with positive `lead_days`.
+- **Against the alarm:** at least 3 alarms and 14% or fewer `confirmed`; or at least 3 `prospective_sweep`
+  full stops of a week or more on Etame or Dussafu with clear observations, none caught.
+- **Inconclusive:** anything else, including fewer than 3 alarms.
+
+Expected volume, stated honestly: rule-v1 raised 0.9 alarms a year on the three primary fields in 2012-2026
+(about 12 a year across all 37 units). Two years will probably give 1 to 3 primary alarms, so "inconclusive"
+is the most likely outcome. That is why section 3 reports the secondary fields, and why more fields
+(Nightfire, Niger Delta) matter for sample size and not only for showing that the method transfers.
+
+## Amendments
+(none)

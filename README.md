@@ -11,7 +11,8 @@ fields, identifies the fields on satellite imagery, and tests the flare signal a
 reported by the operators.
 
 
-> **Status (Dec 2026):** systematic test in [docs/RESULTS_v3.md](docs/RESULTS_v3.md), alarm review in [docs/ALARM_REVIEW.md](docs/ALARM_REVIEW.md). Nightly field-level alarm: 5 of 23 documented events caught against 1.3 expected by chance (p = 0.006), 36% of alarms match a real event (10% by chance). Works on large flares and stops of a week or more; not on faint flares. Runs daily since 3 Dec 2026 (rule-v1, alerts logged in data/alerts).
+> **Status (Dec 2026):** a nightly field-level alarm catches 5 of 23 documented stops and start-ups. How much better than chance depends on what "chance" means: p = 0.006 against random dates, p = 0.013 to 0.12 against random dates **in the same season**, because planned maintenance and false alarms both cluster in Aug-Nov ([RESULTS_v3](docs/RESULTS_v3.md), [review 4](docs/REVIEW_4.md)). Borderline evidence, not proof. One hit came before any public disclosure (Dussafu Q3 2025, alarm 61 days before BW Energy's update). Works on large flares and stops of a week or more, not on faint flares. Frozen as rule-v1 and running daily since 3 Dec 2026; the prospective test and its success criteria are fixed in advance in [PREREGISTRATION.md](docs/PREREGISTRATION.md).
+
 ## Findings
 
 Flares reveal **big on/off events**, not production levels or moderate disruptions.
@@ -26,7 +27,7 @@ Flares reveal **big on/off events**, not production levels or moderate disruptio
 | Ezanga (Maurel & Prom) pipeline problems, Nov-Dec 2025 | No change | Missed |  |
 | Dussafu annual maintenance (3 weeks), Q3 2025 | Flare almost dark Aug-Sep (1 of 23 clear passes in Aug) | Caught | ~6 weeks (BW Energy disclosed it 15 Oct 2025) |
 | Dussafu well shut in (pump failure), Q3 2026 | Flare heat falls through the summer | Right direction | |
-| Dussafu maintenance moved to October 2026 | No detection in October (only 5 clear passes) | Caught | None (disclosed mid-month) |
+| Dussafu maintenance moved to October 2026 | No detection in October, but only 5 clear passes: rule-v1 raised no alarm | Seen, no alarm | None (disclosed mid-month) |
 
 Lead time is counted conservatively, from the end of the month the satellite shows the event. Note the 2025
 maintenance was annual, so its occurrence was expected: the satellite pinned down its timing.
@@ -54,7 +55,7 @@ Port-Gentil was checked and ruled out (bare plot, likely waste burning).
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[app,osm,dev]"                         # installs the flarewatch package and its tools
 pytest -q                                                # test
-python analysis/score_nightly.py          # v3: nightly outage alarm vs random dates
+python analysis/score_nightly.py          # nightly alarm vs three random-date nulls (runs from committed history)
 python analysis/score_outages.py          # v3: monthly version
 python analysis/first_calibration.py      # 2012-2023 results
 python analysis/firms_tests.py            # 2024-2026 results (needs FIRMS CSVs, below)
@@ -80,7 +81,8 @@ them in `data/reference/events.csv`. Code and dashboard read both, nothing is ha
 | `analysis/` | Scripts that reproduce the results |
 | `data/reference/` | Flare sites and monthly data for Gabon, field matches, events, new hot spots, FIRMS summary |
 | `data/truth/` | Production and flaring reported by operators, with sources |
-| `docs/` | Results notes, OSINT guide, Google Earth layer |
+| `docs/` | Results notes, alarm review, review 4, pre-registration, data provenance, OSINT guide, Google Earth layer |
+| `data/alerts/` | Daily alert log (append-only), alarm review with status and lead time, daily status, NRT/archive parity |
 | `app/` | Streamlit dashboard |
 | `tests/` | Unit tests (cloud proxy, model split, reference data) and a synthetic end-to-end test |
 

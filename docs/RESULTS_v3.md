@@ -78,3 +78,29 @@ large flares (Etame, Dussafu) and stops of about a week or more. It does not wor
 
 Next: EOG Nightfire **nightly** detections (free account) at weekly resolution, and the offshore
 FIRMS history (custom-box download) to test the same rule nightly on Etame and Dussafu.
+
+## Matched nulls (review 4, Dec 2026, `analysis/score_nightly.py`, `src/flarewatch/nulls.py`)
+The uniform random-date test above ignores when things happen. Two matched nulls, 2,000 draws each:
+**season** keeps each event at the same time of year (+/- 15 days) in another year; **clear** places it on dates
+whose scoring window holds about as many clear passes for that field.
+
+| Event list | Caught | Uniform | Same season | Similar clear passes |
+| --- | --- | --- | --- | --- |
+| v3 list, built before the alarm review (16) | 4 | p = 0.003 | **p = 0.013** | p = 0.002 |
+| Reviewed list (23) | 5 | p = 0.007 | p = 0.021 | p = 0.003 |
+| Reviewed, without the event found after its alarm (22) | 4 | p = 0.024 | **p = 0.116** | p = 0.022 |
+
+Chance precision under the same-season null is 9-14% (alarms matching an event by luck), against 5-9% uniform.
+
+What it means:
+- **Clouds are not the problem.** Matching on clear passes changes nothing.
+- **The calendar is.** Etame and Dussafu do their planned maintenance in Aug-Oct, and that is also when most
+  alarms fire, true or false. A desk that simply expects "Etame turnaround in Q3" already gets part of what
+  the alarm gives. The satellite's added value is the timing within the season, and stops outside it.
+- The most defensible figure is the v3 list against the same-season null: p = 0.013, about 0.05 after a
+  Bonferroni correction for the four settings tried. A borderline signal, not proof.
+- Only one of the five hits came before any public disclosure (Dussafu Q3 2025, +61 days). The other four
+  were planned events flagged in advance, or a first-oil release published before the alarm
+  (`data/alerts/alert_review.csv`).
+
+The prospective test that decides is defined in [PREREGISTRATION.md](PREREGISTRATION.md).

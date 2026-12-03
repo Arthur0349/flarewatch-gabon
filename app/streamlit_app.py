@@ -180,7 +180,8 @@ with tab_find:
     res = (events.query("scored").sort_values("date").assign(lead=lambda d: d.lead_days.map(lead_text))
            .rename(columns={"event": "Event", "satellite": "Satellite", "result": "Result", "lead": "Lead vs announcement"})
            [["Event", "Satellite", "Result", "Lead vs announcement"]])
-    colors = {"Caught": "#3BB273", "Probable": "#C9B458", "Right direction": "#8FCB9B", "Wrong direction": "#E07A5F", "Missed": "#E07A5F"}
+    colors = {"Caught": "#3BB273", "Probable": "#C9B458", "Right direction": "#8FCB9B", "Wrong direction": "#E07A5F",
+              "Missed": "#E07A5F", "Seen, no alarm": "#C9B458"}
     st.dataframe(res.style.map(lambda v: f"color: {colors.get(v, '')}; font-weight: 600", subset=["Result"]),
                  hide_index=True, width="stretch")
     st.markdown(

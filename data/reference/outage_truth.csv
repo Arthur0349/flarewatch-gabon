@@ -1,26 +1,26 @@
-field,start,end,kind,severity,date_confidence,planned,announced,source
-Etame,2014-03-15,2014-03-26,outage,full,approx,yes,2014-02-27,VAALCO update 27 Feb 2014 (6-day shutdown from ~15 Mar); restart announced 27 Mar 2014
-Etame,2014-08-23,2014-08-29,outage,full,exact,yes,2014-02-27,VAALCO update 1 Sep 2014: shut-in 23-29 Aug 2014 (planned since Feb 2014)
-Etame,2019-03-26,2019-03-27,outage,full,exact,no,2019-03-28,"VAALCO update 28 Mar 2019: FPSO workers strike, field shut in 26 Mar"
-Etame,2019-08-01,2019-08-31,outage,full,month,yes,2019-05-08,VAALCO Q3 2019: ~9-day full-field shutdown in August 2019 (exact days not given)
-Etame,2020-09-01,2020-09-30,outage,full,month,yes,2020-08-06,VAALCO Q2 2020 results / Q3 call: 6-day full-field turnaround in September 2020
-Etame,2022-09-26,2022-10-18,outage,full,exact,yes,2022-03-01,"VAALCO 19 Oct 2022: FPSO disconnected late Sep, first oil to FSO 18 Oct"
-Dussafu,2018-09-15,2018-09-30,startup,full,month,yes,2018-09-20,BW Offshore / BW Energy: Tortue first oil Sept 2018
-Dussafu,2022-01-25,2022-02-06,outage,full,approx,yes,2022-01-26,BW Energy Q4 2021 update: 12-day annual maintenance from late January 2022
-Dussafu,2024-05-10,2024-06-10,outage,full,approx,yes,2024-04-12,BW Energy Q2 2024: 21-day shutdown during May and June 2024
-Ezanga,2015-09-04,2015-09-19,outage,full,exact,no,2015-09-04,"M&P 4 Sep 2015: pipeline force majeure, production fully shut; restart 19 Sep"
-Ezanga,2016-10-18,2016-10-26,outage,major,exact,no,2016-10-21,"M&P 21 Oct 2016: ONEP strike, output cut from ~28,000 to ~10,000 bopd; deal 26 Oct"
-Ezanga,2017-02-22,2017-03-05,outage,major,approx,no,2017-02-28,M&P 28 Feb 2017: ONEP strike from 22 Feb affected operations on all sites (end date uncertain)
-Ezanga,2022-04-28,2022-05-15,outage,major,approx,no,2022-05-02,"M&P 2 and 10 May 2022: Cap Lopez terminal incident, output cut to 4,000 bopd, gradual restart from 4 May"
-Dussafu,2025-07-01,2025-09-30,outage,full,quarter,yes,2025-10-15,BW Energy Q3 2025 update (15 Oct 2025): three weeks of planned annual maintenance in Q3 2025 (month not stated)
-Dussafu,2026-10-01,2026-10-31,outage,full,month,yes,2026-10-15,"BW Energy Q3 2026 update (15 Oct 2026): two-week maintenance moved to October 2026, ongoing on 15 Oct"
-Ezanga,2025-11-01,2025-12-31,outage,major,month,no,2026-01-29,M&P 2025 activity (29 Jan 2026): export pipeline pressure issues reduced production in Nov and Dec 2025
-Etame,2017-07-01,2017-07-31,outage,full,month,yes,2017-08-09,VAALCO Q2 2017 results (Aug 2017) and Q3 2017 results: planned 6-day field-wide turnaround of FPSO and four platforms in July 2017
-Etame,2021-09-01,2021-09-30,outage,full,month,yes,2021-08-05,VAALCO Q2 2021 call and Q3 2021 results (3 Nov 2021): annual 7-day field-wide turnaround in September 2021
-Etame,2021-10-01,2021-10-10,outage,full,approx,yes,2021-08-05,"VAALCO Q3 2021 results and call: second 6-day shutdown for FPSO maintenance, started and completed in early October 2021"
-Etame,2025-07-01,2025-07-31,outage,full,month,yes,2025-11-06,"VAALCO Q3 2025 results: planned, staged shutdowns of the Gabon platforms in July 2025, first full-field maintenance since the 2022 FSO"
-Dussafu,2021-04-01,2021-06-30,outage,full,quarter,yes,2021-07-28,BW Energy Q2 2021 update: lower production than Q1 mainly due to a planned maintenance shutdown (month not stated)
-Dussafu,2023-02-01,2023-02-28,outage,full,month,yes,2023-04-20,BW Energy Q1 2023 update/results: planned annual maintenance of BW Adolo in February 2023
-Dussafu,2023-04-10,2023-04-30,startup,full,approx,yes,2023-04-10,"BW Energy 10 Apr 2023: first oil from Hibiscus / Ruche Phase 1, processed on BW Adolo"
-Ezanga,2018-05-15,2018-09-30,partial,major,approx,no,2018-07-26,"M&P 2018 activity (Feb 2019): export pipeline limits from mid-May 2018, intermittent, recurring in August; Q3 operated output 17,409 vs 23,975 bopd in Q1"
-Etame,2020-10-01,2020-12-31,partial,minor,quarter,no,2021-03-09,VAALCO Q4 2020 results: production curtailed to support Gabon's OPEC+ quota
+field,start,end,kind,severity,date_confidence,planned,announced,found_via,source
+Etame,2014-03-15,2014-03-26,outage,full,approx,yes,2014-02-27,disclosure_search,VAALCO update 27 Feb 2014 (6-day shutdown from ~15 Mar); restart announced 27 Mar 2014
+Etame,2014-08-23,2014-08-29,outage,full,exact,yes,2014-02-27,disclosure_search,VAALCO update 1 Sep 2014: shut-in 23-29 Aug 2014 (planned since Feb 2014)
+Etame,2019-03-26,2019-03-27,outage,full,exact,no,2019-03-28,disclosure_search,"VAALCO update 28 Mar 2019: FPSO workers strike, field shut in 26 Mar"
+Etame,2019-08-01,2019-08-31,outage,full,month,yes,2019-05-08,disclosure_search,VAALCO Q3 2019: ~9-day full-field shutdown in August 2019 (exact days not given)
+Etame,2020-09-01,2020-09-30,outage,full,month,yes,2020-08-06,disclosure_search,VAALCO Q2 2020 results / Q3 call: 6-day full-field turnaround in September 2020
+Etame,2022-09-26,2022-10-18,outage,full,exact,yes,2022-03-01,disclosure_search,"VAALCO 19 Oct 2022: FPSO disconnected late Sep, first oil to FSO 18 Oct"
+Dussafu,2018-09-15,2018-09-30,startup,full,month,yes,2018-09-20,disclosure_search,BW Offshore / BW Energy: Tortue first oil Sept 2018
+Dussafu,2022-01-25,2022-02-06,outage,full,approx,yes,2022-01-26,disclosure_search,BW Energy Q4 2021 update: 12-day annual maintenance from late January 2022
+Dussafu,2024-05-10,2024-06-10,outage,full,approx,yes,2024-04-12,disclosure_search,BW Energy Q2 2024: 21-day shutdown during May and June 2024
+Ezanga,2015-09-04,2015-09-19,outage,full,exact,no,2015-09-04,disclosure_search,"M&P 4 Sep 2015: pipeline force majeure, production fully shut; restart 19 Sep"
+Ezanga,2016-10-18,2016-10-26,outage,major,exact,no,2016-10-21,disclosure_search,"M&P 21 Oct 2016: ONEP strike, output cut from ~28,000 to ~10,000 bopd; deal 26 Oct"
+Ezanga,2017-02-22,2017-03-05,outage,major,approx,no,2017-02-28,disclosure_search,M&P 28 Feb 2017: ONEP strike from 22 Feb affected operations on all sites (end date uncertain)
+Ezanga,2022-04-28,2022-05-15,outage,major,approx,no,2022-05-02,disclosure_search,"M&P 2 and 10 May 2022: Cap Lopez terminal incident, output cut to 4,000 bopd, gradual restart from 4 May"
+Dussafu,2025-07-01,2025-09-30,outage,full,quarter,yes,2025-10-15,disclosure_search,BW Energy Q3 2025 update (15 Oct 2025): three weeks of planned annual maintenance in Q3 2025 (month not stated)
+Dussafu,2026-10-01,2026-10-31,outage,full,month,yes,2026-10-15,disclosure_search,"BW Energy Q3 2026 update (15 Oct 2026): two-week maintenance moved to October 2026, ongoing on 15 Oct"
+Ezanga,2025-11-01,2025-12-31,outage,major,month,no,2026-01-29,disclosure_search,M&P 2025 activity (29 Jan 2026): export pipeline pressure issues reduced production in Nov and Dec 2025
+Etame,2017-07-01,2017-07-31,outage,full,month,yes,2017-08-09,alarm_review,VAALCO Q2 2017 results (Aug 2017) and Q3 2017 results: planned 6-day field-wide turnaround of FPSO and four platforms in July 2017
+Etame,2021-09-01,2021-09-30,outage,full,month,yes,2021-08-05,alarm_review,VAALCO Q2 2021 call and Q3 2021 results (3 Nov 2021): annual 7-day field-wide turnaround in September 2021
+Etame,2021-10-01,2021-10-10,outage,full,approx,yes,2021-08-05,alarm_review,"VAALCO Q3 2021 results and call: second 6-day shutdown for FPSO maintenance, started and completed in early October 2021"
+Etame,2025-07-01,2025-07-31,outage,full,month,yes,2025-11-06,alarm_review,"VAALCO Q3 2025 results: planned, staged shutdowns of the Gabon platforms in July 2025, first full-field maintenance since the 2022 FSO"
+Dussafu,2021-04-01,2021-06-30,outage,full,quarter,yes,2021-07-28,alarm_review,BW Energy Q2 2021 update: lower production than Q1 mainly due to a planned maintenance shutdown (month not stated)
+Dussafu,2023-02-01,2023-02-28,outage,full,month,yes,2023-04-20,alarm_review,BW Energy Q1 2023 update/results: planned annual maintenance of BW Adolo in February 2023
+Dussafu,2023-04-10,2023-04-30,startup,full,approx,yes,2023-04-10,after_alarm,"BW Energy 10 Apr 2023: first oil from Hibiscus / Ruche Phase 1, processed on BW Adolo"
+Ezanga,2018-05-15,2018-09-30,partial,major,approx,no,2018-07-26,alarm_review,"M&P 2018 activity (Feb 2019): export pipeline limits from mid-May 2018, intermittent, recurring in August; Q3 operated output 17,409 vs 23,975 bopd in Q1"
+Etame,2020-10-01,2020-12-31,partial,minor,quarter,no,2021-03-09,alarm_review,VAALCO Q4 2020 results: production curtailed to support Gabon's OPEC+ quota

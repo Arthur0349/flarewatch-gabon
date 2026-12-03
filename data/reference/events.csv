@@ -4,7 +4,7 @@ Dussafu,2024-01-01,MaBoMo on stream (2024),,,,,no,,,
 Dussafu,2025-01-01,,"Dussafu output +20%, 2025",More flaring,Flare heat +80%,Right direction,yes,,,
 Dussafu,2025-08-01,Maint. 2025,"Dussafu annual maintenance (3 weeks), Q3 2025",Flare dims,Flare almost dark Aug-Sep 2025 (seen on 1 of 23 clear passes in Aug),Caught,yes,2025-08,2025-10-15,BW Energy Q3 2025 operational update (15 Oct 2025)
 Dussafu,2026-07-01,,"Dussafu well shut in (pump failure), most of Q3 2026",Less flaring,Flare heat falls through summer 2026 (1.6 MW Feb to 0.1 MW Aug),Right direction,yes,,,BW Energy Q3 2026 operational update (15 Oct 2026); issue first flagged with Q2 2026 results
-Dussafu,2026-10-01,Maint. Oct 2026,"Dussafu maintenance moved to October 2026",Flare dims,No detection in Oct 2026 (only 5 clear passes),Caught,yes,2026-10,2026-10-15,BW Energy Q3 2026 operational update (15 Oct 2026)
+Dussafu,2026-10-01,Maint. Oct 2026,"Dussafu maintenance moved to October 2026",Flare dims,No detection in Oct 2026 (only 5 clear passes); rule-v1 raised no alarm,"Seen, no alarm",yes,2026-10,2026-10-15,BW Energy Q3 2026 operational update (15 Oct 2026)
 Etame,2022-09-01,"Shut-in, switch to new FSO","Etame shut-in for new storage vessel, late 2022",Flares dim,All 4 platform flares go quiet,Caught,yes,,,
 Etame,2022-10-01,,"Etame production ship removed, 2022",Flare stops,Flare goes dark for good,Caught,yes,,,
 Etame,2025-01-01,,"Etame output -9%, 2025",Less flaring,Flare heat +24%,Wrong direction,yes,,,

@@ -43,3 +43,5 @@ new misses work the other way. The rule itself did not change.
 - Start-ups and returns from long stops are seen well (Tortue 2018, Hibiscus 2023, Atora 2026).
 - Most false alarms come from the September-November cloud season: the first candidate for rule-v2 is
   a seasonal threshold, to be tested on data after the rule-v1 freeze, not on these events.
+
+Statuses and lead times for each alarm are now kept in `data/alerts/alert_review.csv`; matched-null results in RESULTS_v3 and docs/REVIEW_4.md.
