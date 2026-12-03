@@ -10,6 +10,8 @@ This project matches 14 years of night-time satellite flare detections (2012-202
 fields, identifies the fields on satellite imagery, and tests the flare signal against production
 reported by the operators.
 
+
+> **Status (Dec 2026):** systematic test in [docs/RESULTS_v3.md](docs/RESULTS_v3.md). On monthly data the outage alarm catches 4 of 12 disclosed events, about twice chance but not statistically proven (p = 0.11). Next step: nightly data.
 ## Findings
 
 Flares reveal **big on/off events**, not production levels or moderate disruptions.
