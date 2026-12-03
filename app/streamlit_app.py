@@ -78,6 +78,19 @@ c2.metric("Matched to a field by OSINT", int(oil.identified.sum()))
 c3.metric("Gas flared, 2012 to May 2024", f"{oil.bcm_total.sum():.1f} bcm")
 c4.metric("Events caught", f"{caught} of {scored}")
 
+# Live status from the daily run of the frozen alarm (data/alerts, written by flarewatch.live)
+_status = ROOT / "data" / "alerts" / "status.json"
+if _status.exists():
+    import json as _json
+    stt = _json.loads(_status.read_text())
+    icon = {"normal": "🟢", "cloudy": "⚪", "too faint": "⚪"}
+    st.markdown(f"**Today ({stt['rule']}, satellite data to {stt['data_until']})**  " + "  ·  ".join(
+        f"{icon.get(f['state'], '🔴')} {f['field']} {f['state']}" for f in stt["fields"]))
+    _log = pd.read_csv(ROOT / "data" / "alerts" / "alerts.csv")
+    live_calls = _log[_log.logged_on != "backfill"]
+    st.caption(f"Live alarm log: {len(live_calls)} real-time alarms since the rule was frozen "
+               "(data/alerts/alerts.csv, append-only). Grey = too few clear nights in the last 28 days, or a flare too faint for FIRMS to judge.")
+
 tab_map, tab_field, tab_find, tab_method = st.tabs(["Map", "Field explorer", "Findings", "Method and sources"])
 
 # ---------------------------------------------------------------- map

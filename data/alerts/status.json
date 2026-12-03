@@ -1,0 +1,56 @@
+{
+ "run": "2026-12-03",
+ "data_until": "2026-12-02",
+ "rule": "rule-v1",
+ "fields": [
+  {
+   "field": "Etame",
+   "unit": "C01",
+   "state": "normal",
+   "clear_passes_28d": 17,
+   "seen_28d": 6
+  },
+  {
+   "field": "Dussafu",
+   "unit": "C28",
+   "state": "too faint",
+   "clear_passes_28d": 12,
+   "seen_28d": 5
+  },
+  {
+   "field": "Ezanga",
+   "unit": "C11",
+   "state": "too faint",
+   "clear_passes_28d": 5,
+   "seen_28d": 0
+  },
+  {
+   "field": "Rabi",
+   "unit": "C03",
+   "state": "normal",
+   "clear_passes_28d": 4,
+   "seen_28d": 2
+  },
+  {
+   "field": "Atora",
+   "unit": "C19",
+   "state": "cloudy",
+   "clear_passes_28d": 3,
+   "seen_28d": 0
+  },
+  {
+   "field": "PG2",
+   "unit": "C13",
+   "state": "cloudy",
+   "clear_passes_28d": 3,
+   "seen_28d": 2
+  },
+  {
+   "field": "Diga5",
+   "unit": "C09",
+   "state": "normal",
+   "clear_passes_28d": 4,
+   "seen_28d": 2
+  }
+ ]
+}
