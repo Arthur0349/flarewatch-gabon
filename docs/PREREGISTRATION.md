@@ -69,4 +69,23 @@ is the most likely outcome. That is why section 3 reports the secondary fields, 
 (Nightfire, Niger Delta) matter for sample size and not only for showing that the method transfers.
 
 ## Amendments
-(none)
+
+### Amendment 1 (3 Dec 2026, before any prospective alarm; after the second ChatGPT and Mistral reviews, docs/REVIEW_5.md)
+1. **What "frozen" means in code.** The tag `rule-v1` (`f0693f9`) predates `live.py`, which the daily run uses.
+   Between the tag and today, `nightly.py` gained an output column (`satellite`) and a scoring filter; the
+   alarm logic did not change. The freeze is now enforced by `tests/test_rule_freeze.py`: CI fails if the
+   current code stops reproducing every backfilled rule-v1 episode in `alerts.csv` (177 on 3 Dec 2026).
+   The operational code is tagged `rule-v1-live`.
+2. **Review history.** `alert_review.csv` is append-only. A reclassification is a new row with `reviewer` and
+   `reason`; the latest row per alarm is its current status; the status on 31 Mar 2029 is the one scored.
+3. **Reporting.** Precision is reported with an exact 95% interval (Clopper-Pearson), and the number of distinct
+   events behind the confirmed alarms is reported next to the number of alarms. "Supports the alarm" also
+   requires the confirmed alarms to cover **at least 2 distinct events**: three alarms on one stop are one
+   observation.
+4. **Observable.** A missed stop counts against the alarm (section 7) only if the field had **at least 4 clear
+   passes** in the scoring window, the rule's own minimum. Misses with fewer are reported as "not observable".
+5. **Parity.** `parity_check.py` compares passes with outer joins: passes and clear field-passes present in only
+   one version are counted and reported, not dropped. The 0.10 detection-rate condition of section 6 is unchanged.
+6. **Mechanical scoring.** `analysis/prospective_report.py` computes the outcome as written here
+   (`src/flarewatch/prospective.py`, tested in `tests/test_prospective.py`). Before 31 Mar 2029 it prints the
+   verdict as interim, for information only.

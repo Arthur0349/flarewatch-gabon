@@ -56,6 +56,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[app,osm,dev]"                         # installs the flarewatch package and its tools
 pytest -q                                                # test
 python analysis/score_nightly.py          # nightly alarm vs three random-date nulls (runs from committed history)
+python analysis/prospective_report.py     # prospective test, scored as pre-registered (interim until 31 Mar 2029)
 python analysis/score_outages.py          # v3: monthly version
 python analysis/first_calibration.py      # 2012-2023 results
 python analysis/firms_tests.py            # 2024-2026 results (needs FIRMS CSVs, below)
@@ -81,7 +82,7 @@ them in `data/reference/events.csv`. Code and dashboard read both, nothing is ha
 | `analysis/` | Scripts that reproduce the results |
 | `data/reference/` | Flare sites and monthly data for Gabon, field matches, events, new hot spots, FIRMS summary |
 | `data/truth/` | Production and flaring reported by operators, with sources |
-| `docs/` | Results notes, alarm review, review 4, pre-registration, data provenance, OSINT guide, Google Earth layer |
+| `docs/` | Results notes, alarm review, reviews 4 and 5, pre-registration, data provenance, OSINT guide, Google Earth layer |
 | `data/alerts/` | Daily alert log (append-only), alarm review with status and lead time, daily status, NRT/archive parity |
 | `app/` | Streamlit dashboard |
 | `tests/` | Unit tests (cloud proxy, model split, reference data) and a synthetic end-to-end test |

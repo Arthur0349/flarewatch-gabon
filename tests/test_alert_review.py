@@ -17,7 +17,15 @@ def test_statuses_are_known_and_reviews_point_to_logged_alerts():
     assert set(r.status) <= STATUSES
     keys = set(zip(log.unit, log.kind, log.first_alarm))
     assert all(k in keys for k in zip(r.unit, r.kind, r.first_alarm))
-    assert not r.duplicated(["unit", "kind", "first_alarm"]).any()
+    assert r.reviewer.notna().all() and r.reason.notna().all()
+
+
+def test_review_history_is_append_only_in_time():
+    """A reclassification is a new row (the latest row per alarm is its current status), never an edit."""
+    r, _ = load()
+    r["reviewed_on"] = pd.to_datetime(r.reviewed_on)
+    for _, g in r.groupby(["unit", "kind", "first_alarm"]):
+        assert g.reviewed_on.is_monotonic_increasing
 
 
 def test_lead_days_is_first_disclosure_minus_first_alarm():

@@ -3,7 +3,8 @@
 rule-v1 was validated on FIRMS archive (SP) data; the daily run feeds it near-real-time (NRT) data.
 Once the archive covers a period the daily run already saw, this script re-downloads that period as SP
 (FIRMS area API, needs FIRMS_MAP_KEY), runs the alarm on both versions of the history and compares:
-  - oil-site detections per field and pass (agreement rate),
+  - satellite passes in both versions or only one (outer join),
+  - clear (pass, field) rows: same detection, different detection, or present in one version only,
   - detection rate on clear passes per field,
   - alarm episodes inside the window.
 Writes data/alerts/parity.json. Default window: 150 to 90 days ago (SP usually lags NRT by 2-3 months).
@@ -17,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 import pandas as pd
 import requests
 
-from flarewatch import live, nightly
+from flarewatch import live, nightly, parity
 from flarewatch.config import DATA, load_settings
 
 SP_SOURCES = ["VIIRS_SNPP_SP", "VIIRS_NOAA20_SP", "VIIRS_NOAA21_SP"]
@@ -70,11 +71,14 @@ def main():
         passes_alt = pd.concat([passes[~pin], passes_sp], ignore_index=True)
         w_nrt, r_nrt, e_nrt = summary(det, passes, start, end)
         w_sp, r_sp, e_sp = summary(det_alt, passes_alt, start, end)
-        m = w_nrt.merge(w_sp, on=["date", "satellite", "unit"], how="inner", suffixes=("_nrt", "_sp"))
         named = [u for u in nightly.NAMES if u in r_nrt.index or u in r_sp.index]
+        win_nrt = passes[(passes.date >= start) & (passes.date <= end)]
+        fp = parity.compare_field_passes(w_nrt, w_sp)
         res.update({
             "status": "ok",
-            "field_pass_agreement": round(float((m.detected_nrt == m.detected_sp).mean()), 3) if len(m) else None,
+            "passes": parity.compare_passes(win_nrt, passes_sp),
+            "field_passes": fp,
+            "field_pass_agreement": fp["agreement_all"],  # one-sided rows count as disagreements
             "detection_rate": {nightly.NAMES[u]: {"nrt": round(float(r_nrt["mean"].get(u, float("nan"))), 3),
                                                   "sp": round(float(r_sp["mean"].get(u, float("nan"))), 3)} for u in named},
             "episodes_nrt_only": sorted(map(list, e_nrt - e_sp)),

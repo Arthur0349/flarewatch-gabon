@@ -26,3 +26,12 @@ def test_lead_days_counts_from_end_of_seen_month():
     e = pd.DataFrame({"seen": ["2025-08", None], "announced": pd.to_datetime(["2025-10-15", None])})
     assert fields.lead_days(e).iloc[0] == 45
     assert pd.isna(fields.lead_days(e).iloc[1])
+
+
+def test_field_matches_separate_facility_and_attribution_confidence():
+    import pandas as pd
+
+    from flarewatch.config import DATA
+    f = pd.read_csv(DATA / "reference" / "field_matches.csv")
+    levels = {"high", "medium", "low", "unknown"}
+    assert set(f.facility_confidence) <= levels and set(f.attribution_confidence) <= levels
