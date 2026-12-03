@@ -1,0 +1,26 @@
+# Monthly check that rule-v1 gives the same answer on near-real-time and archive FIRMS data
+# (the rule was validated on archive data; the daily run uses NRT). Writes data/alerts/parity.json.
+name: nrt-archive-parity
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 8 2 * *"   # 2nd of each month, 08:41 UTC
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - env:
+          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+        run: python analysis/parity_check.py
+      - run: |
+          git config user.name "flarewatch-bot"
+          git config user.email "flarewatch-bot@users.noreply.github.com"
+          git add data/alerts/parity.json
+          git diff --cached --quiet || git commit -m "NRT/archive parity check $(date -u +%F)"
+          git pull --rebase && git push

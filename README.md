@@ -52,8 +52,7 @@ Port-Gentil was checked and ruled out (bare plot, likely waste burning).
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e .                                         # once: installs the flarewatch package
+pip install -e ".[app,osm,dev]"                         # installs the flarewatch package and its tools
 pytest -q                                                # test
 python analysis/score_nightly.py          # v3: nightly outage alarm vs random dates
 python analysis/score_outages.py          # v3: monthly version

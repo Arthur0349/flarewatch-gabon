@@ -49,7 +49,8 @@ def field_passes(det, passes, ref_km=250, act_days=60, vis_min=0.25):
     with np.errstate(invalid="ignore", divide="ignore"):
         vis = ndet / nref
     pi, ui = np.nonzero((nref >= 1) & (vis >= vis_min))
-    return pd.DataFrame({"date": passes.date.values[pi], "unit": np.array(units)[ui], "detected": U[pi, ui]})
+    return pd.DataFrame({"date": passes.date.values[pi], "satellite": passes.satellite.values[pi],
+                         "unit": np.array(units)[ui], "detected": U[pi, ui]})
 
 
 def alarms(cl, win=28, base_days=120, alpha=0.005, p_on=0.4, p_off=0.08, nmin=4):

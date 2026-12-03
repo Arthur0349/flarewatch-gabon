@@ -1,3 +1,5 @@
+# Streamlit Community Cloud installs from this file; the package itself is defined in pyproject.toml.
+# Keep the two in step: tests/test_requirements.py fails if a pyproject dependency is missing here.
 pandas>=2.1
 numpy>=1.26
 scikit-learn>=1.4

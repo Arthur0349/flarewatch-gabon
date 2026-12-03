@@ -27,7 +27,7 @@ jobs:
           git config user.email "flarewatch-bot@users.noreply.github.com"
           git add data/processed data/alerts
           git diff --cached --quiet || git commit -m "Daily alarm run $(date -u +%F)"
-          git push
+          git pull --rebase && git push
       - name: Open an issue for new alarms
         if: hashFiles('data/alerts/new_alerts.md') != ''
         env:
