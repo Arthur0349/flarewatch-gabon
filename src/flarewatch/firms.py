@@ -47,7 +47,8 @@ def match_sites(d: pd.DataFrame, max_km: float | None = None) -> pd.DataFrame:
     return d
 
 
-def _hav(la1, lo1, la2, lo2):
+def haversine_km(la1, lo1, la2, lo2):
+    """Great-circle distance in km (works on scalars and numpy arrays)."""
     la1, lo1, la2, lo2 = map(np.radians, [la1, lo1, la2, lo2])
     a = np.sin((la2 - la1) / 2) ** 2 + np.cos(la1) * np.cos(la2) * np.sin((lo2 - lo1) / 2) ** 2
     return 2 * R_KM * np.arcsin(np.sqrt(a))
@@ -61,7 +62,7 @@ def clear_pass_signal(d: pd.DataFrame, site_ids: list[int], ref_km: float | None
     ref_min_share = cfg["ref_min_share"] if ref_min_share is None else ref_min_share
     s = eog_monthly.sites().set_index("site_id")
     la, lo = s.loc[site_ids, "lat"].mean(), s.loc[site_ids, "lon"].mean()
-    near = s[(_hav(la, lo, s.lat, s.lon) < ref_km) & (~s.index.isin(site_ids))].index
+    near = s[(haversine_km(la, lo, s.lat, s.lon) < ref_km) & (~s.index.isin(site_ids))].index
     freq = d[d.site_id.isin(near)].groupby("site_id").pass_id.nunique()
     ref = freq[freq >= ref_min_share * freq.max()].index if len(freq) else freq.index
     if len(ref) < cfg["min_ref_flares"]:

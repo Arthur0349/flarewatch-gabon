@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flarewatch"
+version = "0.3.0"
+description = "Satellite gas-flare monitoring of Gabon's oil fields: outage and start-up alarms for a commodity desk"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "pandas>=2.1", "numpy>=1.26", "scikit-learn>=1.4", "scipy>=1.11", "pyyaml>=6.0",
+    "requests>=2.31", "pyarrow>=15",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.35", "pydeck>=0.8"]
+osm = ["osmium>=3.7"]
+dev = ["pytest>=8", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

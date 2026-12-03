@@ -52,8 +52,19 @@ week, Dussafu Jan 2022 and Oct 2026 (too few clear passes), Dussafu May 2024 (sh
 Unmatched alarms on these fields: 10, mostly Etame in September to November (cloudy season), some of
 which may be real stops that were never disclosed.
 
+Robustness, events dated to the day only (`date_confidence` exact/approx in the truth file): 1 of 10
+caught (random 0.4, p = 0.34). Three of the four hits are events known only to the month or quarter.
+The main p-value is still fair, because random dates keep each event's window length, but the
+significance rests on longer, full-field stops; the day-dated set is mostly short or Ezanga events,
+which the alarm cannot see.
+
 Caveat: four window/threshold settings were tried (14, 21, 28 days; alpha 0.005 and 0.01) and the
 best is reported. Even with a correction for four tries, p stays below 0.02.
+
+Remaining overfitting risk: the design choices (field pooling, 250 km reference radius, 25% visibility)
+were made with these events in view. With 16 events a clean split is not possible. The clean test is
+forward: the rule is frozen as tag `rule-v1`, and every alarm from now on is logged before operators
+report. That out-of-sample record is what will confirm or kill the result.
 
 **First result that beats chance with statistical significance: a nightly, field-level alarm works for
 large flares (Etame, Dussafu) and stops of about a week or more. It does not work for faint flares.**

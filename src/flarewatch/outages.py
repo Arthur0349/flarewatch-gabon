@@ -40,7 +40,7 @@ def site_matrices(fill_missing: bool = True):
     if fill_missing:
         ids = list(N.columns)
         la, lo = s.loc[ids, "lat"].to_numpy(float), s.loc[ids, "lon"].to_numpy(float)
-        dist = firms._hav(la[:, None], lo[:, None], la[None, :], lo[None, :])
+        dist = firms.haversine_km(la[:, None], lo[:, None], la[None, :], lo[None, :])
         recent = N.notna().rolling(3, min_periods=1).max().shift(1).fillna(0).astype(bool)
         for j, c in enumerate(ids):
             nb = [ids[i] for i in range(len(ids)) if i != j and dist[j, i] < 100]

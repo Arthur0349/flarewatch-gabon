@@ -53,12 +53,15 @@ Port-Gentil was checked and ruled out (bare plot, likely waste burning).
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-PYTHONPATH=src pytest -q                                 # test
-PYTHONPATH=src python analysis/first_calibration.py      # 2012-2023 results
-PYTHONPATH=src python analysis/firms_tests.py            # 2024-2026 results (needs FIRMS CSVs, below)
-PYTHONPATH=src python analysis/export_firms_monthly.py   # small FIRMS summary for the online dashboard
-PYTHONPATH=src python analysis/startups.py              # look for the 2025-26 onshore start-ups in FIRMS
-PYTHONPATH=src python analysis/osm_candidates.py         # OSM features near unidentified sites (needs the Geofabrik file, below)
+pip install -e .                                         # once: installs the flarewatch package
+pytest -q                                                # test
+python analysis/score_nightly.py          # v3: nightly outage alarm vs random dates
+python analysis/score_outages.py          # v3: monthly version
+python analysis/first_calibration.py      # 2012-2023 results
+python analysis/firms_tests.py            # 2024-2026 results (needs FIRMS CSVs, below)
+python analysis/export_firms_monthly.py   # small FIRMS summary for the online dashboard
+python analysis/startups.py              # look for the 2025-26 onshore start-ups in FIRMS
+python analysis/osm_candidates.py         # OSM features near unidentified sites (needs the Geofabrik file, below)
 streamlit run app/streamlit_app.py                       # dashboard
 ```
 

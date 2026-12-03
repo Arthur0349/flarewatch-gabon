@@ -42,7 +42,7 @@ def field_passes(det, passes, ref_km=250, act_days=60, vis_min=0.25):
     act = (day.rolling(act_days, min_periods=1).sum().shift(1).fillna(0) >= 3).loc[passes.date].to_numpy()
     cen = s.groupby("unit")[["lat", "lon"]].mean().loc[units]
     la, lo = cen.lat.to_numpy(float), cen.lon.to_numpy(float)
-    dist = firms._hav(la[:, None], lo[:, None], la[None, :], lo[None, :])
+    dist = firms.haversine_km(la[:, None], lo[:, None], la[None, :], lo[None, :])
     elig = (dist < ref_km) & ~np.eye(len(units), dtype=bool)
     nref = act.astype(int) @ elig.T.astype(int)
     ndet = (act & U).astype(int) @ elig.T.astype(int)
