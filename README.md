@@ -11,7 +11,7 @@ fields, identifies the fields on satellite imagery, and tests the flare signal a
 reported by the operators.
 
 
-> **Status (Dec 2026):** systematic test in [docs/RESULTS_v3.md](docs/RESULTS_v3.md). On monthly data the outage alarm catches 4 of 12 disclosed events, about twice chance but not statistically proven (p = 0.11). Next step: nightly data.
+> **Status (Dec 2026):** systematic test in [docs/RESULTS_v3.md](docs/RESULTS_v3.md). Monthly data: 4 of 12 disclosed events caught, not better than chance with confidence (p = 0.11). Nightly data, field level: 4 of 16 caught against 0.7 expected by chance (p = 0.003), working on large flares (Etame, Dussafu), not faint ones (Ezanga).
 ## Findings
 
 Flares reveal **big on/off events**, not production levels or moderate disruptions.

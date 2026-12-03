@@ -33,6 +33,31 @@ corrections were chosen while looking at these events. **Monthly data cannot mak
 Gabon flaring vs JODI crude production, 2016-2023 (68 month-on-month changes): same direction
 40-47% of the time, rank correlation about zero. National flaring says nothing about national output.
 
+## Nightly test (`analysis/score_nightly.py`), added after the offshore FIRMS history arrived
+Same truth (16 events 2014-2026 on Etame, Dussafu, Ezanga), NASA FIRMS night detections 2012-2026
+(Suomi NPP, NOAA-20, NOAA-21), one unit per field, rolling 28-day window, past data only.
+
+| | Real dates | Random dates (1,000 draws) |
+| --- | --- | --- |
+| Events caught | 4 of 16 | 0.7 on average |
+| Alarm episodes that match an event | 4 of 14 (29%) | 5% |
+| Chance of doing as well by luck | **p = 0.003** | |
+
+Caught: Etame maintenance Aug 2019 (alarm 26 Aug), Etame 6-day turnaround Sep 2020 (alarm 28 Sep),
+Etame FPSO-to-FSO swap (alarm 29 Sep 2022, three days after the FPSO was disconnected), Dussafu Q3 2025
+maintenance (alarm 15 Aug 2025; BW Energy disclosed it on 15 Oct, two months later).
+Missed: every Ezanga event (FIRMS sees that flare on only ~28% of clear passes), events shorter than a
+week, Dussafu Jan 2022 and Oct 2026 (too few clear passes), Dussafu May 2024 (shutdown began before the
+3-satellite era), the 2018 Dussafu start-up (alarm 29 Oct, 8 days outside the scoring window).
+Unmatched alarms on these fields: 10, mostly Etame in September to November (cloudy season), some of
+which may be real stops that were never disclosed.
+
+Caveat: four window/threshold settings were tried (14, 21, 28 days; alpha 0.005 and 0.01) and the
+best is reported. Even with a correction for four tries, p stays below 0.02.
+
+**First result that beats chance with statistical significance: a nightly, field-level alarm works for
+large flares (Etame, Dussafu) and stops of about a week or more. It does not work for faint flares.**
+
 ## Why, and what would change it
 1. **Time resolution.** Most outages last 6-20 days. In a monthly total they are a dent, not a gap.
 2. **Clouds.** September to November gives 1-5 clear looks per field per month.
