@@ -91,7 +91,7 @@ def episodes(a, maxgap=7):
 def score(truth, eps, fields=("Etame", "Dussafu", "Ezanga"), pre=3, post=21):
     """(events caught, events, episodes matching an event, episodes, [(field, event start, first alarm)])."""
     eps = eps[eps.field.isin(fields)].reset_index(drop=True)
-    tr = truth[truth.field.isin(fields)]
+    tr = truth[truth.field.isin(fields) & (truth.kind != "partial")]  # partial curtailments: context only
     hit, good, lead = 0, set(), []
     for _, e in tr.iterrows():
         kind = "rise" if e.kind == "startup" else "drop"

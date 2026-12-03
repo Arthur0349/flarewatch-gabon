@@ -26,7 +26,7 @@ for f, start, alarm in caught:
     print(f"  caught {f} event of {start}: first alarm {alarm}")
 # Robustness: only events dated to the day (date_confidence exact/approx). Wide month/quarter windows are
 # already fair (random dates keep the same durations), but this shows how much rests on them.
-day = truth[truth.date_confidence.isin(["exact", "approx"])]
+day = truth[truth.date_confidence.isin(["exact", "approx"]) & (truth.kind != "partial")]
 h2, n2, _, _, _ = nightly.score(day, eps)
 rnd2 = nightly.permutation(day, eps, active)
 print(f"Day-dated events only: {h2} of {n2} (random: {rnd2.caught.mean():.1f}; p = {(rnd2.caught >= h2).mean():.3f})")

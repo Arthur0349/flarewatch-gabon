@@ -11,7 +11,7 @@ fields, identifies the fields on satellite imagery, and tests the flare signal a
 reported by the operators.
 
 
-> **Status (Dec 2026):** systematic test in [docs/RESULTS_v3.md](docs/RESULTS_v3.md). Monthly data: 4 of 12 disclosed events caught, not better than chance with confidence (p = 0.11). Nightly data, field level: 4 of 16 caught against 0.7 expected by chance (p = 0.003), working on large flares (Etame, Dussafu), not faint ones (Ezanga).
+> **Status (Dec 2026):** systematic test in [docs/RESULTS_v3.md](docs/RESULTS_v3.md), alarm review in [docs/ALARM_REVIEW.md](docs/ALARM_REVIEW.md). Nightly field-level alarm: 5 of 23 documented events caught against 1.3 expected by chance (p = 0.006), 36% of alarms match a real event (10% by chance). Works on large flares and stops of a week or more; not on faint flares. Runs daily since 3 Dec 2026 (rule-v1, alerts logged in data/alerts).
 ## Findings
 
 Flares reveal **big on/off events**, not production levels or moderate disruptions.
