@@ -30,8 +30,14 @@ for _m in (eog_monthly, fields, firms):
 st.set_page_config(page_title="Flarewatch Gabon", layout="wide")
 
 
+def _stamp() -> tuple:
+    """Modification times of the reference files: part of the cache key, so a push of new data is never
+    hidden by tables cached in memory from the previous version (Streamlit only watches the code)."""
+    return tuple(p.stat().st_mtime for p in sorted(REF.glob("*.csv")) + sorted(TRUTH.glob("*.csv")))
+
+
 @st.cache_data
-def load():
+def load(stamp: tuple):
     sites = pd.read_csv(REF / "gabon_sites.csv")
     monthly = pd.read_csv(REF / "gabon_monthly_2012_2024.csv")
     monthly["date"] = pd.to_datetime(monthly["month"])
@@ -54,13 +60,13 @@ def firms_monthly(field: str, site_ids: tuple[int, ...]):
         return f[f.field == field].reset_index(drop=True)
 
 
-sites, monthly, matches, truth = load()
+sites, monthly, matches, truth = load(_stamp())
 events = fields.events()
 caught, scored = fields.score_summary()
 
 field_sites = fields.field_sites()
 site_field = {sid: f for f, ids in field_sites.items() for sid in ids}
-mrow = matches.set_index("field")
+conf = matches.set_index("field").to_dict("index")  # field -> {column: value}
 
 oil = sites[sites.type == "upstream"].copy()
 oil["field"] = oil.site_id.map(site_field).fillna("Not identified yet")
@@ -75,12 +81,12 @@ extra["field"] = extra.site_id.map(site_field).fillna("Not identified yet")
 
 def site_status(field: str) -> str:
     """named: field known; facility: confirmed oil facility, field unknown; unchecked: not looked at yet."""
-    if field not in mrow.index:
+    r = conf.get(field)
+    if r is None:
         return "unchecked"
-    r = mrow.loc[field]
-    if r.attribution_confidence in ("high", "medium"):
+    if r.get("attribution_confidence") in ("high", "medium"):
         return "named"
-    return "facility" if r.facility_confidence in ("high", "medium") else "unchecked"
+    return "facility" if r.get("facility_confidence") in ("high", "medium") else "unchecked"
 
 
 # ---------------------------------------------------------------- header
@@ -134,7 +140,7 @@ with tab_map:
     pts["state"] = pts.status.map({"named": "Field named", "facility": "Oil facility confirmed, field not named yet",
                                    "unchecked": "Not checked yet", "platform": "Offshore platform"})
 
-    lab = matches[matches.label.fillna("") != ""].copy()
+    lab = matches[matches.get("label", pd.Series("", index=matches.index)).fillna("") != ""].copy()
     lab["lat"] = pd.to_numeric(lab.lat, errors="coerce")
     lab["lon"] = pd.to_numeric(lab.lon, errors="coerce")
     labels = lab.dropna(subset=["lat", "lon"])[["label", "lat", "lon"]]
