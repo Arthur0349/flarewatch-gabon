@@ -57,6 +57,7 @@ pip install -e ".[app,osm,dev]"                         # installs the flarewatc
 pytest -q                                                # test
 python analysis/score_nightly.py          # nightly alarm vs three random-date nulls (runs from committed history)
 python analysis/prospective_report.py     # prospective test, scored as pre-registered (interim until 31 Mar 2029)
+python analysis/vnf_compare.py            # Nightfire vs FIRMS, same satellite and nights (needs licensed VNF files in data/raw/vnf/)
 python analysis/score_outages.py          # v3: monthly version
 python analysis/first_calibration.py      # 2012-2023 results
 python analysis/firms_tests.py            # 2024-2026 results (needs FIRMS CSVs, below)
@@ -91,6 +92,10 @@ them in `data/reference/events.csv`. Code and dashboard read both, nothing is ha
 
 - **VIIRS Nightfire** multiyear flare catalog and monthly site data, Earth Observation Group, Payne Institute,
   Colorado School of Mines (Elvidge et al., 2013, *Remote Sensing* 5(9)). Subject to EOG's data terms.
+- **VIIRS Nightfire nightly data** (v40, under an EOG academic licence; files kept local, never committed):
+  *This product was made utilizing VIIRS Nightfire (VNF) nightly data produced by the Earth Observation Group,
+  Payne Institute for Public Policy, Colorado School of Mines.* First results in [docs/NIGHTFIRE.md](docs/NIGHTFIRE.md)
+  (Elvidge et al., 2013; Elvidge et al., 2016, *Energies* 9(1)).
 - **NASA FIRMS** VIIRS active fire detections (S-NPP, NOAA-20, NOAA-21).
 - **Copernicus Sentinel-2** imagery, via Copernicus Browser.
 - **Global Energy Monitor**, Global Oil and Gas Extraction Tracker, March 2026 release (CC BY 4.0). Only 2 Gabon fields
@@ -102,7 +107,8 @@ them in `data/reference/events.csv`. Code and dashboard read both, nothing is ha
 ## Limits and next steps
 
 Small samples (3 scored fields, a few years each); cloud cover handled by proxy for FIRMS; operator scope
-and reporting bases differ. Next: nightly VNF data under an EOG licence, more fields, then the Niger Delta,
+and reporting bases differ. Nightfire nightly data (licensed Dec 2026) see our flares about 3 times as often as FIRMS on the same passes
+([docs/NIGHTFIRE.md](docs/NIGHTFIRE.md)); a Nightfire rule-v2 is the next step. Then more fields, then the Niger Delta,
 where crude theft and illegal refining add a second signal.
 
 Code: MIT licence. Data remain under their providers' terms.

@@ -8,3 +8,8 @@ data/processed/*
 !data/processed/night_passes.csv.gz
 data/alerts/new_alerts.md
 *.egg-info/
+
+# VIIRS Nightfire files are licensed: never commit them (EOG licence 1b), wherever they are saved
+VNF_*
+*.easy.csv
+*-ez.csv.gz

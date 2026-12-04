@@ -13,6 +13,7 @@ One line per committed dataset: where it comes from, how it was made, and what i
 | `data/reference/gabon_monthly_2012_2024.csv` | EOG VIIRS Nightfire monthly site data | 2012-2024 | `eog_monthly` loader | 2026-12-01 | EOG drops zero-detection months; they are restored as missing in `outages.py` |
 | `data/reference/new_sites_firms_2024_2026.csv` | NASA FIRMS | 2024-2026 | Clustering of FIRMS night detections away from catalog sites | 2026-12-01 | Candidate hot spots, not confirmed flares |
 | `data/reference/firms_monthly_fields.csv` | NASA FIRMS | 2024-2026 | `analysis/export_firms_monthly.py` | 2026-12-02 | Summary for the online dashboard only |
+| `data/raw/vnf/` (local only, never committed) | EOG VIIRS Nightfire nightly easy files, v40 (and v30 for history), academic licence Dec 2026 | Nightly, Dec 2025 onwards (v40) | `src/flarewatch/vnf.py` | not in git | Licence forbids redistribution and public nightly series (1b, 1f); cloud flag unusable over flares; versions differ (see docs/NIGHTFIRE.md) |
 
 ## Identification and truth
 

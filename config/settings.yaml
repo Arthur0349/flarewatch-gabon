@@ -38,3 +38,7 @@ firms:
   ref_min_share: 0.4      # a reference flare must be seen on >= this share of the busiest one's passes
   min_ref_flares: 2       # warn if the cloud proxy rests on fewer reference flares than this
   min_clear_passes: 3     # a month needs this many clear passes to be plotted
+
+vnf:                      # VIIRS Nightfire nightly files (licensed; local only, see src/flarewatch/vnf.py)
+  match_km: 1.0           # a VNF detection belongs to a catalog site if within this distance
+  min_temp_k: 1400        # flare test: gas flares burn ~1600-2000 K, fires and industry are cooler
