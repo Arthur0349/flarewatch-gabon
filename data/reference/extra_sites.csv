@@ -1,0 +1,16 @@
+site_id,complex,lat,lon,kind,flare_seen,found_by,imagery_checked,checked_on,note
+90001,X01,-1.8456,10.0073,onshore plant,yes,Nightfire v40 (10 of 27 sample nights),yes,2026-12-04,"Copernicus (blurry): cleared site, buildings, round flare pit; about 1,940 K; 13 km from any EOG catalog site"
+90002,X01,-1.8467,10.0136,onshore plant,yes,Nightfire v40 (8 of 27 sample nights),no,,Second hot spot 0.7 km east of 90001
+90003,X02,-0.7235,8.7337,onshore plant,yes,Nightfire v40 (11 of 27 sample nights),yes,2026-12-04,"Google: fenced coastal site near the Cap Lopez road, flare pit inside; 4 km from PG2"
+90004,X03,-1.321112,8.838179,offshore platform,yes,Sentinel-2 OSINT; Nightfire v40 (8 of 27 sample nights),yes,2026-12-04,Platform with a clear orange flame; 7.5 km from any EOG catalog site
+90005,X04,-1.223209,8.781456,offshore platform,yes,Sentinel-2 OSINT,yes,2026-12-04,Orange flame on one Sentinel-2 image; not a recurring Nightfire source in the 27-night sample
+90006,C09,-1.7983,9.8029,well pad,yes,Nightfire v40 (8 of 27 sample nights),yes,2026-12-04,"Google: flare pit exactly here, Ganga / Diga area ('Camp vie de Ganga (Diga)'); 1.1 km from the Diga5 catalog sites"
+90007,C09,-1.7756,9.8248,well pad,yes,Nightfire v40 (8 of 27 sample nights),no,,1.3 km from the Diga5 catalog sites
+90008,C09,-1.7677,9.8214,well pad,yes,Nightfire v40 (7 of 27 sample nights),no,,1.1 km from the Diga5 catalog sites
+90009,X05,-3.76316,10.50351,offshore platform,yes,Nightfire v40 (5 of 27 sample nights),yes,2026-12-04,"Copernicus: small platform, faint orange point, a tanker alongside; 2.5 km from the former Etame FPSO site"
+90010,C22,-1.148584,8.801208,offshore platform,no,Sentinel-2 OSINT,yes,2026-12-04,"Platform, no flame on the image: probably a wellhead platform"
+90011,C22,-1.138775,8.792785,offshore platform,no,Sentinel-2 OSINT,yes,2026-12-04,"Platform, no flame on the image: probably a wellhead platform"
+90012,C22,-1.132189,8.798397,offshore platform,no,Sentinel-2 OSINT,yes,2026-12-04,"Platform, no flame on the image: probably a wellhead platform"
+90013,C05,-1.120148,8.720795,offshore platform,no,Sentinel-2 OSINT,yes,2026-12-04,"Platform, no flame on the image: probably a wellhead platform"
+90014,C05,-1.128343,8.691612,offshore platform,no,Sentinel-2 OSINT,yes,2026-12-04,Platform; flame unclear on the image
+90015,C05,-1.154162,8.70232,offshore platform,no,Sentinel-2 OSINT,yes,2026-12-04,Cluster of 4-5 platforms 1.1 km from catalog site 1322; faint red near one; may be site 1322 itself

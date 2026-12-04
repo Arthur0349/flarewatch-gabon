@@ -3,9 +3,27 @@ from flarewatch import eog_monthly, fields
 
 
 def test_every_field_site_exists_in_catalog():
-    catalog = set(eog_monthly.sites(upstream_only=False).site_id)
+    catalog = set(eog_monthly.sites(upstream_only=False).site_id) | set(fields.extra_sites().site_id)
     for name, ids in fields.field_sites().items():
         assert set(ids) <= catalog, name
+
+
+def test_extra_sites_do_not_collide_with_the_eog_catalog():
+    x = fields.extra_sites()
+    assert x.site_id.is_unique and (x.site_id >= 90001).all()
+    assert not set(x.site_id) & set(eog_monthly.sites(upstream_only=False).site_id)
+    assert set(x.flare_seen) <= {"yes", "no"} and set(x.imagery_checked) <= {"yes", "no"}
+    assert x.lat.between(-4.5, 2.4).all() and x.lon.between(7.5, 14.6).all()
+
+
+def test_field_labels_and_names_are_unique():
+    import pandas as pd
+
+    from flarewatch.config import DATA
+    f = pd.read_csv(DATA / "reference" / "field_matches.csv", dtype=str)
+    assert f.field.is_unique
+    labels = f.label.dropna()
+    assert labels.is_unique
 
 
 def test_events_point_to_known_fields():

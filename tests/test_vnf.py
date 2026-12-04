@@ -61,6 +61,13 @@ def test_match_flags_flares_by_temperature_and_attaches_sites(raw):
     assert set(vnf.site_nights(m).complex) >= {"C01", "C16"}
 
 
+def test_extra_sites_are_matched_too(tmp_path):
+    row = V40.splitlines()[1].replace("-0.390054,9.341422", "-1.8457,10.0074")
+    (tmp_path / "VNF_j01_d20261201_eog_v40.easy.csv").write_text(V40.splitlines()[0] + "\n" + row + "\n")
+    m = vnf.match(vnf.load(tmp_path))
+    assert m.site_id.tolist() == [90001] and m.complex.tolist() == ["X01"] and m.category.tolist() == ["oil"]
+
+
 def test_no_vnf_data_is_tracked_in_the_repository():
     """Licence 1b: VNF data must not be redistributed in machine-readable form."""
     try:

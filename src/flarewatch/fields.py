@@ -1,6 +1,10 @@
 """Field definitions read from data/reference: the single source for site IDs and known events.
 
-field_matches.csv  one row per identified field: operator, EOG site IDs, confidence, evidence
+field_matches.csv  one row per identified field: operator, site IDs, confidence, evidence, map label
+extra_sites.csv    flare sites and platforms missing from the EOG 2012-24 catalog (IDs 90001+), found with
+                   Nightfire or Sentinel-2 and checked on imagery. Display and Nightfire matching only:
+                   rule-v1 and FIRMS matching use the EOG catalog alone (eog_monthly.sites), so adding a
+                   site here never changes the frozen alarm.
 events.csv         dated events per field (label = chart marker), how the satellite scored on them,
                    and for lead-time tests: `seen` (month the satellite shows it) and `announced`
                    (date of the operator's first public statement)
@@ -16,8 +20,12 @@ def matches() -> pd.DataFrame:
     return pd.read_csv(REF / "field_matches.csv", dtype=str)
 
 
+def extra_sites() -> pd.DataFrame:
+    return pd.read_csv(REF / "extra_sites.csv")
+
+
 def field_sites() -> dict[str, list[int]]:
-    """Field name -> EOG site IDs (rows without numeric IDs, e.g. new hot spots, are skipped)."""
+    """Field name -> site IDs (EOG catalog IDs, or 90001+ for extra_sites.csv)."""
     out = {}
     for _, r in matches().iterrows():
         ids = [int(x) for x in str(r["site_id"]).split(",") if x.strip().isdigit()]

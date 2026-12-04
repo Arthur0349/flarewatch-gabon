@@ -17,8 +17,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.neighbors import BallTree
 
-from . import eog_monthly, firms
+from . import eog_monthly, fields
 from .config import DATA, load_settings
 
 NAME = re.compile(r"VNF_(?P<sat>npp|j01|j02)_d(?P<day>\d{8})_(?:noaa|eog)_v(?P<ver>\d+)[-._](?:ez|easy)\.csv(?:\.gz)?$")
@@ -74,17 +75,27 @@ def load(raw_dir=None) -> pd.DataFrame:
     return d.drop_duplicates(["satellite", "night", "lat", "lon", "time"]).reset_index(drop=True)
 
 
+def all_sites() -> pd.DataFrame:
+    """EOG catalog sites plus extra_sites.csv (flare sites as category 'oil', flameless platforms as 'platform')."""
+    s = eog_monthly.sites(upstream_only=False)[["site_id", "lat", "lon", "complex", "category"]]
+    x = fields.extra_sites()
+    x = x.assign(category=x.flare_seen.map({"yes": "oil"}).fillna("platform"))[s.columns]
+    return pd.concat([s, x], ignore_index=True)
+
+
 def match(d: pd.DataFrame) -> pd.DataFrame:
-    """Attach the nearest catalog site within vnf.match_km, its complex and category, and a flare flag.
+    """Attach the nearest site within vnf.match_km (EOG catalog or extra_sites.csv), its complex and category.
 
     is_flare: temperature at or above vnf.min_temp_k. Detections without a temperature fit are not flares
     by this test but are kept (fitted=False): on known flare sites they are usually faint flares.
     """
     c = _cfg()
-    m = firms.match_sites(d.rename(columns={"lat": "latitude", "lon": "longitude"}), max_km=c["match_km"])
-    m = m.rename(columns={"latitude": "lat", "longitude": "lon"})
-    s = eog_monthly.sites(upstream_only=False)[["site_id", "complex", "category"]]
-    m = m.merge(s, on="site_id", how="left")
+    s = all_sites()
+    bt = BallTree(np.radians(s[["lat", "lon"]]), metric="haversine")
+    dist, idx = bt.query(np.radians(d[["lat", "lon"]]), k=1)
+    m = d.assign(dist_km=dist[:, 0] * 6371.0)
+    m["site_id"] = np.where(m.dist_km <= c["match_km"], s.site_id.values[idx[:, 0]], -1)
+    m = m.merge(s[["site_id", "complex", "category"]], on="site_id", how="left")
     m["fitted"] = m.temp_k.notna()
     m["is_flare"] = m.temp_k >= c["min_temp_k"]
     return m

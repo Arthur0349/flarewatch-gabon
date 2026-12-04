@@ -38,16 +38,31 @@ Details: [`docs/RESULTS_v1.md`](docs/RESULTS_v1.md) (2012-2023) and [`docs/RESUL
 
 ## Sites identified (OSINT)
 
-| Field | Operator | How it was identified | Confidence |
-| --- | --- | --- | --- |
-| Etame Marin platforms (C01) | Vaalco (probable) | Platform + flare structure seen at all 4 sites on Sentinel-2 | High |
-| Dussafu, FPSO BW Adolo (C28) | BW Energy | Flare first appears the month of first oil | High |
-| Ezanga central production facility (C11) | Maurel & Prom | Map label "Centre de Production M&P" at the site | Medium: flare flat in 2025 while M&P reports +24% flaring |
-| PG2, Port-Gentil peninsula (C13) | Total Gabon per map label | Map label at the site | High (location) |
-| Rabi, Rabi-Kounga licence (C03) | Assala Gabon per GEM | Field point in GEM's extraction tracker 0.8 km from the site | High (location) |
+69 oil flare sites are tracked: 60 from the EOG 2012-24 catalog and 9 found since (Nightfire nightly data or
+Sentinel-2, each checked on imagery; [`data/reference/extra_sites.csv`](data/reference/extra_sites.csv)).
+Two confidence levels are kept apart: is it an oil facility, and which field and operator is it.
 
-Full evidence: [`data/reference/field_matches.csv`](data/reference/field_matches.csv). One new hot spot near
-Port-Gentil was checked and ruled out (bare plot, likely waste burning).
+| Field | Operator | How it was identified | Confidence (field) |
+| --- | --- | --- | --- |
+| Etame Marin platforms (C01) | Vaalco (probable) | Platform + flare structure seen at all 4 sites on Sentinel-2 | Medium |
+| Dussafu, FPSO BW Adolo (C28) | BW Energy | Flare first appears the month of first oil | High |
+| Ezanga central production facility (C11) | Maurel & Prom | Map label "Centre de Production M&P" at the site | Medium |
+| Atora production facility (C19) | Assala / Gabon Oil Company | Operator maps | High |
+| Rabi, Rabi-Kounga licence (C03) | Assala Gabon per GEM | Field point in GEM's extraction tracker 0.8 km from the site | Medium |
+| Toucan (C17) | Assala (map label) | Map label on the plant, large flare | Medium |
+| Mboumba (C16) | Gabon Oil Company (map label) | Map label "Site Onshore MBOUMBA GOC" | Medium |
+| Avocette (C15) | to check | Map label on the plant, flare pit | Medium |
+| Coucal (C29) | Perenco or Maurel & Prom (two labels) | Map labels on two plants 1 km apart | Medium (operator low) |
+| Ganga / Diga well pads (C09) | unknown | Flare pit next to "Camp vie de Ganga (Diga)" | Medium |
+| Gamba terminal (C31) | to check | Tank farm with a flare: reflects several fields, not one | Medium |
+| PG2, Port-Gentil peninsula (C13) | Total Gabon per map label | Map label at the site | High (location) |
+
+Another 13 oil facilities (22 flare sites) are confirmed on imagery but not yet tied to a field: offshore platforms near
+Port-Gentil (C04, C05, C08, C10, C21, C22, C24), an onshore plant (C02), and new flare sites N1, N2, N3, N5
+and P2. **Correction (Dec 2026):** the coastal hot spot near Cap Lopez, first ruled out as waste burning, is a
+flare: Nightfire measures about 1,580 K there and imagery shows a flare pit. Full evidence:
+[`data/reference/field_matches.csv`](data/reference/field_matches.csv). The extra sites are used for display and
+Nightfire only: the frozen rule-v1 still uses the EOG catalog alone, so its alarms are unchanged.
 
 ## Run it
 

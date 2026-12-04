@@ -20,6 +20,7 @@ One line per committed dataset: where it comes from, how it was made, and what i
 | File | Source | Made by | Added | Known limits |
 | --- | --- | --- | --- | --- |
 | `data/reference/field_matches.csv` | Sentinel-2 imagery, map labels, GEM extraction tracker (CC BY 4.0) | Manual OSINT, evidence per row | 2026-12-01 | Confidence column: Ezanga is medium |
+| `data/reference/extra_sites.csv` | Nightfire v40 sample (positions of recurring hot sources) and Sentinel-2 / Google imagery (OSINT) | Manual, one row per site, IDs 90001+ | 2026-12-04 | Display and Nightfire matching only; not used by rule-v1. Positions are static locations, not VNF data |
 | `data/reference/osm_candidates.csv` | OpenStreetMap (ODbL), Geofabrik Gabon extract | `analysis/osm_candidates.py` | 2026-12-02 | OSM coverage of Gabon's oil facilities is sparse |
 | `data/reference/outage_truth.csv` | Operator disclosures (Vaalco, BW Energy, Maurel & Prom), source per row | Manual, `found_via` says how each event was found | 2026-12-03 | Only events the operators chose to disclose; dates known to the day, month or quarter (`date_confidence`) |
 | `data/reference/events.csv` | Same disclosures, plus the satellite reading | Manual | 2026-12-02 | Dashboard table: mixes monthly and nightly readings, see the `satellite` column |

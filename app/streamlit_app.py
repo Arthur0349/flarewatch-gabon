@@ -60,11 +60,28 @@ caught, scored = fields.score_summary()
 
 field_sites = fields.field_sites()
 site_field = {sid: f for f, ids in field_sites.items() for sid in ids}
+mrow = matches.set_index("field")
 
 oil = sites[sites.type == "upstream"].copy()
 oil["field"] = oil.site_id.map(site_field).fillna("Not identified yet")
 oil["identified"] = oil.field != "Not identified yet"
 oil["bcm"] = oil.bcm_total.round(3)
+
+# Sites missing from the EOG 2012-24 catalog (Nightfire or Sentinel-2, checked on imagery): display only,
+# the frozen alarm uses the EOG catalog alone.
+extra = fields.extra_sites()
+extra["field"] = extra.site_id.map(site_field).fillna("Not identified yet")
+
+
+def site_status(field: str) -> str:
+    """named: field known; facility: confirmed oil facility, field unknown; unchecked: not looked at yet."""
+    if field not in mrow.index:
+        return "unchecked"
+    r = mrow.loc[field]
+    if r.attribution_confidence in ("high", "medium"):
+        return "named"
+    return "facility" if r.facility_confidence in ("high", "medium") else "unchecked"
+
 
 # ---------------------------------------------------------------- header
 st.title("Flarewatch Gabon")
@@ -73,8 +90,12 @@ st.markdown(
     "They do **not** measure production levels or moderate disruptions."
 )
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Oil flare sites tracked", len(oil))
-c2.metric("Matched to a field by OSINT", int(oil.identified.sum()))
+_flaring_extra = extra[extra.flare_seen == "yes"]
+_status_all = pd.concat([oil.field, _flaring_extra.field]).map(site_status)
+c1.metric("Oil flare sites tracked", len(oil) + len(_flaring_extra),
+          help=f"{len(oil)} in the EOG 2012-24 catalog, {len(_flaring_extra)} found since with Nightfire or Sentinel-2")
+c2.metric("Field named (OSINT)", int((_status_all == "named").sum()),
+          help=f"Plus {int((_status_all == 'facility').sum())} confirmed oil facilities whose field is not named yet")
 c3.metric("Gas flared, 2012 to May 2024", f"{oil.bcm_total.sum():.1f} bcm")
 c4.metric("Events caught", f"{caught} of {scored}")
 
@@ -95,27 +116,48 @@ tab_map, tab_field, tab_find, tab_method = st.tabs(["Map", "Field explorer", "Fi
 
 # ---------------------------------------------------------------- map
 with tab_map:
+    COLORS = {"named": [240, 112, 42, 230], "facility": [76, 155, 232, 210], "unchecked": [138, 143, 152, 150],
+              "platform": [200, 205, 215, 140]}
+    oil["status"] = oil.field.map(site_status)
     oil["radius"] = np.sqrt(oil.bcm_total.clip(lower=0)) * 9000 + 900
-    oil["color"] = oil.identified.map({True: [240, 112, 42, 230], False: [138, 143, 152, 150]})
-    labels = (oil[oil.identified].groupby("field").agg(lat=("lat", "mean"), lon=("lon", "mean")).reset_index())
-    short = {"Etame Marin platforms": "Etame", "Etame former FPSO": "", "Dussafu FPSO BW Adolo": "Dussafu",
-             "Ezanga central production facility (Onal area)": "Ezanga (M&P)", "PG2 (Port-Gentil peninsula)": "PG2 (Total)"}
-    labels["name"] = labels.field.map(short).fillna(labels.field.str.split(" ").str[0])
-    labels = labels[(labels.name != "") & ~labels.field.str.contains("former|hot spot", case=False)]
+    oil["history"] = oil.bcm.map(lambda b: f"Flared 2012-2024: {b} bcm")
+    oil["name"] = "Site " + oil.site_id.astype(str) + " (" + oil.complex + ")"
+    ex = extra.copy()
+    ex["status"] = np.where(ex.flare_seen == "yes", ex.field.map(site_status), "platform")
+    ex["radius"] = np.where(ex.flare_seen == "yes", 1400, 600)
+    ex["history"] = np.where(ex.flare_seen == "yes", "Not in the EOG 2012-24 catalog: " + ex.found_by,
+                             "Platform, no flare seen (" + ex.found_by + ")")
+    ex["name"] = "New site " + ex.site_id.astype(str) + " (" + ex.complex + ")"
+    pts = pd.concat([oil[["lat", "lon", "radius", "status", "field", "name", "history"]],
+                     ex[["lat", "lon", "radius", "status", "field", "name", "history"]]], ignore_index=True)
+    pts["color"] = pts.status.map(COLORS)
+    pts["state"] = pts.status.map({"named": "Field named", "facility": "Oil facility confirmed, field not named yet",
+                                   "unchecked": "Not checked yet", "platform": "Offshore platform"})
+
+    lab = matches[matches.label.fillna("") != ""].copy()
+    lab["lat"] = pd.to_numeric(lab.lat, errors="coerce")
+    lab["lon"] = pd.to_numeric(lab.lon, errors="coerce")
+    labels = lab.dropna(subset=["lat", "lon"])[["label", "lat", "lon"]]
     st.pydeck_chart(pdk.Deck(
         map_style=pdk.map_styles.CARTO_DARK,
         initial_view_state=pdk.ViewState(latitude=-2.1, longitude=10.0, zoom=6.3),
         layers=[
-            pdk.Layer("ScatterplotLayer", oil, get_position="[lon, lat]", get_radius="radius",
+            pdk.Layer("ScatterplotLayer", pts, get_position="[lon, lat]", get_radius="radius",
                       get_fill_color="color", pickable=True, stroked=True,
                       get_line_color=[255, 255, 255, 80], line_width_min_pixels=1),
-            pdk.Layer("TextLayer", labels, get_position="[lon, lat]", get_text="name", get_size=15, get_text_anchor="'start'", get_alignment_baseline="'center'",
+            pdk.Layer("TextLayer", labels, get_position="[lon, lat]", get_text="label", get_size=14,
+                      get_text_anchor="'start'", get_alignment_baseline="'center'",
                       get_color=[255, 255, 255, 230], get_pixel_offset=[14, 0]),
         ],
-        tooltip={"text": "Site {site_id} ({complex})\n{field}\nFlared 2012-2024: {bcm} bcm"},
+        tooltip={"text": "{name}\n{field}\n{state}\n{history}"},
     ), height=620)
-    st.caption("Orange: flare sites matched to a field on satellite imagery or maps. Grey: not identified yet. "
-               "Circle size: gas flared 2012-2024. Hover a circle for details.")
+    st.caption(
+        "Orange: field named (map labels, operator maps, timing). Blue: oil facility confirmed on imagery, field not "
+        "named yet. Grey: not checked yet. Small pale dots: offshore platforms with no flare seen (usually wellhead "
+        "platforms feeding a central one). Circle size: gas flared 2012-2024 (fixed size for sites found since). "
+        "Hover a circle for details. Sites found since 2024 were located with VIIRS Nightfire (VNF) nightly data "
+        "produced by the Earth Observation Group, Payne Institute for Public Policy, Colorado School of Mines, "
+        "and checked on Sentinel-2 or Google imagery.")
 
 # ---------------------------------------------------------------- field explorer
 with tab_field:

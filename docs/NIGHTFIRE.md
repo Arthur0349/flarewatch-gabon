@@ -52,15 +52,20 @@ in FIRMS. Same satellite, same passes. Count of nights with at least one detecti
   proxy is still needed.
 
 ## Hot sources not in the EOG 2012-24 catalog
-Recurring (3 or more of the 27 nights with detections in the region) and above 1,400 K; to be checked on imagery.
+Recurring (3 or more of the 27 nights with detections in the region) and above 1,400 K, then checked on
+imagery (4 Dec 2026). All five are real flare sites; they are now in `data/reference/extra_sites.csv`.
 
-| Candidate | Approx. position | Nights | Note |
+| Candidate | Approx. position | Nights | Imagery |
 | --- | --- | --- | --- |
-| N1 | -1.846, 10.007 (onshore) | 10 | Hottest (about 1,940 K), 13 km from any catalog site; second spot 0.7 km east |
-| N2 | -0.724, 8.734 (Port-Gentil) | 11 | 2 to 4 km from PG2: PG2 itself, a terminal or another facility |
-| N3 | -1.319, 8.838 (offshore) | 8 | Platform with a visible flame on Sentinel-2 (OSINT, 4 Dec 2026) |
-| N4 | around -1.79, 9.81 | up to 8 | 1.0 to 1.3 km from Diga5 sites: extra flares, or our 1 km match radius is too tight |
-| N5 | -3.760, 10.506 (offshore) | 5 | 2.5 km from the former Etame FPSO site, dark since 2022 |
+| N1 | -1.846, 10.007 (onshore) | 10 | Cleared site with a round flare pit (Copernicus, blurry). Hottest source, about 1,940 K, 13 km from any catalog site |
+| N2 | -0.724, 8.734 (near Cap Lopez) | 11 | Fenced site with a flare pit (Google). First ruled out as waste burning from FIRMS and Sentinel-2: corrected |
+| N3 | -1.321, 8.838 (offshore) | 8 | Platform with a clear orange flame (Sentinel-2) |
+| N4 | around -1.79, 9.81 | up to 8 | Flare pit next to "Camp vie de Ganga (Diga)" (Google): real flares 1.1 to 1.3 km beyond the Diga5 catalog sites |
+| N5 | -3.763, 10.504 (offshore) | 5 | Small platform, faint orange point, a tanker alongside (Copernicus), near the former Etame FPSO site |
+
+The EOG catalog therefore misses at least four active flares in Gabon, plus pads around Diga5 that a 1 km match
+radius does not reach. Adding them as sites (rather than widening the radius everywhere) avoids attaching
+neighbouring sources to the wrong site.
 
 ## Limits
 25 nights from one satellite show that Nightfire sees more; they do not show that an alarm built on it works
