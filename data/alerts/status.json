@@ -1,21 +1,21 @@
 {
- "run": "2026-12-03",
- "data_until": "2026-12-02",
+ "run": "2026-12-04",
+ "data_until": "2026-12-04",
  "rule": "rule-v1",
  "fields": [
   {
    "field": "Etame",
    "unit": "C01",
    "state": "normal",
-   "clear_passes_28d": 18,
-   "seen_28d": 7
+   "clear_passes_28d": 17,
+   "seen_28d": 6
   },
   {
    "field": "Dussafu",
    "unit": "C28",
    "state": "too faint",
-   "clear_passes_28d": 13,
-   "seen_28d": 6
+   "clear_passes_28d": 12,
+   "seen_28d": 5
   },
   {
    "field": "Ezanga",
