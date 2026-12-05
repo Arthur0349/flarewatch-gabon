@@ -29,6 +29,8 @@ for _m in (eog_monthly, fields, firms, nightly, live, prospective):
 
 REF, TRUTH, ALERTS = ROOT / "data" / "reference", ROOT / "data" / "truth", ROOT / "data" / "alerts"
 V2_STATUS = ROOT / "data" / "raw" / "vnf" / "rule_v2_status.json"
+LINKEDIN = "https://www.linkedin.com/in/arthur-lesbaudy-5300b21a7"
+GITHUB = "https://github.com/Arthur0349/flarewatch-gabon"
 
 # ---------------------------------------------------------------- design tokens
 NIGHT, DEEP, LINE = "#000000", "#101010", "#2A2A2A"
@@ -144,6 +146,15 @@ table.src {{ width:100%; border-collapse:collapse; font-size:.93rem; margin-bott
 table.src th {{ text-align:left; color:var(--mist); font-weight:500; border-bottom:1px solid var(--line); padding:.45rem .6rem; }}
 table.src td {{ border-bottom:1px solid #1E1E1E; padding:.6rem .6rem; vertical-align:top; color:var(--text); }}
 table.src td .note {{ font-size:.82rem; }}
+.author {{ margin-top:2.2rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--mist); font-size:.88rem;
+    line-height:1.6; }}
+.author b {{ color: var(--text); font-weight:600; }}
+.author a {{ margin-right:1rem; text-decoration:none; }}
+.about {{ display:flex; gap:2rem; align-items:baseline; flex-wrap:wrap; margin-bottom:1.4rem; }}
+.about .who {{ font-family:'Barlow Semi Condensed', 'Arial Narrow', sans-serif; font-weight:700; font-size:1.35rem;
+    color: var(--text); }}
+.about .what {{ color: var(--mist); max-width:70ch; line-height:1.5; }}
+.about a {{ margin-right:1rem; text-decoration:none; font-weight:600; }}
 .note {{ color: var(--mist); font-size:.88rem; line-height:1.45; }}
 a {{ color: var(--glow) !important; }}
 [data-testid="stDataFrame"] {{ border:1px solid var(--line); border-radius:8px; }}
@@ -287,6 +298,10 @@ with st.sidebar:
     st.markdown('<div class="ctl-title">Alarm log</div>', unsafe_allow_html=True)
     log_scope = st.segmented_control("Alarms shown", ["Live test only", "Full history"], default="Full history",
                                      label_visibility="collapsed")
+
+    st.markdown(f"""<div class="author">Built by <b>Arthur Lesbaudy</b><br>
+<a href="{LINKEDIN}" target="_blank">LinkedIn</a><a href="{GITHUB}" target="_blank">Code on GitHub</a></div>""",
+                unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- header
 data_until = status["data_until"] if status else None
@@ -663,12 +678,14 @@ with tab_data:
 
 # ---------------------------------------------------------------- method
 with tab_method:
+    st.markdown(f"""<div class="panel about"><div class="who">Arthur Lesbaudy</div>
+<div class="what">Business graduate (UTS Sydney, 2026), joining CMA CGM in Abidjan in 2027, then INSEAD's Master in
+Management. Flarewatch is an independent project asking one question: can open satellite data show what African oil
+fields are doing, early enough to matter to a commodity desk?<br>
+<a href="{LINKEDIN}" target="_blank">LinkedIn</a><a href="{GITHUB}" target="_blank">Code on GitHub</a></div></div>""",
+                unsafe_allow_html=True)
     m1, m2 = st.columns(2, gap="large")
     m1.markdown("""
-#### The question
-Can free and academic satellite data show what is happening on West African oil fields, early enough to matter
-to a commodity desk?
-
 #### How a site becomes a field
 1. Flare sites from the EOG catalog and from Nightfire are grouped into complexes.
 2. Each complex is checked on Sentinel-2 and Google imagery, map labels and operator maps.
@@ -693,6 +710,4 @@ to a commodity desk?
 #### Limits
 Faint flares, clouds in September to November, and stops shorter than a week. Few fields publish the
 operational news needed to check an alarm.
-
-Code, data and every review: the GitHub repository README.
 """)
