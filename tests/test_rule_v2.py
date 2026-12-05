@@ -65,3 +65,23 @@ def test_the_local_log_is_ignored_by_git():
     from flarewatch.config import ROOT
     out = subprocess.run(["git", "check-ignore", "-q", str(r.LOCAL_LOG)], cwd=ROOT)
     assert out.returncode == 0
+
+
+def test_variant_is_logged_under_its_own_rule_name(tmp_path):
+    eps = pd.DataFrame({"unit": ["C28"], "kind": ["drop"], "start": pd.to_datetime(["2026-12-20"]),
+                        "end": pd.to_datetime(["2026-12-25"])})
+    local, pub = tmp_path / "local.csv", tmp_path / "commits.csv"
+    assert r.log_new(eps, "2026-12-26", local, pub) == 1
+    assert r.log_new(eps, "2026-12-26", local, pub, rule="rule-v2-1400k") == 1   # same episode, other rule
+    rows = list(csv.DictReader(open(local)))
+    assert {x["rule"] for x in rows} == {"rule-v2", "rule-v2-1400k"}
+    v = rows[1]
+    assert r.digest(v["salt"], v["unit"], v["kind"], v["first_alarm"], v["rule"]) == v["sha256"]
+
+
+def test_coverage_counts_nights_per_month_and_satellite():
+    p = pd.DataFrame({"date": pd.to_datetime(["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-02"]),
+                      "satellite": ["N20", "N20", "N20", "N21"]})
+    c = r.coverage(p).set_index(["month", "satellite"])
+    assert c.loc[("2026-12", "N20"), "nights"] == 2 and c.loc[("2026-11", "N20"), "days_in_month"] == 30
+    assert set(c.columns) == {"nights", "days_in_month"}

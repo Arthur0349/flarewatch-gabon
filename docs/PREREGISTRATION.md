@@ -115,3 +115,18 @@ is the most likely outcome. That is why section 3 reports the secondary fields, 
    reported only as counts and classifications, with the hashes as evidence.
 6. **Warm-up.** A field needs 20 clear passes in the 120-day baseline before rule-v2 can raise an alarm on it;
    until then its status reads "warming up". This is a property of the rule, not a choice made now.
+
+### Amendment 3 (5 Dec 2026, before any rule-v2 alarm; after the third ChatGPT and Mistral reviews)
+1. **Licence horizon.** The EOG academic licence covers one year (to about December 2027); the window runs to
+   2 Dec 2028. If Nightfire access ends, rule-v2's window ends on the last night downloaded and it is reported as
+   truncated, with the coverage file below. rule-v1 is unaffected. A renewal will be requested from EOG.
+2. **Coverage is public.** After each run, `python -m flarewatch.rule_v2` rewrites
+   `data/alerts/rule_v2_coverage.csv`: nights downloaded per month and satellite (counts only, no VNF content).
+   A missed event is scored "not observable" for rule-v2 if the field had fewer than 4 clear Nightfire passes in
+   its scoring window (amendment 1, point 4), and the coverage file shows why.
+3. **Declared secondary variant.** `rule-v2-1400k` is rule-v2 counting only detections at or above 1,400 K (the
+   Nightfire flare test). It is logged and hashed like rule-v2 under its own name and reported beside it, never
+   in its place. On the 54 files of 5 Dec 2026, 1,205 of 1,220 oil-site detections pass the test; the 15 others
+   are at 1,133-1,396 K and decide 7 of 528 field-passes, none on the seven named fields.
+4. **Lead times of rule-v1 and rule-v2 are not comparable.** rule-v2's clock starts at the commit of the hash
+   (amendment 2, point 4), after a manual download; rule-v1's at the daily run. The two are reported separately.

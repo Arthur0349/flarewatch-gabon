@@ -36,6 +36,9 @@ from .config import DATA
 
 RULE = "rule-v2"
 FROZEN_ON = "2026-12-05"
+# Secondary variant declared in amendment 3 (5 Dec 2026, before any alarm): same rule, counting only
+# detections at or above 1,400 K. Reported beside rule-v2, never instead of it.
+VARIANTS = {"rule-v2": None, "rule-v2-1400k": 1400}
 PARAMS = {"ref_km": 250, "act_days": 60, "vis_min": 0.25,                                   # clear-pass proxy
           "win": 28, "base_days": 120, "alpha": 0.005, "p_on": 0.4, "p_off": 0.08, "nmin": 4,  # nightly.alarms
           "maxgap": 7}                                                                        # nightly.episodes
@@ -43,6 +46,7 @@ RAW = DATA / "raw" / "vnf"
 LOCAL_LOG = RAW / "rule_v2_alerts.csv"            # not committed (licence): unit, kind, dates, salt
 COMMITS = DATA / "alerts" / "rule_v2_commitments.csv"
 STATUS = RAW / "rule_v2_status.json"
+COVERAGE = DATA / "alerts" / "rule_v2_coverage.csv"  # committed: counts of nights only, no VNF content
 
 
 def sites() -> pd.DataFrame:
@@ -52,8 +56,11 @@ def sites() -> pd.DataFrame:
     return s.reset_index(drop=True)
 
 
-def load(raw_dir=None):
-    """Detections on oil sites (site_id, pass_id, date) and the pass list, from the VNF files present."""
+def load(raw_dir=None, min_temp_k=None):
+    """Detections on oil sites (site_id, pass_id, date) and the pass list, from the VNF files present.
+
+    min_temp_k: None for rule-v2 (every detection counts, as in rule-v1); 1400 for the declared variant.
+    """
     raw_dir = Path(raw_dir) if raw_dir else RAW
     files = sorted(p for p in raw_dir.glob("VNF_*") if vnf.NAME.search(p.name))
     if not files:
@@ -63,6 +70,8 @@ def load(raw_dir=None):
     passes["pass_id"] = passes.date.dt.strftime("%Y-%m-%d") + "_" + passes.satellite
     m = vnf.match(vnf.load(raw_dir))
     m = m[(m.category == "oil") & m.in_gabon & m.site_id.isin(sites().site_id)]
+    if min_temp_k is not None:
+        m = m[m.temp_k >= min_temp_k]
     det = m.assign(date=m.night, pass_id=m.night.dt.strftime("%Y-%m-%d") + "_" + m.satellite)
     return det[["site_id", "pass_id", "date"]].drop_duplicates(), passes.reset_index(drop=True)
 
@@ -130,19 +139,27 @@ def status(cl, a, today, win=28) -> list:
     return out
 
 
-def digest(salt: str, unit: str, kind: str, first_alarm: str) -> str:
-    return hashlib.sha256(f"{salt}|{RULE}|{unit}|{kind}|{first_alarm}".encode()).hexdigest()
+def digest(salt: str, unit: str, kind: str, first_alarm: str, rule: str = RULE) -> str:
+    return hashlib.sha256(f"{salt}|{rule}|{unit}|{kind}|{first_alarm}".encode()).hexdigest()
 
 
-def log_new(eps, run_day: str, local=LOCAL_LOG, commits=COMMITS) -> int:
+def coverage(passes: pd.DataFrame) -> pd.DataFrame:
+    """Nights downloaded per month and satellite: public, so gaps in the manual collection are visible."""
+    c = passes.assign(month=passes.date.dt.strftime("%Y-%m")).groupby(["month", "satellite"]).size()
+    c = c.rename("nights").reset_index()
+    days = pd.to_datetime(c.month + "-01").dt.days_in_month
+    return c.assign(days_in_month=days.values)
+
+
+def log_new(eps, run_day: str, local=LOCAL_LOG, commits=COMMITS, rule: str = RULE) -> int:
     """Append new episodes (key: unit, kind, first alarm) to the local log and their hashes to the public file."""
     eps = eps[pd.to_datetime(eps.start) >= pd.Timestamp(FROZEN_ON)]  # only prospective episodes are logged
     seen = set()
     if Path(local).exists():
         with open(local, newline="") as f:
-            seen = {(r["unit"], r["kind"], r["first_alarm"]) for r in csv.DictReader(f)}
+            seen = {(r["rule"], r["unit"], r["kind"], r["first_alarm"]) for r in csv.DictReader(f)}
     new = [(r.unit, r.kind, r.start.strftime("%Y-%m-%d"), r.end.strftime("%Y-%m-%d")) for r in eps.itertuples()
-           if (r.unit, r.kind, r.start.strftime("%Y-%m-%d")) not in seen]
+           if (rule, r.unit, r.kind, r.start.strftime("%Y-%m-%d")) not in seen]
     if not new:
         return 0
     for path, header in ((local, ["logged_on", "rule", "unit", "field", "kind", "first_alarm", "last_alarm", "salt", "sha256"]),
@@ -154,9 +171,9 @@ def log_new(eps, run_day: str, local=LOCAL_LOG, commits=COMMITS) -> int:
     with open(local, "a", newline="") as fl, open(commits, "a", newline="") as fc:
         for unit, kind, first, last in new:
             salt = secrets.token_hex(16)
-            h = digest(salt, unit, kind, first)
-            csv.writer(fl).writerow([run_day, RULE, unit, nightly.NAMES.get(unit, unit), kind, first, last, salt, h])
-            csv.writer(fc).writerow([run_day, RULE, h])
+            h = digest(salt, unit, kind, first, rule)
+            csv.writer(fl).writerow([run_day, rule, unit, nightly.NAMES.get(unit, unit), kind, first, last, salt, h])
+            csv.writer(fc).writerow([run_day, rule, h])
     return len(new)
 
 
@@ -166,15 +183,21 @@ def main(argv=None):
     det, passes = load()
     cl, a, eps = run(det, passes)
     n = log_new(eps, run_day)
+    det_k, _ = load(min_temp_k=VARIANTS["rule-v2-1400k"])
+    n_k = log_new(run(det_k, passes)[2], run_day, rule="rule-v2-1400k")
+    COVERAGE.parent.mkdir(parents=True, exist_ok=True)
+    coverage(passes).to_csv(COVERAGE, index=False)
     today = pd.Timestamp(passes.date.max())
     st = status(cl, a, today)
     STATUS.write_text(json.dumps({"run": run_day, "data_until": today.date().isoformat(), "rule": RULE,
                                   "passes": int(len(passes)), "fields": st}, indent=1))
-    print(f"{RULE}: {len(passes)} Nightfire passes, data to {today.date()}. {n} new episode(s) logged.")
+    print(f"{RULE}: {len(passes)} Nightfire passes, data to {today.date()}. {n} new episode(s) logged "
+          f"(+{n_k} for the 1,400 K variant).")
     for x in st:
         print(f"  {x['field']:8s} {x['state']:12s} seen {x['seen_28d']}/{x['clear_passes_28d']} clear passes (28 d), "
               f"baseline {x['baseline_clear_passes']} clear passes")
-    if n:
+    print(f"Coverage written to {COVERAGE.relative_to(DATA.parent)}: commit it after each session.")
+    if n or n_k:
         print(f"New episodes are in {LOCAL_LOG.relative_to(DATA.parent)} (local only). Commit "
               f"{COMMITS.relative_to(DATA.parent)}: it timestamps them without revealing them.")
 
