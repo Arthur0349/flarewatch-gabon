@@ -89,3 +89,29 @@ is the most likely outcome. That is why section 3 reports the secondary fields, 
 6. **Mechanical scoring.** `analysis/prospective_report.py` computes the outcome as written here
    (`src/flarewatch/prospective.py`, tested in `tests/test_prospective.py`). Before 31 Mar 2029 it prints the
    verdict as interim, for information only.
+
+### Amendment 2 (5 Dec 2026, before any rule-v2 alarm): rule-v2, the Nightfire shadow alarm
+1. **Rule.** `src/flarewatch/rule_v2.py`, tagged `rule-v2`. It is rule-v1 with two inputs changed and nothing
+   else: (a) the data are VIIRS Nightfire v40 nightly files (NOAA-20 and NOAA-21), one file being one pass;
+   (b) the sites are the Nightfire catalog of 5 Dec 2026 (EOG 2012-24 sites plus `extra_sites.csv`, Gabon only,
+   the SOGARA refinery excluded per `site_checks.csv`). The clear-pass proxy, `nightly.alarms` and
+   `nightly.episodes` run with rule-v1's own parameters; `tests/test_rule_v2.py` fails if they differ. No
+   parameter was tuned on Nightfire: 51 nights existed when it was written, too few to tune anything.
+2. **rule-v1 is untouched** and remains the primary test of this document. rule-v2 is scored separately, with the
+   same fields, window end (2 Dec 2028), classification (section 4), recall sweep (section 5) and success
+   criteria (section 7 and amendment 1). Its window starts on 5 Dec 2026: only episodes whose first alarm is on
+   or after that date are logged.
+3. **Data are collected by hand**, because scripted download is a paid EOG service. Every night downloaded is
+   kept and used; a downloaded file is never deleted or left out. Nights not downloaded are simply missing
+   passes, which the rule already handles (fewer clear passes, no alarm). Missing data can hide an event, never
+   create one. Backfilled nights before 5 Dec 2026 serve only as baseline.
+4. **Timestamp.** An alarm can only be logged after the files are downloaded, so lead time is counted from the
+   date the episode's hash was committed to `data/alerts/rule_v2_commitments.csv` (the git commit date), not
+   from the satellite night.
+5. **Licence.** The episode log (unit, kind, dates) is built from nightly VNF data, so it stays local
+   (`data/raw/vnf/rule_v2_alerts.csv`) until EOG agrees that alarm dates may be published. Each line carries a
+   random salt; the public file holds SHA-256(salt | rule | unit | kind | first alarm). Revealing the salt and
+   the line later proves the episode was logged on the commit date. If EOG refuses publication, rule-v2 is
+   reported only as counts and classifications, with the hashes as evidence.
+6. **Warm-up.** A field needs 20 clear passes in the 120-day baseline before rule-v2 can raise an alarm on it;
+   until then its status reads "warming up". This is a property of the rule, not a choice made now.

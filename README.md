@@ -73,6 +73,7 @@ pytest -q                                                # test
 python analysis/score_nightly.py          # nightly alarm vs three random-date nulls (runs from committed history)
 python analysis/prospective_report.py     # prospective test, scored as pre-registered (interim until 31 Mar 2029)
 python analysis/vnf_compare.py            # Nightfire vs FIRMS, same satellite and nights (needs licensed VNF files in data/raw/vnf/)
+python -m flarewatch.rule_v2              # rule-v2: rule-v1's alarm on Nightfire (after each download session; log stays local)
 python3 tools/vnf_session.py              # Nightfire download session: one click per file, the rest automatic (or scripts/*.command on a Mac)
 python analysis/score_outages.py          # v3: monthly version
 python analysis/first_calibration.py      # 2012-2023 results

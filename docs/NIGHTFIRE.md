@@ -112,6 +112,14 @@ everything except the click.
 - The direct-link pattern (`vnf_download.url_template` in `config/settings.yaml`) is not yet checked against the
   server. If a button gives a 404, each row also has a button that copies the filter text for the EOG browser.
 
+## rule-v2: the shadow alarm on Nightfire
+rule-v1's alarm, unchanged, run on Nightfire passes and the cleaned catalog: `python -m flarewatch.rule_v2`
+after each download session. Fixed on 5 Dec 2026 (amendment 2 of [PREREGISTRATION.md](PREREGISTRATION.md)).
+On the 54 files of 5 Dec 2026, detection rates on clear passes are 0.42 to 0.80 for the seven named fields
+(Ezanga 0.42 against 0.28 in FIRMS), so all seven can be judged for drops once warmed up: each field needs
+20 clear passes in its 120-day baseline. The episode log stays local (licence); only salted SHA-256 hashes of
+new episodes are committed (`data/alerts/rule_v2_commitments.csv`), which timestamps them without revealing them.
+
 ## Run it
 Put VNF easy files in `data/raw/vnf/`, then `PYTHONPATH=src python analysis/vnf_compare.py`.
 
