@@ -14,3 +14,8 @@ site_id,complex,lat,lon,kind,flare_seen,found_by,imagery_checked,checked_on,note
 90013,C05,-1.120148,8.720795,offshore platform,no,Sentinel-2 OSINT,yes,2026-12-04,"Platform, no flame on the image: probably a wellhead platform"
 90014,C05,-1.128343,8.691612,offshore platform,no,Sentinel-2 OSINT,yes,2026-12-04,Platform; flame unclear on the image
 90015,C05,-1.154162,8.70232,offshore platform,no,Sentinel-2 OSINT,yes,2026-12-04,Cluster of 4-5 platforms 1.1 km from catalog site 1322; faint red near one; may be site 1322 itself
+90016,C03,-1.956,9.868,onshore plant,yes,Nightfire v40 (5 of 51 files),yes,2026-12-05,"Google labels 'Rabi Station Centrale', 'AssalaRabi CIT', 'AssalaRabi OGEC'; no flame visible (cloud, blur). Probably the same central-station flare as catalog site 1354 (0.7 km): added so Nightfire detections scattered beyond 1 km still count for Rabi"
+90017,C03,-2.07236,9.80852,well pad,yes,Nightfire v40 (4 of 51 files),yes,2026-12-05,"Copernicus true colour: small orange flame on a pad by a road, about 0.5 km from a C03 site"
+90018,C18,-1.456,9.12,onshore plant,yes,Nightfire v40 (5 of 51 files),yes,2026-12-05,"Google: second flare pit NE of the Batanga plant, by the water; 0.5 km from catalog site 1350 (the SW pit)"
+90019,X06,-2.192557,9.163987,unknown,yes,Sentinel-2 OSINT,yes,2026-12-05,"Large bright flare 3.5 km NNW of C12 (Platforms found #15); coordinates read from the cursor; facility not checked on Google yet"
+90020,X07,-1.472178,8.898679,offshore platform,yes,Sentinel-2 OSINT; Nightfire v40 (1 of 51 files),yes,2026-12-05,"Platform with a flare boom and a bright flame, 6.4 km W of C23 (Platforms found #16); coordinates read from the cursor"

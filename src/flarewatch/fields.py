@@ -5,6 +5,9 @@ extra_sites.csv    flare sites and platforms missing from the EOG 2012-24 catalo
                    Nightfire or Sentinel-2 and checked on imagery. Display and Nightfire matching only:
                    rule-v1 and FIRMS matching use the EOG catalog alone (eog_monthly.sites), so adding a
                    site here never changes the frozen alarm.
+site_checks.csv    the last manual check of each complex on imagery (status active / inactive / unclear /
+                   exclude, with Nightfire counts); 'exclude' (the SOGARA refinery) keeps a complex out of
+                   Nightfire field signals. rule-v1 is frozen and does not read it.
 events.csv         dated events per field (label = chart marker), how the satellite scored on them,
                    and for lead-time tests: `seen` (month the satellite shows it) and `announced`
                    (date of the operator's first public statement)
@@ -22,6 +25,14 @@ def matches() -> pd.DataFrame:
 
 def extra_sites() -> pd.DataFrame:
     return pd.read_csv(REF / "extra_sites.csv")
+
+
+def site_checks() -> pd.DataFrame:
+    return pd.read_csv(REF / "site_checks.csv")
+
+
+def excluded_complexes() -> set[str]:
+    return set(site_checks().query("status == 'exclude'").complex)
 
 
 def field_sites() -> dict[str, list[int]]:

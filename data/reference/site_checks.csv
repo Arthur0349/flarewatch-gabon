@@ -1,0 +1,31 @@
+complex,status,facility,evidence,checked_on,nightfire_hot_files,nightfire_files
+C02,active,onshore plant,"Google: processing plant with tanks, flare pit with active flame SE of the plant",2026-12-04,22,51
+C04,active,offshore platforms,"Copernicus: platforms at sites 1274 (flame), 1394 and 1309; site 1312 not located",2026-12-04,7,51
+C05,active,offshore platforms,Copernicus: platform with bridge 0.9 km from site 1301; site 1322 not located,2026-12-04,17,51
+C06,active,offshore platform,Copernicus SWIR: bright flare with 2 to 3 hot spots at the catalog point,2026-12-05,5,51
+C07,active,offshore field,Copernicus SWIR: about 7 small flares over several km west of Port-Gentil plus a larger pair at the centre; several may lie beyond the 1 km match radius (coordinates not taken yet),2026-12-05,18,51
+C08,active,offshore platforms,"Copernicus: two platforms joined by a bridge, flame visible",2026-12-04,29,51
+C10,active,offshore platforms,"Copernicus SWIR: bright flare, two hot spots, on the platform pair 0.2 km from site 1291",2026-12-05,1,51
+C12,active,unknown facility,"Copernicus SWIR: flame at the site, slightly NW of the catalog point; a second flare 3.5 km NNW added as 90019 (X06)",2026-12-05,15,51
+C14,active,onshore plant,"Google: plant with tank, flare on a cleared pad to the NE linked by a pipe, flame visible",2026-12-05,20,51
+C15,active,onshore plant,"Google: label AVOCETTE on the plant, flare pit E of it",2026-12-04,15,51
+C16,active,onshore plant,"Google: label 'Site Onshore MBOUMBA GOC', flare N of the site",2026-12-04,20,51
+C17,active,onshore plant,"Google: label 'Toucan Assala', large flare E",2026-12-04,12,51
+C18,active,onshore plant,"Google: plant by the label 'Cite Batanga'; two flares (SW pit, and NE pit by the water, added as 90018)",2026-12-05,19,51
+C20,active,offshore platforms,Copernicus SWIR: about 6 flares in a NW-SE line near the coast by Mayumba National Park; location fits Lucina / M'Bya (Perenco),2026-12-05,17,51
+C21,active,offshore platform,"Copernicus: platform complex with flare boom, flame visible",2026-12-04,18,51
+C22,unclear,offshore platform,"Copernicus SWIR: orange-yellow spot with a halo at the platform, but no Nightfire detection in 51 files and FIRMS dark since July 2021: check the image date and a second date",2026-12-05,0,51
+C23,unclear,offshore platform,"Copernicus SWIR: bright spot with an orange halo and a boom, but no Nightfire detection in 51 files and FIRMS dark since Dec 2022: check the image date",2026-12-05,0,51
+C24,active,offshore platforms,"Copernicus: two platforms with flare boom, flame visible",2026-12-04,14,51
+C26,active,onshore plant,"Imagery too blurry to see a flare (camp and pads visible), but Nightfire hot in 6 of 51 files at about 2,020 K",2026-12-05,6,51
+C27,active,offshore platform,Copernicus SWIR: flare boom with a bright flame at its tip,2026-12-05,6,51
+C29,active,onshore plant,Google: flare pit next to the plant labelled 'COUCAL PERENCO',2026-12-04,16,51
+C30,unclear,offshore platform,"Copernicus SWIR: large white spot without orange halo; no Nightfire detection in 51 files, FIRMS dark since 2019: may be a reflective structure",2026-12-05,0,51
+C31,active,terminal,Google: Gamba tank farm with a flare E of it (terminal: mixes crude from several fields),2026-12-04,15,51
+C32,unclear,onshore site,"Copernicus SWIR: pale square spot in a cleared site; no Nightfire detection in 51 files, FIRMS dark since 2018: may be a roof or tank",2026-12-05,0,51
+C33,active,onshore plant,Google: riverside plant with jetty and tank; Nightfire hot in 8 of 51 files although FIRMS is dark since June 2023,2026-12-05,8,51
+C34,exclude,refinery,"Google: label 'SO.GA.RA Societe Gabonaise de Raffinage', the Port-Gentil refinery. Downstream: its flare follows refining, not field output",2026-12-05,7,51
+C35,active,onshore plant,Google: fenced plant with a burning flare; Nightfire hot in 8 of 51 files; FIRMS has never seen it,2026-12-05,8,51
+C36,unclear,offshore platform,"Copernicus SWIR: bright white spot without clear halo; no Nightfire detection in 51 files, FIRMS dark since 2019",2026-12-05,0,51
+C37,inactive,onshore plant,"Google: tank farm and plant without flare, well pad 500 m south without flame; no Nightfire detection in 51 files",2026-12-05,0,51
+C38,inactive,unknown,Copernicus SWIR: only a faint spot; no Nightfire detection in 51 files; FIRMS never saw it,2026-12-05,0,51

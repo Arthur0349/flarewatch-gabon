@@ -13,3 +13,6 @@ data/alerts/new_alerts.md
 VNF_*
 *.easy.csv
 *-ez.csv.gz
+
+# macOS ignores case: VNF_* above also hid vnf_*.py code files. Code is never licensed data.
+!*.py

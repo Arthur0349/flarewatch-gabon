@@ -53,3 +53,17 @@ def test_field_matches_separate_facility_and_attribution_confidence():
     f = pd.read_csv(DATA / "reference" / "field_matches.csv")
     levels = {"high", "medium", "low", "unknown"}
     assert set(f.facility_confidence) <= levels and set(f.attribution_confidence) <= levels
+
+
+def test_site_checks_are_well_formed():
+    c = fields.site_checks()
+    assert c.complex.is_unique
+    assert set(c.status) <= {"active", "inactive", "unclear", "exclude"}
+    assert (c.nightfire_hot_files <= c.nightfire_files).all()
+    assert fields.excluded_complexes() == {"C34"}
+
+
+def test_excluded_complexes_never_count_as_oil_in_nightfire():
+    from flarewatch import vnf
+    s = vnf.all_sites()
+    assert (s[s.complex == "C34"].category == "excluded").all()

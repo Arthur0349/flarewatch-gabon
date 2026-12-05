@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 from sklearn.neighbors import BallTree
 
-from . import eog_monthly, fields
+from . import area, eog_monthly, fields
 from .config import DATA, load_settings
 
 NAME = re.compile(r"VNF_(?P<sat>npp|j01|j02)_d(?P<day>\d{8})_(?:noaa|eog)_v(?P<ver>\d+)[-._](?:ez|easy)\.csv(?:\.gz)?$")
@@ -76,16 +76,24 @@ def load(raw_dir=None) -> pd.DataFrame:
 
 
 def all_sites() -> pd.DataFrame:
-    """EOG catalog sites plus extra_sites.csv (flare sites as category 'oil', flameless platforms as 'platform')."""
+    """EOG catalog sites plus extra_sites.csv (flare sites as category 'oil', flameless platforms as 'platform').
+
+    Complexes marked 'exclude' in site_checks.csv (the SOGARA refinery) become category 'excluded', so their
+    detections are still matched (and not mistaken for unknown flares) but never count as field signals.
+    """
     s = eog_monthly.sites(upstream_only=False)[["site_id", "lat", "lon", "complex", "category"]]
     x = fields.extra_sites()
     x = x.assign(category=x.flare_seen.map({"yes": "oil"}).fillna("platform"))[s.columns]
-    return pd.concat([s, x], ignore_index=True)
+    out = pd.concat([s, x], ignore_index=True)
+    out.loc[out.complex.isin(fields.excluded_complexes()), "category"] = "excluded"
+    return out
 
 
 def match(d: pd.DataFrame) -> pd.DataFrame:
     """Attach the nearest site within vnf.match_km (EOG catalog or extra_sites.csv), its complex and category.
 
+    in_gabon: on Gabon's land or in its waters (flarewatch.area); the region box also holds flares of
+    Equatorial Guinea and Congo, which no field signal should use.
     is_flare: temperature at or above vnf.min_temp_k. Detections without a temperature fit are not flares
     by this test but are kept (fitted=False): on known flare sites they are usually faint flares.
     """
@@ -96,6 +104,7 @@ def match(d: pd.DataFrame) -> pd.DataFrame:
     m = d.assign(dist_km=dist[:, 0] * 6371.0)
     m["site_id"] = np.where(m.dist_km <= c["match_km"], s.site_id.values[idx[:, 0]], -1)
     m = m.merge(s[["site_id", "complex", "category"]], on="site_id", how="left")
+    m["in_gabon"] = area.in_gabon(m.lat, m.lon) if len(m) else pd.Series(dtype=bool)
     m["fitted"] = m.temp_k.notna()
     m["is_flare"] = m.temp_k >= c["min_temp_k"]
     return m
@@ -103,6 +112,6 @@ def match(d: pd.DataFrame) -> pd.DataFrame:
 
 def site_nights(m: pd.DataFrame) -> pd.DataFrame:
     """One row per (complex, night, satellite) with at least one detection on an oil site of that complex."""
-    oil = m[m.category == "oil"]
+    oil = m[(m.category == "oil") & m.in_gabon]
     return oil.groupby(["complex", "night", "satellite"]).agg(
         detections=("lat", "size"), max_temp_k=("temp_k", "max")).reset_index()

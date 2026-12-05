@@ -73,6 +73,26 @@ better. That needs the full year from three satellites, then a rule-v2 run besid
 evaluated separately (docs/PREREGISTRATION.md). The licence runs for one year, so a Nightfire-based rule-v2
 would need a renewal within the two-year test window; rule-v1 uses only NASA FIRMS data and is not affected.
 
+## Site check on imagery (4-5 Dec 2026)
+Every complex was checked on Sentinel-2 (Copernicus SWIR) and Google imagery, then compared with a year of
+Nightfire (51 files, Dec 2025 to Dec 2026). Results are in `data/reference/site_checks.csv`:
+- **Active although FIRMS calls them dark:** C26, C33, C35 (Nightfire hot in 6 to 8 of 51 files; C35 has a
+  burning flare pit on Google and has never been seen by FIRMS). Most "weak" complexes (C06, C07, C10, C12,
+  C14, C18, C20, C27) also show a flame on Sentinel-2: their flares are simply small for FIRMS.
+- **Unclear:** C22, C23, C30, C32, C36 look bright on Sentinel-2 SWIR but Nightfire never saw them. A white
+  spot without an orange halo can be a roof or a tank; a second image date is needed.
+- **Inactive:** C37 (plant and pad without flare), C38.
+- **Excluded:** C34 is the SOGARA refinery in Port-Gentil. Its flare follows refining, not field output, so
+  Nightfire field signals leave it out. rule-v1 is frozen and still alarms on C34: read those as refinery events.
+- **Named:** C20 fits Lucina / M'Bya (Perenco) by location; C18 sits by the map label 'Cite Batanga'.
+- **New sites** (`extra_sites.csv`, 90016 to 90020): two Rabi flares (central station, a pad 12 km south),
+  Batanga's second pit, a flare 3.5 km north of C12, a platform 6.4 km west of C23.
+
+**Foreign flares in the region box.** The box also covers offshore Equatorial Guinea (Ceiba / Okume area),
+onshore Congo (Kouilou) and a large Congo platform at 4.42 S, 11.04 E, the most regular unknown source in
+the Nightfire year. `flarewatch.area` now marks each detection `in_gabon` from Natural Earth land polygons
+and two approximate sea rules (`data/reference/gabon_area.json`); Nightfire field signals use Gabon only.
+
 ## Getting the files (manual download, automated around it)
 EOG's academic licence covers downloading by hand; scripted download is a paid subscription ($900 for 6 months,
 $1,600 for a year, EOG email of Dec 2026). `tools/vnf_session.py` therefore never requests an EOG address: it does
