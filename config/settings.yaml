@@ -42,3 +42,17 @@ firms:
 vnf:                      # VIIRS Nightfire nightly files (licensed; local only, see src/flarewatch/vnf.py)
   match_km: 1.0           # a VNF detection belongs to a catalog site if within this distance
   min_temp_k: 1400        # flare test: gas flares burn ~1600-2000 K, fires and industry are cooler
+
+vnf_download:             # tools/vnf_session.py (manual download helper; must equal DEFAULTS in that file)
+  # Direct link to one file, NOT YET VERIFIED: if the buttons give a 404, copy a real file link from the EOG
+  # browser and fix this line ({version} and {name} are filled in).
+  url_template: "https://eogdata.mines.edu/wwwdata/viirs_products/vnf/{version}/{name}"
+  satellites: [j01, j02]  # weekly mode; S-NPP is not in v40 (all 404 in Dec 2026)
+  recheck_days: 3         # an "Absent" night this recent is asked again (EOG may publish late)
+  latency_days: 1         # last night asked for = today minus this
+  weekly_days: 7          # first run: this many nights back
+  box_pad_deg: 0.5        # rows kept: region box plus this margin
+  onset_before: 14        # --targeted: nights from start - onset_before...
+  onset_after: 14         # ...to start + onset_after...
+  onset_step: 2           # ...one night in onset_step
+  port: 8765              # local session page: http://127.0.0.1:8765

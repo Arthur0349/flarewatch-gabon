@@ -73,6 +73,25 @@ better. That needs the full year from three satellites, then a rule-v2 run besid
 evaluated separately (docs/PREREGISTRATION.md). The licence runs for one year, so a Nightfire-based rule-v2
 would need a renewal within the two-year test window; rule-v1 uses only NASA FIRMS data and is not affected.
 
+## Getting the files (manual download, automated around it)
+EOG's academic licence covers downloading by hand; scripted download is a paid subscription ($900 for 6 months,
+$1,600 for a year, EOG email of Dec 2026). `tools/vnf_session.py` therefore never requests an EOG address: it does
+everything except the click.
+- **Plans the files:** `--weekly` (default) asks for every night since the latest one held, on NOAA-20 and NOAA-21
+  (S-NPP is not in v40); `--targeted` asks for nights around the start of each event in `outage_truth.csv` (one night in two, from
+  14 days before to 14 after, best-dated and most recent events first: 360 files in all, so stop at any point);
+  `--from/--to` for any range. The version (v21, v30, v40) and file name follow the date.
+- **Local page** (`http://127.0.0.1:8765`): one button per file in order, Enter for the next, "Absent" for nights
+  EOG does not have (remembered in `data/raw/vnf/absent_on_eog.txt`; a night under 3 days old is asked
+  again, since EOG can publish a day or two late).
+- **Watches `~/Downloads`:** waits for each file to finish, rejects the HTML login page EOG returns when the session
+  has expired, keeps only the rows in the region box (plus 0.5 degree), saves that in `data/raw/vnf/` under the
+  EOG name and deletes the global file (a few MB down to a few KB). `data/raw/vnf/ingest_log.csv` records each one.
+- Standard library only: runs with the macOS `python3`. On a Mac, double-click `scripts/nightfire_semaine.command`
+  or `scripts/nightfire_evenements.command`.
+- The direct-link pattern (`vnf_download.url_template` in `config/settings.yaml`) is not yet checked against the
+  server. If a button gives a 404, each row also has a button that copies the filter text for the EOG browser.
+
 ## Run it
 Put VNF easy files in `data/raw/vnf/`, then `PYTHONPATH=src python analysis/vnf_compare.py`.
 
