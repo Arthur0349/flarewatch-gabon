@@ -1,20 +1,20 @@
 {
- "run": "2026-12-04",
- "data_until": "2026-12-04",
+ "run": "2026-12-05",
+ "data_until": "2026-12-05",
  "rule": "rule-v1",
  "fields": [
   {
    "field": "Etame",
    "unit": "C01",
    "state": "normal",
-   "clear_passes_28d": 17,
+   "clear_passes_28d": 16,
    "seen_28d": 6
   },
   {
    "field": "Dussafu",
    "unit": "C28",
    "state": "too faint",
-   "clear_passes_28d": 12,
+   "clear_passes_28d": 13,
    "seen_28d": 5
   },
   {
@@ -28,14 +28,14 @@
    "field": "Rabi",
    "unit": "C03",
    "state": "normal",
-   "clear_passes_28d": 4,
+   "clear_passes_28d": 5,
    "seen_28d": 2
   },
   {
    "field": "Atora",
    "unit": "C19",
    "state": "too faint",
-   "clear_passes_28d": 4,
+   "clear_passes_28d": 5,
    "seen_28d": 1
   },
   {
