@@ -31,10 +31,10 @@ REF, TRUTH, ALERTS = ROOT / "data" / "reference", ROOT / "data" / "truth", ROOT 
 V2_STATUS = ROOT / "data" / "raw" / "vnf" / "rule_v2_status.json"
 
 # ---------------------------------------------------------------- design tokens
-NIGHT, DEEP, LINE = "#0D1B2A", "#13263A", "#24405A"
-MIST, TEXT = "#9FB3C8", "#E8EEF4"
+NIGHT, DEEP, LINE = "#000000", "#101010", "#2A2A2A"
+MIST, TEXT = "#A6A6A6", "#F2F2F2"
 EMBER, FLAME, GLOW, WHITEHOT = "#C2410C", "#FF8A3D", "#FFC56B", "#FFF1D6"
-SLATE, ALARM, VERIFIED, SKY = "#5B7083", "#FF4D6D", "#5FD3A7", "#6FA8DC"
+SLATE, ALARM, VERIFIED, SKY = "#6B6B6B", "#FF4D6D", "#5FD3A7", "#6FA8DC"
 STATE_TONE = {"normal": FLAME, "too faint": EMBER, "cloudy": SLATE, "warming up": SKY, "alarm": ALARM}
 REVIEW_TONE = {"confirmed": VERIFIED, "corroborated": "#9AD9C0", "partial": GLOW, "pending": MIST,
                "unexplained": SLATE, "false_alarm": ALARM, "observation_artifact": SLATE}
@@ -57,20 +57,20 @@ CSS = f"""
         --ember:{EMBER}; --flame:{FLAME}; --glow:{GLOW}; --whitehot:{WHITEHOT}; --alarm:{ALARM}; }}
 .stApp, .stApp p, .stApp div, .stApp label, .stApp li, .stApp button, .stApp input, .stApp textarea,
 .stApp span:not([data-testid="stIconMaterial"]) {{ font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; }}
-.stApp {{ background: radial-gradient(1200px 500px at 85% -10%, #16314d 0%, var(--night) 60%) fixed; }}
+.stApp {{ background: radial-gradient(1100px 460px at 85% -12%, rgba(255,138,61,.07) 0%, var(--night) 62%) fixed; }}
 h1, h2, h3, h4 {{ font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif !important; letter-spacing: .01em; }}
 [data-testid="stHeader"] {{ background: transparent; }}
 .block-container {{ padding-top: 1.6rem; max-width: 1480px; }}
 
 /* sidebar: the control panel */
-[data-testid="stSidebar"] {{ background: linear-gradient(180deg, #0F2236 0%, #0B1826 100%);
+[data-testid="stSidebar"] {{ background: linear-gradient(180deg, #0B0B0B 0%, #000000 100%);
                              border-right: 1px solid var(--line); }}
 [data-testid="stSidebar"] .ctl-title {{ font-family:'Barlow Semi Condensed', 'Arial Narrow', sans-serif; font-weight:600; font-size:1.02rem;
     color: var(--glow); margin: 1.1rem 0 .35rem; }}
 [data-testid="stSidebar"] .ctl-help {{ color: var(--mist); font-size:.82rem; margin:-.2rem 0 .5rem; line-height:1.35; }}
 [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {{ color: var(--text); font-weight:500; }}
 [data-testid="stSidebar"] button[data-variant="pills"] {{
-    border-radius: 6px; border: 1px solid var(--line); background: #13283d; color: var(--text);
+    border-radius: 6px; border: 1px solid var(--line); background: #141414; color: var(--text);
     font-family:'Barlow Semi Condensed', 'Arial Narrow', sans-serif; font-weight:600; font-size:.95rem; padding: .25rem .7rem; }}
 [data-testid="stSidebar"] button[data-variant="pills"][data-selected="true"] {{ background: var(--flame); border-color: var(--glow);
     color: #1b0d03; box-shadow: 0 0 14px rgba(255,138,61,.45); }}
@@ -87,7 +87,7 @@ h1, h2, h3, h4 {{ font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-ser
 .hero .sub {{ color: var(--mist); font-size:1.05rem; margin-top:.45rem; max-width:62ch; }}
 .fresh {{ display:flex; gap:.5rem; flex-wrap:wrap; }}
 .chip {{ border:1px solid var(--line); border-radius:999px; padding:.25rem .75rem; font-size:.85rem;
-         color: var(--mist); background: rgba(19,38,58,.7); white-space:nowrap; }}
+         color: var(--mist); background: rgba(20,20,20,.8); white-space:nowrap; }}
 .chip b {{ color: var(--text); font-weight:600; }}
 .chip.live b {{ color: var(--glow); }}
 
@@ -99,7 +99,7 @@ h1, h2, h3, h4 {{ font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-ser
 .board {{ display:grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap:.7rem; margin-bottom:1.4rem; }}
 @media (max-width: 1100px) {{ .board {{ grid-template-columns: repeat(4, minmax(0,1fr)); }} }}
 @media (max-width: 640px) {{ .board {{ grid-template-columns: repeat(2, minmax(0,1fr)); }} }}
-.tile {{ position:relative; background: linear-gradient(180deg, #11263b, #0e1f31); border:1px solid var(--line);
+.tile {{ position:relative; background: linear-gradient(180deg, #121212, #0A0A0A); border:1px solid var(--line);
          border-radius:10px; padding: .9rem .9rem .8rem; overflow:hidden; }}
 .tile.sel {{ border-color: var(--flame); box-shadow: inset 0 0 0 1px var(--flame); }}
 .lamp {{ width:44px; height:44px; border-radius:50%; margin-bottom:.55rem;
@@ -111,7 +111,7 @@ h1, h2, h3, h4 {{ font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-ser
 .tname {{ font-family:'Barlow Semi Condensed', 'Arial Narrow', sans-serif; font-weight:700; font-size:1.25rem; color:var(--text); line-height:1.05; }}
 .tstate {{ font-weight:600; font-size:.88rem; margin-top:.15rem; line-height:1.2; }}
 .tmeta {{ color: var(--mist); font-size:.8rem; margin-top:.35rem; line-height:1.3; }}
-.tbar {{ height:4px; background:#0a1724; border-radius:2px; margin-top:.5rem; overflow:hidden; }}
+.tbar {{ height:4px; background:#1C1C1C; border-radius:2px; margin-top:.5rem; overflow:hidden; }}
 .tbar span {{ display:block; height:100%; background: linear-gradient(90deg, var(--ember), var(--glow)); }}
 .v2 {{ margin-top:.55rem; padding-top:.45rem; border-top:1px dashed var(--line); font-size:.78rem; color:var(--mist); }}
 .v2 b {{ font-weight:600; }}
@@ -122,11 +122,11 @@ h1, h2, h3, h4 {{ font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-ser
 [data-testid="stTab"] p {{ font-family:'Barlow Semi Condensed', 'Arial Narrow', sans-serif !important; font-weight:600;
     font-size:1.08rem; color: var(--mist); }}
 [data-testid="stTab"]:hover p {{ color: var(--glow); }}
-[data-testid="stTab"][aria-selected="true"] {{ background: #13283d; box-shadow: inset 0 -3px 0 var(--flame); }}
+[data-testid="stTab"][aria-selected="true"] {{ background: #141414; box-shadow: inset 0 -3px 0 var(--flame); }}
 [data-testid="stTab"][aria-selected="true"] p {{ color: var(--text); }}
 
 /* panels */
-.panel {{ background: rgba(19,38,58,.55); border:1px solid var(--line); border-radius:10px; padding:1rem 1.1rem; }}
+.panel {{ background: rgba(18,18,18,.85); border:1px solid var(--line); border-radius:10px; padding:1rem 1.1rem; }}
 .panel h4 {{ margin:.1rem 0 .5rem; font-size:1.15rem; }}
 .kv {{ display:grid; grid-template-columns: 9.5rem 1fr; gap:.35rem .9rem; font-size:.93rem; }}
 .kv div:nth-child(odd) {{ color: var(--mist); }}
@@ -136,13 +136,13 @@ h1, h2, h3, h4 {{ font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-ser
 .stat-l {{ color: var(--mist); font-size:.86rem; margin-top:.3rem; }}
 .legend {{ display:flex; gap:1.2rem; flex-wrap:wrap; font-size:.86rem; color:var(--mist); margin:.5rem 0 .2rem; }}
 .legend i {{ display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:.4rem; vertical-align:-1px; }}
-.progress {{ height:8px; background:#0a1724; border-radius:4px; overflow:hidden; border:1px solid var(--line); }}
+.progress {{ height:8px; background:#1C1C1C; border-radius:4px; overflow:hidden; border:1px solid var(--line); }}
 .progress span {{ display:block; height:100%; background: linear-gradient(90deg, var(--ember), var(--flame)); }}
 .ctitle {{ font-family:'Barlow Semi Condensed', 'Arial Narrow', sans-serif; font-weight:600; font-size:1.02rem;
     color: var(--text); margin: 1.2rem 0 -.2rem; }}
 table.src {{ width:100%; border-collapse:collapse; font-size:.93rem; margin-bottom:.6rem; }}
 table.src th {{ text-align:left; color:var(--mist); font-weight:500; border-bottom:1px solid var(--line); padding:.45rem .6rem; }}
-table.src td {{ border-bottom:1px solid #1A3049; padding:.6rem .6rem; vertical-align:top; color:var(--text); }}
+table.src td {{ border-bottom:1px solid #1E1E1E; padding:.6rem .6rem; vertical-align:top; color:var(--text); }}
 table.src td .note {{ font-size:.82rem; }}
 .note {{ color: var(--mist); font-size:.88rem; line-height:1.45; }}
 a {{ color: var(--glow) !important; }}
@@ -157,7 +157,7 @@ def chart_theme():
     return {"config": {
         "background": "transparent", "view": {"stroke": None}, "padding": {"top": 10, "left": 4, "right": 8, "bottom": 4},
         "font": "Barlow, Helvetica Neue, Arial, sans-serif",
-        "axis": {"gridColor": "#1E3550", "domainColor": LINE, "tickColor": LINE, "labelColor": MIST,
+        "axis": {"gridColor": "#1F1F1F", "domainColor": LINE, "tickColor": LINE, "labelColor": MIST,
                  "titleColor": MIST, "labelFont": "Barlow, Arial, sans-serif", "titleFont": "Barlow, Arial, sans-serif", "titleFontWeight": 500,
                  "labelFontSize": 12, "titleFontSize": 12},
         "title": {"color": TEXT, "font": "Barlow Semi Condensed, Arial Narrow, sans-serif", "fontSize": 15, "fontWeight": 600, "anchor": "start",
@@ -322,7 +322,7 @@ if status:
         share = f["seen_28d"] / f["clear_passes_28d"] if f["clear_passes_28d"] else 0
         k = 0.15 if st_key == "cloudy" else max(0.2, min(1.0, share * 1.4))
         label = f["state"].replace("alarm: ", "Alarm: ").capitalize() if st_key == "alarm" else STATE_TEXT.get(st_key, f["state"])
-        core = WHITEHOT if st_key in ("normal", "alarm") else GLOW if st_key == "too faint" else "#C9D6E3"
+        core = WHITEHOT if st_key in ("normal", "alarm") else GLOW if st_key == "too faint" else "#CFCFCF"
         v2_html = ""
         if f["unit"] in v2_by_unit:
             s2 = v2_by_unit[f["unit"]]
@@ -348,8 +348,8 @@ tab_map, tab_field, tab_log, tab_record, tab_data, tab_method = st.tabs(
 
 # ---------------------------------------------------------------- map
 with tab_map:
-    COLORS = {"named": [255, 138, 61, 235], "facility": [111, 168, 220, 215], "unchecked": [91, 112, 131, 170],
-              "platform": [200, 214, 227, 130]}
+    COLORS = {"named": [255, 138, 61, 235], "facility": [111, 168, 220, 215], "unchecked": [120, 120, 120, 170],
+              "platform": [210, 210, 210, 130]}
     oil["status"] = oil.field.map(site_status)
     oil["radius"] = np.sqrt(oil.bcm_total.clip(lower=0)) * 9000 + 900
     oil["history"] = oil.bcm.map(lambda b: f"Flared 2012-2024: {b} bcm")
@@ -399,7 +399,7 @@ with tab_map:
 <span><i style="background:{FLAME}"></i>Field named</span>
 <span><i style="background:{SKY}"></i>Oil facility confirmed, field not named yet</span>
 <span><i style="background:{SLATE}"></i>Not checked yet</span>
-<span><i style="background:#C8D6E3"></i>Platform, no flare seen</span>
+<span><i style="background:#D2D2D2"></i>Platform, no flare seen</span>
 <span><i style="background:transparent;border:2px solid {GLOW}"></i>Selected field</span></div>
 <div class="note">Circle size: gas flared 2012-2024 (fixed size for sites found since). The SOGARA refinery is left
 off: its flare follows refining, not field output. Sites found since 2024 were located with VIIRS Nightfire (VNF)
@@ -459,7 +459,7 @@ with tab_field:
             x2="next:T",
             color=alt.Color("view:N", title=None, legend=None,
                             scale=alt.Scale(domain=["Flare seen", "Clear view, no flare", "Clouded out", "No satellite pass"],
-                                            range=[FLAME, "#2E5E86", "#1B3044", "#0F1E2D"])),
+                                            range=[FLAME, "#4A4A4A", "#222222", "#0E0E0E"])),
             tooltip=[alt.Tooltip("date:T", format="%-d %b %Y"), "view:N"])
         layers_s = [strip]
         if len(eps_f):
@@ -468,9 +468,9 @@ with tab_field:
         st.markdown(f"<div class='ctitle'>Last {nights_back} nights on NASA FIRMS</div>", unsafe_allow_html=True)
         st.altair_chart(alt.layer(*layers_s).properties(height=58), width="stretch", theme=None)
         st.markdown(f"""<div class="legend"><span><i style="background:{FLAME};border-radius:2px"></i>Flare seen</span>
-<span><i style="background:#2E5E86;border-radius:2px"></i>Clear view, no flare</span>
-<span><i style="background:#1B3044;border-radius:2px"></i>Clouded out</span>
-<span><i style="background:#0F1E2D;border:1px solid {LINE};border-radius:2px"></i>No satellite pass</span>
+<span><i style="background:#4A4A4A;border-radius:2px"></i>Clear view, no flare</span>
+<span><i style="background:#222222;border-radius:2px"></i>Clouded out</span>
+<span><i style="background:#0E0E0E;border:1px solid {LINE};border-radius:2px"></i>No satellite pass</span>
 <span><i style="background:{ALARM};border-radius:1px;width:3px"></i>rule-v1 alarm</span></div>""", unsafe_allow_html=True)
     else:
         st.markdown('<div class="note">No nightly FIRMS series for this site: it is not in the EOG catalog rule-v1 '
@@ -638,7 +638,7 @@ with tab_data:
         heat = alt.Chart(cv).mark_rect(cornerRadius=3).encode(
             x=alt.X("month:O", title=None, axis=alt.Axis(labelAngle=0)), y=alt.Y("sat:N", title=None),
             color=alt.Color("share:Q", title="Share of nights", scale=alt.Scale(
-                range=["#1B3044", EMBER, FLAME, WHITEHOT], domain=[0, 0.2, 0.5, 1], interpolate="rgb")),
+                range=["#1E1E1E", EMBER, FLAME, WHITEHOT], domain=[0, 0.2, 0.5, 1], interpolate="rgb")),
             tooltip=["month:O", "sat:N", "nights:Q", "days_in_month:Q"])
         txt = alt.Chart(cv).mark_text(color=TEXT, fontSize=11).encode(x="month:O", y="sat:N", text="nights:Q")
         st.altair_chart((heat + txt).properties(height=120), width="stretch", theme=None)
