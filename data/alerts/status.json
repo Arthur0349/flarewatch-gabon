@@ -1,13 +1,13 @@
 {
- "run": "2026-12-06",
- "data_until": "2026-12-06",
+ "run": "2026-12-07",
+ "data_until": "2026-12-07",
  "rule": "rule-v1",
  "fields": [
   {
    "field": "Etame",
    "unit": "C01",
    "state": "normal",
-   "clear_passes_28d": 16,
+   "clear_passes_28d": 18,
    "seen_28d": 6
   },
   {
@@ -21,7 +21,7 @@
    "field": "Ezanga",
    "unit": "C11",
    "state": "too faint",
-   "clear_passes_28d": 5,
+   "clear_passes_28d": 6,
    "seen_28d": 0
   },
   {
@@ -35,14 +35,14 @@
    "field": "Atora",
    "unit": "C19",
    "state": "too faint",
-   "clear_passes_28d": 5,
+   "clear_passes_28d": 6,
    "seen_28d": 1
   },
   {
    "field": "PG2",
    "unit": "C13",
-   "state": "cloudy",
-   "clear_passes_28d": 3,
+   "state": "normal",
+   "clear_passes_28d": 4,
    "seen_28d": 2
   },
   {
