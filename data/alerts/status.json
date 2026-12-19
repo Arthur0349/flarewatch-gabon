@@ -1,6 +1,6 @@
 {
- "run": "2026-12-18",
- "data_until": "2026-12-18",
+ "run": "2026-12-19",
+ "data_until": "2026-12-19",
  "rule": "rule-v1",
  "fields": [
   {
@@ -8,7 +8,7 @@
    "unit": "C01",
    "state": "normal",
    "clear_passes_28d": 17,
-   "seen_28d": 4
+   "seen_28d": 5
   },
   {
    "field": "Dussafu",
