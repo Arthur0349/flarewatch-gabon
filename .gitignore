@@ -16,3 +16,6 @@ VNF_*
 
 # macOS ignores case: VNF_* above also hid vnf_*.py code files. Code is never licensed data.
 !*.py
+
+# Cloud pilot summaries (NASA public data, per-site counts only)
+!data/processed/cloud_sites.csv.gz
