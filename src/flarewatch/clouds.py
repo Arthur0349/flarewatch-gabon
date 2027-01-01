@@ -87,10 +87,18 @@ def find_granules(start: str, end: str, sat: str = "N20") -> list[dict]:
 
     q = {"short_name": PRODUCTS[sat], "temporal": f"{start}T00:00:00Z,{end}T23:59:59Z",
          "bounding_box": ",".join(map(str, BOX)), "day_night_flag": "night", "page_size": 2000}
-    r = requests.get(CMR, params=q, timeout=60)
-    r.raise_for_status()
+    entries, headers = [], {}
+    while True:  # one answer holds at most 2000 granules: follow the catalog's paging header to the end
+        r = requests.get(CMR, params=q, headers=headers, timeout=60)
+        r.raise_for_status()
+        page = r.json()["feed"]["entry"]
+        entries += page
+        after = r.headers.get("CMR-Search-After")
+        if not (page and after):
+            break
+        headers = {"CMR-Search-After": after}
     out = []
-    for e in r.json()["feed"]["entry"]:
+    for e in entries:
         links = [x["href"] for x in e.get("links", []) if x["href"].endswith(".nc") and x["href"].startswith("https")]
         if links:
             out.append({"name": Path(links[0]).name, "url": links[0], "version": e.get("version_id", "")})

@@ -48,6 +48,8 @@ def test_find_granules_keeps_the_highest_version(monkeypatch):
                                       {"href": "https://x/browse.png"}]}]}}
 
     class R:
+        headers = {}
+
         def raise_for_status(self):
             pass
 
@@ -58,3 +60,25 @@ def test_find_granules_keeps_the_highest_version(monkeypatch):
     monkeypatch.setattr(requests, "get", lambda *a, **k: R())
     g = clouds.find_granules("2026-12-20", "2026-12-20")
     assert [x["version"] for x in g] == ["2"]
+
+
+def test_find_granules_reads_every_page(monkeypatch):
+    def entry(hhmm):
+        return {"links": [{"href": f"https://x/CLDMSK_L2_VIIRS_SNPP.A2025213.{hhmm}.002.1.nc"}]}
+
+    class R:
+        def __init__(self, entries, headers):
+            self.entries, self.headers = entries, headers
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"feed": {"entry": self.entries}}
+
+    def get(url, params, headers, timeout):
+        return R([entry("0106")], {}) if headers else R([entry("0100")], {"CMR-Search-After": "[1]"})
+
+    import requests
+    monkeypatch.setattr(requests, "get", get)
+    assert len(clouds.find_granules("2025-08-01", "2025-08-01", "SNPP")) == 2
