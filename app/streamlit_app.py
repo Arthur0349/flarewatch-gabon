@@ -385,9 +385,10 @@ with tab_map:
 
     flaring = pd.concat([oil[["field"]], extra.loc[extra.flare_seen == "yes", ["field"]]])
     fstat = flaring.drop_duplicates().field.map(site_status)  # distinct fields, not site records
+    n_named = flaring.field[flaring.field.map(site_status) == "named"].str.split().str[0].nunique()  # Etame, Rabi: one each
     s1, s2, s3, s4 = st.columns(4)
     for col, v, lab_ in ((s1, len(flaring), "oil flare sites tracked"),
-                      (s2, int((fstat == "named").sum()), "fields named from imagery and reports"),
+                      (s2, n_named, "fields or facilities named"),
                       (s3, int((fstat == "facility").sum()), "facilities confirmed, field not named yet"),
                       (s4, f"{oil.bcm_total.sum():.1f} bcm", "gas flared, 2012 to May 2024")):
         col.markdown(f'<div class="panel"><div class="stat">{v}</div><div class="stat-l">{lab_}</div></div>',
@@ -419,7 +420,10 @@ with tab_map:
 <div class="note">Circle size: gas flared 2012-2024 (fixed size for sites found since). The SOGARA refinery is left
 off: its flare follows refining, not field output. Sites found since 2024 were located with VIIRS Nightfire (VNF)
 nightly data produced by the Earth Observation Group, Payne Institute for Public Policy, Colorado School of Mines,
-and checked on Sentinel-2 or Google imagery.</div>""", unsafe_allow_html=True)
+and checked on Sentinel-2 or Google imagery. A name is a match between a flare and a published position or map label,
+not a confirmation by the operator: each field file gives its evidence, source and confidence. Position references:
+MarineLink, ShipNext, GEM (CC BY 4.0), OpenStreetMap (ODbL) and Wikimapia (CC BY-SA). Contains modified Copernicus
+Sentinel data 2024-2026.</div>""", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- field file
 with tab_field:
@@ -452,6 +456,10 @@ with tab_field:
                     + "</div>", unsafe_allow_html=True)
 
     st.markdown("<div style='height:1.1rem'></div>", unsafe_allow_html=True)
+    shared = [f for f in matches.field if f != field and unit_of(f) == unit]
+    if shared:
+        st.markdown(f'<div class="note" style="margin-bottom:.6rem">The night strip below follows the whole complex '
+                    f'{unit}, which this site shares with: {"; ".join(shared)}.</div>', unsafe_allow_html=True)
     # night strip: the last N nights from rule-v1's own clear-pass judgement
     cl, nights = nightly_history(stamp)
     if unit in set(cl.unit):
@@ -636,7 +644,7 @@ with tab_data:
         ["VIIRS Nightfire nightly (v40)", "Earth Observation Group, Colorado School of Mines", "Dec 2025 onwards, downloaded weekly by hand",
          "rule-v2, new sites, Nightfire coverage", "Academic licence, data never published"],
         ["VIIRS Nightfire flare catalog and monthly data", "Earth Observation Group", "2012 to May 2024", "Map, flare heat history", "Public"],
-        ["Sentinel-2 and Google imagery, OpenStreetMap", "Copernicus, Google, OSM", "Checked 4-5 Dec 2026", "Site identification", "Public"],
+        ["Sentinel-2 and Google imagery, OpenStreetMap", "Copernicus, Google, OSM", "Checked 4-5 Dec 2026 and 1 Jan 2027", "Site identification", "Public"],
         ["Operator reports", "BW Energy, Maurel & Prom, Vaalco", "2014 onwards", "Production, event dates, alarm review", "Public"],
     ], columns=["Source", "Provider", "Period", "Used for", "Access"])
     acc_tone = lambda a: VERIFIED if a == "Public" else GLOW  # noqa: E731

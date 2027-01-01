@@ -38,7 +38,8 @@ Details: [`docs/RESULTS_v1.md`](docs/RESULTS_v1.md) (2012-2023) and [`docs/RESUL
 
 ## Sites identified (OSINT)
 
-69 oil flare sites are tracked: 60 from the EOG 2012-24 catalog and 9 found since (Nightfire nightly data or
+72 oil flare sites are tracked: 58 from the EOG 2012-24 catalog (the SOGARA refinery group, 2 more, is left out) and
+14 found since (Nightfire nightly data or
 Sentinel-2, each checked on imagery; [`data/reference/extra_sites.csv`](data/reference/extra_sites.csv)).
 Two confidence levels are kept apart: is it an oil facility, and which field and operator is it.
 
@@ -51,18 +52,39 @@ Two confidence levels are kept apart: is it an oil facility, and which field and
 | Rabi, Rabi-Kounga licence (C03) | Assala Gabon per GEM | Field point in GEM's extraction tracker 0.8 km from the site | Medium |
 | Toucan (C17) | Assala (map label) | Map label on the plant, large flare | Medium |
 | Mboumba (C16) | Gabon Oil Company (map label) | Map label "Site Onshore MBOUMBA GOC" | Medium |
+| Gonelle (C06), Grondin (C21), Barbier (C24), Mandaros (C27), Pageau (C30), Hylia (X03) | Perenco | Platform seen at the flare, listed position of the field 0.2 to 0.9 km away | Medium |
+| Oguendjo platforms B and C (C23, X07) | Perenco | Platform at each flare, listed platform positions 0.9 and 0.4 km away | Medium |
+| Tchatamba (C08) | Perenco | Two platforms at the flare, listed position 0.8 km away | Medium |
+| Baudroie (C04) | TotalEnergies EP Gabon | Platform at the flare, listed position 0.4 km away | Medium |
+| Baliste (C04), Pelican (C05), Octopus (C30) | to check | Platform at the flare, listed position 0.2 to 0.4 km away | Medium (operator low) |
+| Torpille (C05) | TotalEnergies EP Gabon | Platforms 0.4 km from the flare, listed position 1.7 km away: probable | Medium |
+| Etame Marin, platform N5 (X05) | Vaalco (probable) | Platform and ship near the flare, listed terminal 2.2 km away: probable | Medium |
+| Koula (C02) | Assala / Gabon Oil Company | Plant at the flare, Wikimapia label 0.4 km away | Medium |
+| Rabi outlying pads (C03) | Assala Gabon per GEM | Pads run on from the central station: probable | Medium |
+| Batanga (C18) | Perenco | Plant next to the label "Cite Batanga", listed in Perenco's 2023 report | Medium |
 | Avocette (C15) | to check | Map label on the plant, flare pit | Medium |
-| Coucal (C29) | Perenco or Maurel & Prom (two labels) | Map labels on two plants 1 km apart | Medium (operator low) |
-| Ganga / Diga well pads (C09) | unknown | Flare pit next to "Camp vie de Ganga (Diga)" | Medium |
+| Coucal (C29) | Perenco or Maurel & Prom (two labels) | Map labels on two plants 1 km apart; Perenco reports a turbine at Coucal | Medium (operator low) |
+| Ganga / Diga well pads (C09) | Perenco (public sources) | Flare pit next to "Camp vie de Ganga (Diga)" | Medium |
+| Diga5 (C09) | Perenco (probable) | OpenStreetMap label 0.2 km from the flare | Medium |
 | Gamba terminal (C31) | to check | Tank farm with a flare: reflects several fields, not one | Medium |
 | PG2, Port-Gentil peninsula (C13) | Total Gabon per map label | Map label at the site | High (location) |
 
-Another 13 oil facilities (22 flare sites) are confirmed on imagery but not yet tied to a field: offshore platforms near
-Port-Gentil (C04, C05, C08, C10, C21, C22, C24), an onshore plant (C02), and new flare sites N1, N2, N3, N5
-and P2. **Correction (Dec 2026):** the coastal hot spot near Cap Lopez, first ruled out as waste burning, is a
+Another 19 oil facilities (23 flare sites) are confirmed on imagery but not tied to a field: offshore platforms C04
+(2 sites), C07 (Anguille area, unconfirmed), C10, C12, C22, C25b, C36, C38, P2 and X06, onshore sites C02 (2 sites),
+C03 (1 site), C09 (1 site), C14, C26, C33 and C35, and new flare sites N1 and N2. Four weak catalog sites have no
+identification yet.
+A name here is a match between a flare and a published position or map label, not a confirmation by the operator,
+so nothing matched that way is rated above medium. Weak guesses are marked "unconfirmed" or left out.
+**Correction (Dec 2026):** the coastal hot spot near Cap Lopez, first ruled out as waste burning, is a
 flare: Nightfire measures about 1,580 K there and imagery shows a flare pit. Full evidence:
 [`data/reference/field_matches.csv`](data/reference/field_matches.csv). The extra sites are used for display and
-Nightfire only: the frozen rule-v1 still uses the EOG catalog alone, so its alarms are unchanged.
+Nightfire only: the frozen rule-v1 still uses the EOG catalog alone, so its alarms are unchanged. No frozen rule
+reads `field_matches.csv`.
+
+Position references: [MarineLink](https://ports.marinelink.com/), [ShipNext](https://shipnext.com/),
+[GEM](https://globalenergymonitor.org/) (CC BY 4.0), OpenStreetMap contributors (ODbL) and
+[Wikimapia](http://wikimapia.org/) (CC BY-SA). Their coordinates are not copied here, only the distance to our flare
+and a link. Contains modified Copernicus Sentinel data 2024-2026.
 
 ## Run it
 

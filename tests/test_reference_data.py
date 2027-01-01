@@ -26,6 +26,21 @@ def test_field_labels_and_names_are_unique():
     assert labels.is_unique
 
 
+def test_no_site_is_claimed_by_two_fields():
+    ids = [i for v in fields.field_sites().values() for i in v]
+    assert len(ids) == len(set(ids))
+
+
+def test_frozen_rules_do_not_read_field_matches(monkeypatch):
+    """Names are display only: both rules' site lists must build without field_matches.csv."""
+    from flarewatch import vnf
+
+    def boom():
+        raise AssertionError("a frozen rule read field_matches.csv")
+    monkeypatch.setattr(fields, "matches", boom)
+    assert len(vnf.all_sites()) and len(eog_monthly.sites())
+
+
 def test_events_point_to_known_fields():
     names = list(fields.field_sites())
     for f in fields.events().field.unique():
