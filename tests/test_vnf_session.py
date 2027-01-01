@@ -6,6 +6,7 @@ import json
 import threading
 import urllib.request
 
+import pandas as pd
 import pytest
 import yaml
 
@@ -19,7 +20,8 @@ spec.loader.exec_module(vs)
 HEADER = "id,Lat_GMTCO,Lon_GMTCO,Date_Mscan,Temp_primary,RH_primary,Cloud_Mask_Fixed,id_iremitter\n"
 ROWS = ("1,-3.8574,10.9462,2026-12-01 00:24:58+00:00,1639,5.06,0,1279\n"   # Etame, inside
         "2,42.72,24.16,2026-12-01 00:25:00+00:00,902,2.05,0,\n"              # Bulgaria, outside
-        "3,-4.8,7.2,2026-12-01 00:25:01+00:00,1700,1.0,0,\n")                # inside the 0.5 degree margin only
+        "3,-4.8,7.2,2026-12-01 00:25:01+00:00,1700,1.0,0,\n"                 # just outside the Gabon region
+        "4,4.55,4.62,2026-12-01 00:25:02+00:00,1800,9.0,0,\n")               # offshore Nigeria
 
 
 @pytest.fixture
@@ -32,9 +34,11 @@ def test_defaults_match_settings_yaml():
     assert s == vs.DEFAULTS
 
 
-def test_region_box_is_read_without_pyyaml_too():
-    box = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text())["region"]
-    assert vs._region_from_text() == {k: box[k] for k in ("lon_min", "lon_max", "lat_min", "lat_max")}
+def test_download_box_contains_the_gabon_region_and_the_old_crop(cfg):
+    region = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text())["region"]
+    for small in (region, vs.GABON_ONLY):
+        assert all(cfg["box"][k] <= small[k] for k in ("lon_min", "lat_min"))
+        assert all(cfg["box"][k] >= small[k] for k in ("lon_max", "lat_max"))
 
 
 def test_file_names_follow_the_version_split_and_the_reader_accepts_them(cfg):
@@ -75,15 +79,15 @@ def test_canonical_name_survives_browser_renaming():
     assert vs.canonical("VNF_j01_d20261201_eog_v40.kmz") is None
 
 
-def test_ingest_crops_to_gabon_and_deletes_the_download(tmp_path, cfg):
+def test_ingest_crops_to_the_download_box_and_deletes_the_download(tmp_path, cfg):
     dl, raw = tmp_path / "dl", tmp_path / "raw"
     dl.mkdir()
     src = dl / "VNF_j01_d20261201_eog_v40.easy (1).csv"
     src.write_text(HEADER + ROWS)
     r = vs.ingest_file(src, cfg, raw)
-    assert (r["total"], r["kept"]) == (3, 2) and not src.exists()
+    assert (r["total"], r["kept"]) == (4, 3) and not src.exists()
     d = vnf.load(raw)  # the package reader takes the cropped file as it is
-    assert len(d) == 1  # the margin row is outside the strict box the reader applies
+    assert len(d) == 1  # the reader still keeps only the Gabon region
     assert (raw / "ingest_log.csv").exists()
 
 
@@ -93,7 +97,37 @@ def test_gzip_files_stay_gzip(tmp_path, cfg):
         f.write(HEADER.replace("Temp_primary", "Temp_BB") + ROWS)
     vs.ingest_file(src, cfg, tmp_path / "raw")
     with gzip.open(tmp_path / "raw" / src.name, "rt") as f:
-        assert len(f.read().splitlines()) == 3
+        assert len(f.read().splitlines()) == 4
+
+
+@pytest.mark.parametrize("ext", ["", ".gz"])
+def test_widening_a_night_adds_rows_and_never_touches_the_gabon_ones(tmp_path, cfg, ext):
+    raw, name = tmp_path / "raw", "VNF_j01_d20261201_eog_v40.easy.csv" + ext
+    raw.mkdir()
+    held = HEADER + "".join(ROWS.splitlines(True)[::2])  # what the old crop stored
+    (raw / name).write_bytes(gzip.compress(held.encode()) if ext else held.encode())
+    assert [p["night"] for p in vs.widen_plan(cfg, raw=raw)] == ["2026-12-01"]
+    assert vs.widen_plan(cfg, start=dt.date(2026, 12, 2), raw=raw) == []
+    before = vnf.load(raw)
+    src = tmp_path / "VNF_j01_d20261201_eog_v40.easy.csv"
+    src.write_text(HEADER + ROWS.replace("1639,5.06", "1500,9.99"))  # EOG reprocessed the Gabon detection
+    vs.ingest_file(src, cfg, raw)
+    assert [p.name for p in raw.glob("VNF_*")] == [name]  # still one file for the night
+    after = vs.read_text(raw / name)
+    assert after == held + ROWS.splitlines(True)[3]
+    pd.testing.assert_frame_equal(vnf.load(raw), before)
+    assert vs.widen_plan(cfg, raw=raw) == []  # done: not asked again
+
+
+def test_a_failed_widening_leaves_the_held_file_alone(tmp_path, cfg):
+    raw, name = tmp_path / "raw", "VNF_j01_d20261201_eog_v40.easy.csv"
+    raw.mkdir()
+    (raw / name).write_text(HEADER + ROWS.splitlines(True)[0])
+    for body in ("<html>expired</html>", HEADER, "x," + HEADER + "9," + ROWS.splitlines(True)[3]):
+        (tmp_path / name).write_text(body)
+        with pytest.raises(vs.Rejected):
+            vs.ingest_file(tmp_path / name, cfg, raw)
+        assert (raw / name).read_text() == HEADER + ROWS.splitlines(True)[0]
 
 
 @pytest.mark.parametrize("body,msg", [("<!DOCTYPE html><html>login</html>", "HTML"), (HEADER, "aucune"), ("", "vide"),

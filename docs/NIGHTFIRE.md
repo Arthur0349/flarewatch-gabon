@@ -105,8 +105,13 @@ everything except the click.
   EOG does not have (remembered in `data/raw/vnf/absent_on_eog.txt`; a night under 3 days old is asked
   again, since EOG can publish a day or two late).
 - **Watches `~/Downloads`:** waits for each file to finish, rejects the HTML login page EOG returns when the session
-  has expired, keeps only the rows in the region box (plus 0.5 degree), saves that in `data/raw/vnf/` under the
+  has expired, keeps only the rows in the download box, saves that in `data/raw/vnf/` under the
   EOG name and deletes the global file (a few MB down to a few KB). `data/raw/vnf/ingest_log.csv` records each one.
+- **Download box** (`vnf_download.box`, since 1 Jan 2027): 2 to 15.5 E, 13 S to 7.5 N, which holds every upstream
+  flare of EOG's 2012-21 catalog in Nigeria, Cameroon, Equatorial Guinea, Gabon, Congo and Angola. Before, only the
+  Gabon region plus 0.5 degree was stored. This changes what is stored, not what is read: `flarewatch.vnf` still cuts
+  to the Gabon `region`, so rule-v2 gets the same detections. `--widen` lists the nights stored with Gabon only;
+  downloading one again adds the rows outside Gabon and leaves its Gabon rows exactly as they were.
 - Standard library only: runs with the macOS `python3`. On a Mac, double-click `scripts/nightfire_semaine.command`
   or `scripts/nightfire_evenements.command`.
 - The direct-link pattern (`vnf_download.url_template` in `config/settings.yaml`) is not yet checked against the

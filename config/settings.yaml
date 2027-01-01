@@ -51,7 +51,11 @@ vnf_download:             # tools/vnf_session.py (manual download helper; must e
   recheck_days: 3         # an "Absent" night this recent is asked again (EOG may publish late)
   latency_days: 1         # last night asked for = today minus this
   weekly_days: 7          # first run: this many nights back
-  box_pad_deg: 0.5        # rows kept: region box plus this margin
+  box:                    # rows kept in data/raw/vnf: Nigeria to Angola. Storage only: every reader still cuts
+    lon_min: 2.0          # to `region` above, so widening this box does not change rule-v2. Must contain it.
+    lon_max: 15.5
+    lat_min: -13.0
+    lat_max: 7.5
   onset_before: 14        # --targeted: nights from start - onset_before...
   onset_after: 14         # ...to start + onset_after...
   onset_step: 2           # ...one night in onset_step

@@ -5,7 +5,8 @@ download is a paid subscription (EOG email, Dec 2026). This tool therefore never
   1. works out which nightly files are missing (weekly catch-up, or windows around known outages),
   2. serves a local page (http://127.0.0.1:8765) with one button per file, in order; one click = one file,
   3. watches ~/Downloads, checks each file as it lands (rejects the HTML login page EOG sends when the session
-     has expired), keeps only the rows inside the Gabon box, saves that small file in data/raw/vnf/ under its
+     has expired), keeps only the rows inside the download box (Gulf of Guinea:
+     Nigeria to Angola, vnf_download.box in config/settings.yaml), saves that small file in data/raw/vnf/ under its
      canonical name and deletes the global download,
   4. ticks the row on the page as soon as the file is in, and remembers files EOG does not have ("Absent").
 
@@ -15,6 +16,7 @@ The cropped files are still licensed VNF data: they stay in data/raw/vnf/, which
   python3 tools/vnf_session.py                 # weekly catch-up, 3 satellites, last nights not yet in
   python3 tools/vnf_session.py --targeted      # nights around the onsets in outage_truth.csv, by priority
   python3 tools/vnf_session.py --from 2026-11-01 --to 2026-11-30 --sats j01
+  python3 tools/vnf_session.py --widen         # optional: nights held with Gabon only, to add the wider area
   python3 tools/vnf_session.py --ingest-only   # just process whatever VNF files are already in Downloads
 """
 from __future__ import annotations
@@ -25,6 +27,7 @@ import datetime as dt
 import gzip
 import io
 import json
+import os
 import re
 import sys
 import threading
@@ -47,10 +50,14 @@ DEFAULTS = {
     "recheck_days": 3,                      # an "Absent" night this recent is asked again (EOG may publish late)
     "latency_days": 1,                      # last night asked for = today minus this
     "weekly_days": 7,                       # first run: this many nights back
-    "box_pad_deg": 0.5,                     # rows kept: region box plus this margin
+    # Rows kept: Gabon, Nigeria, Cameroon, Equatorial Guinea, Congo, Angola, onshore and offshore. Only what is
+    # stored: the reader (flarewatch.vnf), rule-v2 and the analyses still cut to the Gabon `region` box.
+    "box": {"lon_min": 2.0, "lon_max": 15.5, "lat_min": -13.0, "lat_max": 7.5},
     "onset_before": 14, "onset_after": 14, "onset_step": 2,   # --targeted window around each start date
     "port": 8765,
 }
+# What was stored until 1 Jan 2027 (Gabon region plus 0.5 degree). A file with no row outside it is "Gabon only".
+GABON_ONLY = {"lon_min": 7.0, "lon_max": 15.1, "lat_min": -5.0, "lat_max": 2.9}
 VERSIONS = [  # (first night, version, file-name pattern); the archive is split by date, not by satellite
     ("2025-12-01", "v40", "VNF_{sat}_d{day}_eog_v40.easy.csv"),
     ("2018-06-01", "v30", "VNF_{sat}_d{day}_noaa_v30-ez.csv.gz"),
@@ -69,18 +76,9 @@ def settings() -> dict:
         import yaml  # optional
         s = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text())
         cfg.update(s.get("vnf_download") or {})
-        box = s["region"]
     except Exception:
-        box = _region_from_text()
-    cfg["box"] = {k: float(box[k]) for k in ("lon_min", "lon_max", "lat_min", "lat_max")}
+        pass  # no PyYAML: DEFAULTS, which a test keeps equal to settings.yaml
     return cfg
-
-
-def _region_from_text() -> dict:
-    """Region box read from settings.yaml without PyYAML (four 'key: number' lines)."""
-    text = (ROOT / "config" / "settings.yaml").read_text()
-    return {k: float(re.search(rf"^\s*{k}:\s*(-?[\d.]+)", text, re.M).group(1))
-            for k in ("lon_min", "lon_max", "lat_min", "lat_max")}
 
 
 # ---------------------------------------------------------------- names and plans
@@ -140,6 +138,20 @@ def range_plan(cfg, start: dt.date, end: dt.date, sats, raw: Path = RAW, why: st
     return out
 
 
+def widen_plan(cfg, start: dt.date | None = None, end: dt.date | None = None, sats=None, raw: Path = RAW) -> list[dict]:
+    """Nights held with Gabon rows only, oldest first. Downloading one again adds the rows outside Gabon."""
+    narrow, wide = set(), set()
+    for p in raw.glob("VNF_*"):
+        if m := NAME.match(p.name):
+            (narrow if gabon_only(read_text(p)) else wide).add((m["day"], m["sat"]))
+    out = []
+    for day, sat in sorted(narrow - wide):
+        night = dt.datetime.strptime(day, "%Y%m%d").date()
+        if (start is None or night >= start) and (end is None or night <= end) and (not sats or sat in sats):
+            out.append(item(sat, night, cfg, why="Gabon only"))
+    return out
+
+
 def targeted_plan(cfg: dict, truth: Path = TRUTH, raw: Path = RAW, sat: str = "j01") -> list[dict]:
     """Nights around each event start in outage_truth.csv, best-dated and most recent events first.
 
@@ -175,7 +187,50 @@ def canonical(name: str) -> str | None:
     return m.group(0) if m else None
 
 
-def crop(raw_bytes: bytes, box: dict, pad: float) -> tuple[str, int, int]:
+def read_text(path: Path) -> str:
+    b = path.read_bytes()
+    return (gzip.decompress(b) if b[:2] == b"\x1f\x8b" else b).decode("utf-8", errors="replace")
+
+
+def lat_lon_columns(header: list[str]) -> tuple[int, int]:
+    try:
+        return (next(header.index(c) for c in LAT_COLS if c in header),
+                next(header.index(c) for c in LON_COLS if c in header))
+    except StopIteration:
+        raise Rejected(f"colonnes latitude/longitude introuvables : {header[:6]}") from None
+
+
+def inside(row: list[str], ilat: int, ilon: int, box: dict) -> bool:
+    try:
+        lat, lon = float(row[ilat]), float(row[ilon])
+    except (ValueError, IndexError):
+        return False
+    return box["lat_min"] <= lat <= box["lat_max"] and box["lon_min"] <= lon <= box["lon_max"]
+
+
+def gabon_only(text: str) -> bool:
+    """True if a stored file has no row outside the old Gabon crop."""
+    rows = csv.reader(io.StringIO(text))
+    ilat, ilon = lat_lon_columns(next(rows, []))
+    return all(inside(r, ilat, ilon, GABON_ONLY) for r in rows)
+
+
+def add_outside_gabon(held: str, new: str) -> str:
+    """A Gabon-only file kept exactly as it is, plus the new download's rows outside the old Gabon crop.
+
+    The Gabon rows are never replaced, even if EOG has reprocessed the night since: rule-v2 has already run on them.
+    """
+    h, n = list(csv.reader(io.StringIO(held))), list(csv.reader(io.StringIO(new)))
+    if h[0] != n[0]:
+        raise Rejected("colonnes différentes du fichier déjà présent : rien n'a été modifié")
+    ilat, ilon = lat_lon_columns(n[0])
+    out = io.StringIO()
+    out.write(held if held.endswith("\n") else held + "\n")
+    csv.writer(out, lineterminator="\n").writerows(r for r in n[1:] if not inside(r, ilat, ilon, GABON_ONLY))
+    return out.getvalue()
+
+
+def crop(raw_bytes: bytes, box: dict) -> tuple[str, int, int]:
     """CSV text of the rows inside the box (header kept), total rows, kept rows."""
     if raw_bytes[:2] == b"\x1f\x8b":
         raw_bytes = gzip.decompress(raw_bytes)
@@ -187,11 +242,7 @@ def crop(raw_bytes: bytes, box: dict, pad: float) -> tuple[str, int, int]:
     header = next(rows, None)
     if not header:
         raise Rejected("fichier vide")
-    try:
-        ilat = next(header.index(c) for c in LAT_COLS if c in header)
-        ilon = next(header.index(c) for c in LON_COLS if c in header)
-    except StopIteration:
-        raise Rejected(f"colonnes latitude/longitude introuvables : {header[:6]}") from None
+    ilat, ilon = lat_lon_columns(header)
     out = io.StringIO()
     w = csv.writer(out, lineterminator="\n")
     w.writerow(header)
@@ -200,12 +251,7 @@ def crop(raw_bytes: bytes, box: dict, pad: float) -> tuple[str, int, int]:
         if len(r) <= max(ilat, ilon):
             continue
         total += 1
-        try:
-            lat, lon = float(r[ilat]), float(r[ilon])
-        except ValueError:
-            continue
-        if (box["lat_min"] - pad <= lat <= box["lat_max"] + pad
-                and box["lon_min"] - pad <= lon <= box["lon_max"] + pad):
+        if inside(r, ilat, ilon, box):
             w.writerow(r)
             kept += 1
     if total == 0:
@@ -217,14 +263,18 @@ def ingest_file(src: Path, cfg: dict, raw: Path = RAW, delete: bool = True) -> d
     name = canonical(src.name)
     if not name:
         raise Rejected("nom de fichier non reconnu")
-    text, total, kept = crop(src.read_bytes(), cfg["box"], cfg["box_pad_deg"])
+    text, total, kept = crop(src.read_bytes(), cfg["box"])
     raw.mkdir(parents=True, exist_ok=True)
+    m = NAME.search(name)
     dest = raw / name
-    if name.endswith(".gz"):
-        with gzip.open(dest, "wt", newline="") as f:
-            f.write(text)
-    else:
-        dest.write_text(text)
+    for held in sorted(raw.glob(f"VNF_{m['sat']}_d{m['day']}_*")):  # same night already held, .gz or not
+        if NAME.match(held.name) and gabon_only(before := read_text(held)):
+            dest, text = held, add_outside_gabon(before, text)
+            break
+    data = text.encode("utf-8")
+    tmp = raw / f".tmp_{dest.name}"  # written aside, then swapped in: an interruption cannot damage a held file
+    tmp.write_bytes(gzip.compress(data) if dest.name.endswith(".gz") else data)
+    os.replace(tmp, dest)
     log = raw / "ingest_log.csv"
     new = not log.exists()
     with open(log, "a", newline="") as f:
@@ -234,7 +284,6 @@ def ingest_file(src: Path, cfg: dict, raw: Path = RAW, delete: bool = True) -> d
         w.writerow([name, total, kept, dt.datetime.now().isoformat(timespec="seconds"), src.name])
     if delete:
         src.unlink()
-    m = NAME.search(name)
     return {"key": f"{m['sat']}_{m['day']}", "name": name, "total": total, "kept": kept}
 
 
@@ -268,7 +317,7 @@ class Session:
             try:
                 r = ingest_file(p, self.cfg, self.raw)
                 with self.lock:
-                    self.done[r["key"]] = f"{r['kept']} détections Gabon / {r['total']}"
+                    self.done[r["key"]] = f"{r['kept']} détections gardées / {r['total']}"
                 print(f"  ok  {r['name']}: {r['kept']} rows kept of {r['total']}")
             except Rejected as e:
                 bad = p.with_name(p.name + ".rejete")
@@ -308,7 +357,7 @@ tr.done{background:#e8f6ea;color:#2e7d32} tr.skip{color:#aaa;text-decoration:lin
 tr.cur{outline:2px solid #0a66c2} code{font-size:13px} button.s{font-size:12px} .why{color:#777;font-size:12px}
 </style>
 <h1>Nightfire : __TITLE__</h1>
-<div class="sub">Un clic = un fichier. Le reste (vérification, découpe Gabon, rangement, suppression du fichier mondial)
+<div class="sub">Un clic = un fichier. Le reste (vérification, découpe Nigeria-Angola, rangement, suppression du fichier mondial)
 se fait tout seul dès que le téléchargement est fini. Raccourci : touche <b>Entrée</b> pour le suivant.</div>
 <div id="bar"><button id="next">Télécharger le suivant</button><span id="prog"></span>
 <button class="s" onclick="fetch('/quit',{method:'POST'}).then(()=>document.body.innerHTML='<h1>Session terminée</h1>')">Terminer</button></div>
@@ -405,6 +454,8 @@ def main(argv=None) -> int:
     ap.add_argument("--from", dest="start", type=dt.date.fromisoformat)
     ap.add_argument("--to", dest="end", type=dt.date.fromisoformat)
     ap.add_argument("--sats", nargs="+", choices=["npp", "j01", "j02"])
+    ap.add_argument("--widen", action="store_true",
+                    help="nights held with Gabon only (all, or --from/--to): adds the wider area, Gabon rows untouched")
     ap.add_argument("--max", type=int, default=0, help="at most this many files in the session (0 = all)")
     ap.add_argument("--downloads", type=Path, default=Path.home() / "Downloads")
     ap.add_argument("--ingest-only", action="store_true", help="process the VNF files already in Downloads, then exit")
@@ -422,6 +473,8 @@ def main(argv=None) -> int:
     today = dt.date.today()
     if a.targeted:
         plan, title = targeted_plan(cfg), "fenêtres autour des événements connus (ordre de priorité)"
+    elif a.widen:
+        plan, title = widen_plan(cfg, a.start, a.end, a.sats), "élargir les nuits qui n'ont que le Gabon"
     elif a.start:
         plan = range_plan(cfg, a.start, a.end or today - dt.timedelta(days=cfg["latency_days"]),
                           a.sats or cfg["satellites"])
