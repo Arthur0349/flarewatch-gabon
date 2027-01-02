@@ -91,3 +91,27 @@ mark 1 or 2 alone would therefore not prove the rule useless. Mark 3 rests on ab
 3. `PYTHONPATH=src:analysis python analysis/rule_v3_test.py` scores once and refuses a second run.
 
 Every night must be held or marked "Absent". The download page now marks a night absent by itself when EOG's file holds no detection.
+
+## Result: pass (scored once, 2 Jan 2027, 09:09 UTC)
+All 817 nights were held.
+
+| | Needed | rule-v3 |
+| --- | --- | --- |
+| Observable stops | 6 | 8 of 9 (BBLT was not) |
+| Caught | at least half | **7 of 8** |
+| Probability of doing as well by chance | under 5% | **under 0.01%** (1.4 expected) |
+| Drops on the compared flares, against rule-v2 | at most half | **0.38 times** (2.02 against 5.26 per 1,000 testable days) |
+
+- **By area:** Nigeria and Equatorial Guinea 5 of 6, Angola 1 of 1, Gabon 1 of 1.
+- **Reported only:** of the two stops that do not decide, one was caught.
+- **Most alarms still match nothing known:** 15 drop alarms on the scored fields, 7 matching a stop (47%), in a period picked because it is
+  full of stops. Expect a lower share in normal use. The other 8 were not investigated.
+- **The alarms come late.** They came about three to seven weeks after the stop began, one of them after it had ended. Several start
+  dates are only known to the month. Most of these stops were planned. The test shows that the rule sees stops, not that it sees them before
+  the market does.
+- **The chance test treats the stops as independent.** Abo and Usan overlap in time. Counted as one, the probability is still under 0.1%.
+
+As fixed above, rule-v3 goes on to a live trial beside rule-v2, with its own registration. Alarm dates are not published: they come from nightly VNF data.
+
+*This product was made utilizing VIIRS Nightfire (VNF) nightly data produced by the Earth Observation Group, Payne Institute for
+Public Policy, Colorado School of Mines.*
