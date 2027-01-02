@@ -23,6 +23,7 @@ SATS = {"j01": "N20"}                                                # one satel
 SCORE_FROM = FIRST + pd.Timedelta(days=147)                            # first day with a full window and baseline
 V40_FROM = pd.Timestamp("2025-12-08")
 SEAM = (V40_FROM, V40_FROM + pd.Timedelta(days=146))                   # alarms here compare v40 with some v30 nights
+WIDE_SINCE = pd.Timestamp("2027-01-02")                                 # the wider box was installed on 1 Jan 2027
 PRE, POST = 3, 21                                                      # days, as in nightly.score
 BOX = {"lat": (3.0, 6.0), "lon": (4.0, 8.6)}                           # Nigeria, same box as the earlier FIRMS test
 GABON = {"C28": "Dussafu", "C11": "Ezanga"}
@@ -39,11 +40,21 @@ def planned() -> set:
     return {(s, d) for s in SATS for d in pd.date_range(FIRST, LAST)}
 
 
+def fetched_wide(raw) -> set:
+    """Nights downloaded since the store covers West Africa (amendment 1): no row outside Gabon then means none existed."""
+    f = raw / "ingest_log.csv"
+    if not f.exists():
+        return set()
+    d = pd.read_csv(f)
+    d = d[pd.to_datetime(d.ingested_at) >= WIDE_SINCE]
+    return {(m["satellite"], m["night"]) for m in map(vnf.parse_name, d.file)}
+
+
 def check(raw=None) -> tuple[list, list, int]:
-    """(nights neither held nor marked absent, nights marked absent, files held with Gabon rows only)."""
+    """(nights neither held nor marked absent, nights marked absent, files that still need --widen)."""
     raw = raw or rule_v2.RAW
     codes = {v: k for k, v in SATS.items()}
-    held, narrow = set(), 0
+    held, narrow, wide = set(), 0, fetched_wide(raw)
     for p in sorted(raw.glob("VNF_*")):
         if not vnf.NAME.search(p.name):
             continue
@@ -52,6 +63,8 @@ def check(raw=None) -> tuple[list, list, int]:
         if key not in planned():
             continue
         held.add(key)
+        if (m["satellite"], m["night"]) in wide:
+            continue
         d = pd.read_csv(p, usecols=["Lat_GMTCO", "Lon_GMTCO"])
         narrow += not ((d.Lat_GMTCO > 2.9) | (d.Lat_GMTCO < -5.0) | (d.Lon_GMTCO < 7.0)).any()
     f = raw / "absent_on_eog.txt"

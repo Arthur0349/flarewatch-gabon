@@ -88,6 +88,11 @@ def test_check_and_reader_take_both_versions(tmp_path):
     (tmp_path / "absent_on_eog.txt").write_text("j01_20251206\n")
     missing, absent, narrow = b.check(tmp_path)
     assert len(missing) == len(b.planned()) - 3 and len(absent) == 1 and narrow == 1
+    log = "file,rows_global,rows_kept,ingested_at,source\nVNF_j01_d20260101_eog_v40.easy.csv,9,1,{},x\n"
+    (tmp_path / "ingest_log.csv").write_text(log.format("2026-12-04T10:00:00"))
+    assert b.check(tmp_path)[2] == 1                                                # stored with the old Gabon box
+    (tmp_path / "ingest_log.csv").write_text(log.format("2027-01-02T14:00:00"))
+    assert b.check(tmp_path)[2] == 0                                                # wide box: that night had nothing there
     s = pd.DataFrame({"site_id": [7], "lat": [5.0], "lon": [6.001]})
     assert b.load_ng(s, tmp_path).pass_id.tolist() == ["2025-08-15_N20"]
     assert b.load_ng(s, tmp_path, min_temp_k=1400).empty

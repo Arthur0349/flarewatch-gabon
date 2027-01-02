@@ -90,3 +90,12 @@ uses both satellites, so its false alarm rate can be higher than the one measure
 
 Every planned night must be held or marked "Absent". `python -m flarewatch.rule_v2` is not run between steps 1 and 4.
 The past nights also end the live rule's warm-up, as amendment 2 allows.
+
+## Amendment 1 (2 Jan 2027, files downloaded, nothing scored yet)
+1. **Readiness check only.** The check refused to start because 16 nights held no detection outside Gabon. It took them for
+   nights stored with the old Gabon box. Most had just been downloaded with the wider box and have nothing there. They are
+   now recognised from the download log. Such a night counts as not clear in Nigeria, so it cannot create an alarm there. The rule, events, chance
+   test and pass mark are unchanged.
+2. **Nights without data.** 28 of the 672 nights are marked absent. For 14 of them EOG has a file with no detection at all:
+   3-5, 11-13, 15-17 and 19-21 February, 20 March and 26 May 2026. Twelve fall inside Bonga's stop (1 Feb to 6 Mar 2026), which is
+   therefore harder to catch. No other satellite is added to make up for it.
