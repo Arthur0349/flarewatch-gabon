@@ -59,7 +59,8 @@ DEFAULTS = {
 # What was stored until 1 Jan 2027 (Gabon region plus 0.5 degree). A file with no row outside it is "Gabon only".
 GABON_ONLY = {"lon_min": 7.0, "lon_max": 15.1, "lat_min": -5.0, "lat_max": 2.9}
 VERSIONS = [  # (first night, version, file-name pattern); the archive is split by date, not by satellite
-    ("2025-12-01", "v40", "VNF_{sat}_d{day}_eog_v40.easy.csv"),
+    # v40 starts on 8 Dec 2025 (a 5 Dec file exists but is an empty test); v30 holds the first nights of December
+    ("2025-12-08", "v40", "VNF_{sat}_d{day}_eog_v40.easy.csv"),
     ("2018-06-01", "v30", "VNF_{sat}_d{day}_noaa_v30-ez.csv.gz"),
     ("2012-03-01", "v21", "VNF_{sat}_d{day}_noaa_v21.ez.csv.gz"),
 ]

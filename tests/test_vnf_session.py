@@ -43,6 +43,8 @@ def test_download_box_contains_the_gabon_region_and_the_old_crop(cfg):
 
 def test_file_names_follow_the_version_split_and_the_reader_accepts_them(cfg):
     cases = {dt.date(2026, 12, 1): "VNF_j01_d20261201_eog_v40.easy.csv",
+             dt.date(2025, 12, 8): "VNF_j01_d20251208_eog_v40.easy.csv",
+             dt.date(2025, 12, 7): "VNF_j01_d20251207_noaa_v30-ez.csv.gz",
              dt.date(2025, 8, 15): "VNF_j01_d20250815_noaa_v30-ez.csv.gz",
              dt.date(2014, 3, 15): "VNF_npp_d20140315_noaa_v21.ez.csv.gz"}  # S-NPP only before 2018
     for night, name in cases.items():

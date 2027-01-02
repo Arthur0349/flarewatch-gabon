@@ -1,0 +1,10 @@
+field,start,end,severity,date_basis,source
+Dussafu,2025-07-01,2025-09-30,full,quarter,"BW Energy Q3 2025 update: three weeks of planned maintenance, month not stated"
+Dussafu,2026-10-01,2026-10-31,full,month,"BW Energy Q3 2026 update: two-week maintenance in October 2026"
+Ezanga,2025-11-01,2025-12-31,major,month,"M&P 2025 activity: export pipeline problems cut output in November and December 2025"
+Yoho,2025-09-27,2025-10-25,full,exact,"Seplat 9M 2025 results: platform fire on 27 September 2025, offline until about September 2026 (end capped at 28 days)"
+Usan,2025-09-01,2025-10-31,major,month,"NUPRC monthly output: 69% of the field median in September 2025, 19% in October"
+Erha,2025-11-01,2025-12-31,full,month,"NNPC November 2025 report: planned maintenance; NUPRC output 80% then 16% of the median"
+Agbami,2025-11-01,2025-12-31,full,month,"NNPC November 2025 report: planned maintenance; NUPRC output 64% then 15% of the median"
+Bonga,2026-02-01,2026-03-06,full,exact,"Shell: planned maintenance from 1 February, restart 6 March 2026"
+Erha,2026-07-08,2026-07-31,major,approx,"Argus, 14 Sep 2026: loading buoy damaged on 8 July, no exports in July, output back in August"

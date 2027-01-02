@@ -23,7 +23,10 @@ outside static publications or an EOG-approved region (1f). So:
 | --- | --- | --- | --- |
 | v21 | 2012 to about 2018 | S-NPP | `VNF_npp_dYYYYMMDD_noaa_v21.ez.csv.gz` |
 | v30 | about 2018 to Dec 2025 | S-NPP, NOAA-20, NOAA-21 | `VNF_<sat>_dYYYYMMDD_noaa_v30-ez.csv.gz` |
-| v40 | Dec 2025 onwards | S-NPP, NOAA-20, NOAA-21 | `VNF_<sat>_dYYYYMMDD_eog_v40.easy.csv` |
+| v40 | 8 Dec 2025 onwards | S-NPP, NOAA-20, NOAA-21 | `VNF_<sat>_dYYYYMMDD_eog_v40.easy.csv` |
+
+v40's first usable night is 8 Dec 2025 (the 5 Dec file is an empty test); v30 covers the first days of December.
+The one scoring of rule-v2 on past nights is fixed in [NIGHTFIRE_BACKTEST.md](NIGHTFIRE_BACKTEST.md).
 
 The whole pre-registered test window (from 3 Dec 2026) falls in v40. A 2012 to 2026 history would join three
 versions, and each change of version can shift detection rates: the nights early in December 2025 that exist
