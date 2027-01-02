@@ -130,3 +130,19 @@ is the most likely outcome. That is why section 3 reports the secondary fields, 
    are at 1,133-1,396 K and decide 7 of 528 field-passes, none on the seven named fields.
 4. **Lead times of rule-v1 and rule-v2 are not comparable.** rule-v2's clock starts at the commit of the hash
    (amendment 2, point 4), after a manual download; rule-v1's at the daily run. The two are reported separately.
+
+### Amendment 4 (2 Jan 2027, before any prospective rule-v1 alarm): the "Etame" unit is M'Bya
+1. **Error.** Unit C01, registered as Etame (Vaalco), is M'Bya (Perenco). Evidence and effect on the historical
+   scores: [CORRECTION_ETAME.md](CORRECTION_ETAME.md). Found after the historical scores were known. At that date
+   rule-v1 had raised no prospective alarm; rule-v2 episodes had been committed as hashes (`rule_v2_commitments.csv`).
+2. **Nothing frozen changes.** Code, site catalog, unit names and thresholds of rule-v1 and rule-v2 stay as registered.
+   The log goes on writing "Etame" for C01, including the former Etame ship (C25) merged into it.
+3. **Scoring.** An alarm on C01 is an alarm on M'Bya: it is never matched with a Vaalco event. M'Bya joins the
+   secondary fields (section 3).
+4. **Primary fields** are now Dussafu and Ezanga. Etame is reported as "not observable": FIRMS sees its real sites on
+   1.7% of clear passes, and the frozen rules do not judge them as a unit of their own. Its stops are still collected by the quarterly
+   sweep, but a missed one does not count against the alarm. No field is added in its place.
+5. **Success criteria** (section 7, amendment 1) are unchanged and apply to the two remaining fields. This makes
+   "inconclusive" more likely still.
+6. **Both readings are published.** `analysis/prospective_report.py` prints the corrected score, used for the verdict, and the
+   score as first registered, for transparency.

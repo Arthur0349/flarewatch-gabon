@@ -13,7 +13,6 @@ def period(x):
 # Reported change 2024 -> 2025, from operator reports (see data/truth and docs/RESULTS_v2.md)
 REPORTED = {
     "Dussafu": "+20% output 2024->2025",
-    "Etame Marin platforms": "-9% output 2024->2025",
     "Ezanga": "-6% output, but M&P flaring +24%",
 }
 for prefix, truth in REPORTED.items():

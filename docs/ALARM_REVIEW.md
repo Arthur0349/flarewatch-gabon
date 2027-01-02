@@ -1,5 +1,8 @@
 # Review of the unexplained alarms (Dec 2026)
 
+> **Correction, 2 Jan 2027:** the unit called Etame (C01) is M'Bya, a Perenco field. The text below is kept as published, but its
+> verdicts on Etame alarms used Vaalco's news and do not stand. See [CORRECTION_ETAME.md](CORRECTION_ETAME.md).
+
 `rule-v1` raised 14 alarm episodes on Etame, Dussafu and Ezanga (2012-2026); 4 matched the v3 truth
 list, 10 did not. Each of the 10 was checked against operator filings and press for the 28-day window
 before the alarm. Rule for counting: an event only enters the truth list if it is documented

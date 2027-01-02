@@ -23,3 +23,11 @@ def test_current_status_takes_latest_review():
     r = pd.DataFrame({"unit": ["C01", "C01"], "kind": ["drop", "drop"], "first_alarm": ["2027-03-01"] * 2,
                       "status": ["unexplained", "confirmed"], "reviewed_on": ["2027-04-01", "2027-08-01"]})
     assert p.current_status(r).status.tolist() == ["confirmed"]
+
+
+def test_etame_correction():
+    """Amendment 4: C01 is M'Bya. It leaves the primary fields; the frozen alarm code and log keep its old name."""
+    from flarewatch import fields, nightly
+    assert "Etame" not in p.PRIMARY and "Etame" in p.REGISTERED
+    assert nightly.NAMES["C01"] == "Etame" and p.UNIT_NAMES["C01"] == "M'Bya"
+    assert fields.sites_for("M'Bya") == [1367, 1306, 1294, 1257] and fields.sites_for("Etame") == [1281]

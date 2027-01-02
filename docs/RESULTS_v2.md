@@ -7,9 +7,9 @@ Flares catch **big on/off events**, not production levels or moderate disruption
 | --- | --- | --- | --- |
 | Tortue (Dussafu) first oil, Sept 2018 | New flare | Site 1347 lights up Sept 2018 | Caught |
 | Etame production-ship removal, 2022 | Flare stops | Site 1281 dark from Oct 2022 | Caught |
-| Etame shut-in for FSO hook-up, late 2022 | Flares dim | All 4 C01 platforms weak or silent Sep-Dec 2022 | Caught |
+| Etame shut-in for FSO hook-up, late 2022 | Flares dim | C01 is M'Bya, not Etame ([correction](CORRECTION_ETAME.md)) | Withdrawn (was: Caught) |
 | Dussafu output +20%, 2025 vs 2024 | More flaring | Heat per clear pass +80% | Right direction |
-| Etame output -9%, 2025 vs 2024 | Less flaring | Heat per clear pass +24% | Wrong direction |
+| Etame output -9%, 2025 vs 2024 | Less flaring | Heat +24%, but on M'Bya ([correction](CORRECTION_ETAME.md)) | Withdrawn (was: Wrong direction) |
 | Ezanga pipeline problems, Nov-Dec 2025 (-15% q/q) | Flare dims | Same as Nov-Dec 2024 | Not caught |
 | Dussafu annual maintenance (3 weeks), Q3 2025 | Flare dims | Seen on 1 of 23 clear passes in Aug, 0 of 5 in Sep (vs ~50% Jun-Jul) | Caught, ~6 weeks before disclosure |
 | Dussafu well shut in (pump failure), most of Q3 2026 | Less flaring | Heat per clear pass 1.6 MW (Feb) down to 0.1 MW (Aug) | Right direction |

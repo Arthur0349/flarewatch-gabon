@@ -5,6 +5,9 @@ Compares rule-v1 with three null models (src/flarewatch/nulls.py): uniform rando
 test), same time of year, and dates with a similar number of clear passes. Each is run on three event lists:
 the v3 list (built before the alarm review), the reviewed list, and the reviewed list without the one event
 found after seeing its alarm (Hibiscus / Ruche, `found_via = after_alarm`).
+
+As published in Dec 2026: the unit called Etame here is M'Bya, so its score does not stand
+(docs/CORRECTION_ETAME.md; corrected score: analysis/etame_correction.py).
 """
 import sys
 
@@ -37,6 +40,7 @@ for name, t in lists.items():
                      "p": round((r.caught >= h).mean(), 4), "precision": f"{good}/{ne} ({good / max(ne, 1):.0%})",
                      "chance precision": f"{r.precision.mean():.0%}"})
 pd.set_option("display.width", 200)
+print("AS PUBLISHED: 'Etame' is M'Bya, see docs/CORRECTION_ETAME.md; corrected score: analysis/etame_correction.py")
 print(pd.DataFrame(rows).to_string(index=False))
 print("p is not corrected for the 4 window/threshold settings tried (multiply by 4 for a Bonferroni bound).")
 for f, start, alarm in nightly.score(truth, eps)[4]:

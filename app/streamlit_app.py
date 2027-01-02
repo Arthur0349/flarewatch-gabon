@@ -257,7 +257,7 @@ def site_status(field: str) -> str:
 
 def unit_of(field: str):
     r = conf.get(field)
-    return None if r is None else nightly.MERGE.get(r["complex"], r["complex"])
+    return None if r is None else r["complex"]
 
 
 def fmt_day(d) -> str:
@@ -347,7 +347,7 @@ if status:
         tiles.append(f"""
 <div class="tile {st_key.replace(' ', '-')}{' sel' if f['unit'] == sel_unit else ''}" style="--tone:{tone};--core:{core};--k:{k:.2f}">
   <div class="lamp"></div>
-  <div class="tname">{f['field']}</div>
+  <div class="tname">{prospective.UNIT_NAMES.get(f['unit'], f['field'])}</div>
   <div class="tstate" style="color:{tone}">{label}</div>
   <div class="tmeta">Seen on {f['seen_28d']} of {f['clear_passes_28d']} clear passes, last 28 days</div>
   <div class="tbar"><span style="width:{share * 100:.0f}%"></span></div>{v2_html}
@@ -496,8 +496,8 @@ with tab_field:
 <span><i style="background:#0E0E0E;border:1px solid {LINE};border-radius:2px"></i>No satellite pass</span>
 <span><i style="background:{ALARM};border-radius:1px;width:3px"></i>rule-v1 alarm</span></div>""", unsafe_allow_html=True)
     else:
-        st.markdown('<div class="note">No nightly FIRMS series for this site: it is not in the EOG catalog rule-v1 '
-                    'watches (sites found since 2024 are followed with Nightfire).</div>', unsafe_allow_html=True)
+        st.markdown('<div class="note">No nightly FIRMS series for this site: rule-v1 does not watch it as a unit of '
+                    'its own (sites found since 2024 are followed with Nightfire).</div>', unsafe_allow_html=True)
 
     eog = (monthly[monthly.site_id.isin(ids) & (monthly.clear_obs >= 2)]
            .groupby("date").mean_rh_mw.sum().reset_index(name="heat"))
@@ -551,14 +551,16 @@ with tab_log:
     log["review"] = [rev["status"].get((u, k, f), "not reviewed") for u, k, f in zip(log.unit, log.kind, log.first_alarm_s)]
     log["lead"] = [rev["lead_days"].get((u, k, f), np.nan) for u, k, f in zip(log.unit, log.kind, log.first_alarm_s)]
     log["evidence"] = [rev["evidence"].get((u, k, f), "") for u, k, f in zip(log.unit, log.kind, log.first_alarm_s)]
-    reviewed = log[log.review != "not reviewed"]
+    log["field"] = [f"{prospective.UNIT_NAMES[u]} (logged as {f})" if u in prospective.UNIT_NAMES else f
+                    for u, f in zip(log.unit, log.field)]
+    reviewed = log[(log.review != "not reviewed") & log.field.isin(prospective.PRIMARY)]
 
     k1, k2, k3, k4 = st.columns(4)
     for col, v, lab_ in ((k1, len(live_alarms), "live alarms since the rules were frozen"),
                       (k2, len(commits), "rule-v2 alarms committed as hashes"),
                       (k3, len(alerts) - len(live_alarms), "past alarms rebuilt by rule-v1 (2012-2026)"),
                       (k4, f"{int((reviewed.review == 'confirmed').sum())} of {len(reviewed)}",
-                       "reviewed past alarms on Etame, Dussafu, Ezanga confirmed by the operator")):
+                       "reviewed past alarms on Dussafu and Ezanga confirmed by the operator")):
         col.markdown(f'<div class="panel"><div class="stat">{v}</div><div class="stat-l">{lab_}</div></div>',
                      unsafe_allow_html=True)
     st.markdown(f"""<div class="panel" style="margin-top:.8rem">
@@ -602,10 +604,11 @@ with tab_log:
 with tab_record:
     st.markdown("#### What the history says")
     st.markdown(f"""<div class="panel note" style="color:{TEXT};font-size:.97rem;line-height:1.55">
-The alarm catches <b>long stops and start-ups</b>: on the 23 known stops since 2012 it caught 5, against about 1.3
-by chance (p = 0.006), and 36% of its alarms were right against 10% at random. It is <b>not a timing tool</b>: on the
-events whose dates are known to the day it does about as well as chance. Big flares (Etame, Dussafu) and stops of a
-week or more are where it works. Best case: Dussafu's maintenance shows as a dark flare in August 2025; BW Energy
+<b>Correction, 2 Jan 2027:</b> the four flares shown until now as Etame (Vaalco) are M'Bya (Perenco). Alarms on them were
+checked against the wrong company's news, so those hits are withdrawn (docs/CORRECTION_ETAME.md).<br>
+On the two fields that can be checked, Dussafu and Ezanga, the alarm caught 2 of 13 known stops and start-ups. One of the
+two was found only because the alarm pointed to it; without it, 1 of 12, which <b>luck could explain</b> (p = 0.15).
+The live test decides. Best case: Dussafu's maintenance shows as a dark flare in August 2025; BW Energy
 disclosed it on 15 October. The maintenance was planned, so the satellite dated it rather than discovered it.
 Flare heat does <b>not</b> track production levels: operators change how much gas they flare.</div>""",
                 unsafe_allow_html=True)
@@ -615,12 +618,12 @@ Flare heat does <b>not</b> track production levels: operators change how much ga
             return ""
         return f"{d / 7:.0f} weeks ahead" if d >= 7 else "none (operator first or same time)"
 
-    res = (events.query("scored").sort_values("date").assign(lead=lambda d: d.lead_days.map(lead_text))
+    res = (events[events.scored | events.result.eq("Withdrawn")].sort_values("date").assign(lead=lambda d: d.lead_days.map(lead_text))
            .rename(columns={"event": "Event", "satellite": "What the satellite showed", "result": "Result",
                             "lead": "Lead on the announcement"})[["Event", "What the satellite showed", "Result",
                                                                   "Lead on the announcement"]])
     tone = {"Caught": VERIFIED, "Probable": GLOW, "Right direction": "#9AD9C0", "Wrong direction": ALARM,
-            "Missed": ALARM, "Seen, no alarm": GLOW}
+            "Missed": ALARM, "Seen, no alarm": GLOW, "Withdrawn": SLATE}
     st.markdown(f"#### Scored events: {caught} of {scored} caught")
     st.dataframe(res.style.map(lambda v: f"color:{tone.get(v, '')};font-weight:600", subset=["Result"]),
                  hide_index=True, width="stretch",

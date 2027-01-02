@@ -2,7 +2,9 @@
 import pandas as pd
 from scipy.stats import beta
 
-PRIMARY = ("Etame", "Dussafu", "Ezanga")
+PRIMARY = ("Dussafu", "Ezanga")  # amendment 4: the unit registered as Etame (C01) is M'Bya
+REGISTERED = ("Etame", "Dussafu", "Ezanga")  # as first registered, still reported
+UNIT_NAMES = {"C01": "M'Bya"}  # shown instead of the name kept in the frozen log
 WINDOW = ("2026-12-03", "2028-12-02")
 CHANCE = 0.14  # same-season null precision, 2012-2026
 

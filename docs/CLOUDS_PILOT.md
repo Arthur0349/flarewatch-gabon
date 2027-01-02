@@ -1,5 +1,7 @@
 # Cloud pilot (31 Aug 2023 to 31 Dec 2026, NOAA-20)
 
+> **Correction, 2 Jan 2027:** the unit called Etame (C01) is M'Bya, a Perenco field. It was used below only as a steady flare.
+
 865 nights, 4 steady units (Etame, C02, Rabi, Diga5), 3408 unit-nights.
 
 ## How well each method separates nights the flare was seen from nights it was not

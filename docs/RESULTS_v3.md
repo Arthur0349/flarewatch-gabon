@@ -1,5 +1,8 @@
 # Results v3: is the alarm better than chance? (Dec 2026)
 
+> **Correction, 2 Jan 2027:** the unit called Etame (C01) is M'Bya, a Perenco field. The text below is kept as published, but its
+> Etame results and its overall scores do not stand. Corrected scores: [CORRECTION_ETAME.md](CORRECTION_ETAME.md).
+
 v1 and v2 scored events picked after the fact. v3 builds the truth list first, runs one fixed
 rule over every field and month, and compares the score with random dates.
 

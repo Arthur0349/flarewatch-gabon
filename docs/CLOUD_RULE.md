@@ -1,5 +1,8 @@
 # Cloud-aware alarm: fixed before it is scored (1 Jan 2027)
 
+> **Correction, 2 Jan 2027:** the unit called Etame (C01) is M'Bya, a Perenco field. The Etame event below could not be tested on it;
+> the rule's failure stands. See [CORRECTION_ETAME.md](CORRECTION_ETAME.md).
+
 Written before the alarm was run or scored on any event. Code: `analysis/cloud_rule.py`. Exploratory: the events are
 already known, and rule-v1 and rule-v2 do not change.
 

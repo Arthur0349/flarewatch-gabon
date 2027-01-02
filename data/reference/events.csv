@@ -5,9 +5,9 @@ Dussafu,2025-01-01,,"Dussafu output +20%, 2025",More flaring,Flare heat +80%,Rig
 Dussafu,2025-08-01,Maint. 2025,"Dussafu annual maintenance (3 weeks), Q3 2025",Flare dims,Flare almost dark Aug-Sep 2025 (seen on 1 of 23 clear passes in Aug),Caught,yes,2025-08,2025-10-15,BW Energy Q3 2025 operational update (15 Oct 2025)
 Dussafu,2026-07-01,,"Dussafu well shut in (pump failure), most of Q3 2026",Less flaring,Flare heat falls through summer 2026 (1.6 MW Feb to 0.1 MW Aug),Right direction,yes,,,BW Energy Q3 2026 operational update (15 Oct 2026); issue first flagged with Q2 2026 results
 Dussafu,2026-10-01,Maint. Oct 2026,"Dussafu maintenance moved to October 2026",Flare dims,No detection in Oct 2026 (only 5 clear passes); rule-v1 raised no alarm,"Seen, no alarm",yes,2026-10,2026-10-15,BW Energy Q3 2026 operational update (15 Oct 2026)
-Etame,2022-09-01,"Shut-in, switch to new FSO","Etame shut-in for new storage vessel, late 2022",Flares dim,All 4 platform flares go quiet,Caught,yes,,,
+Etame,2022-09-01,"Shut-in, switch to new FSO","Etame shut-in for new storage vessel, late 2022",Flares dim,"Withdrawn 2 Jan 2027: the 4 flares are M'Bya (Perenco), not Etame. Was scored Caught",Withdrawn,no,,,
 Etame,2022-10-01,,"Etame production ship removed, 2022",Flare stops,Flare goes dark for good,Caught,yes,,,
-Etame,2025-01-01,,"Etame output -9%, 2025",Less flaring,Flare heat +24%,Wrong direction,yes,,,
+Etame,2025-01-01,,"Etame output -9%, 2025",Less flaring,"Withdrawn 2 Jan 2027: the heat (+24%) is M'Bya's (Perenco), not Etame's. Was scored Wrong direction",Withdrawn,no,,,
 Ezanga,2020-04-01,Output cap (OPEC+ period),,,,,no,,,
 Ezanga,2025-11-01,Export pipeline problems,"Ezanga pipeline problems, Nov-Dec 2025",Flare dims,No change vs the year before,Missed,yes,,,
 Atora,2026-04-16,GNG first oil / Atora flare relit,"Grand N'Gongui (Assala) first oil, Apr 2026: Atora flare relit next month",New flare,"Atora flare dark Sep 2025-Apr 2026, relit May 2026 (0% to 21% of clear passes), fading from Sep",Probable,yes,2026-05,2026-04-16,"Assala press release, mid-Apr 2026 (World Oil, 16 Apr 2026)"

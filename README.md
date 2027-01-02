@@ -11,7 +11,9 @@ fields, identifies the fields on satellite imagery, and tests the flare signal a
 reported by the operators.
 
 
-> **Status (Dec 2026):** a nightly field-level alarm catches 5 of 23 documented stops and start-ups. How much better than chance depends on what "chance" means: p = 0.006 against random dates, p = 0.013 to 0.12 against random dates **in the same season**, because planned maintenance and false alarms both cluster in Aug-Nov ([RESULTS_v3](docs/RESULTS_v3.md), [review 4](docs/REVIEW_4.md)). Borderline evidence, not proof. One hit came before any public disclosure (Dussafu Q3 2025, alarm 61 days before BW Energy's update). Works on large flares and stops of a week or more, not on faint flares. Frozen as rule-v1 and running daily since 3 Dec 2026; the prospective test and its success criteria are fixed in advance in [PREREGISTRATION.md](docs/PREREGISTRATION.md).
+> **Correction (2 Jan 2027):** the four flares published as Etame (Vaalco) are **M'Bya (Perenco)**. The alarm was checked against the wrong company's news, so its Etame hits are withdrawn ([what went wrong and what changes](docs/CORRECTION_ETAME.md)).
+>
+> **Status (Jan 2027):** on the two fields that can be checked, Dussafu and Ezanga, the nightly alarm caught 2 of 13 documented stops and start-ups. One of the two was found only because the alarm pointed to it; without it, 1 of 12, which luck could explain (p = 0.15 against random dates in the same season). The published figure was 5 of 23. The remaining hit came before any public disclosure (Dussafu Q3 2025, alarm 61 days before BW Energy's update). Frozen as rule-v1 and running daily since 3 Dec 2026; the prospective test and its success criteria are fixed in advance in [PREREGISTRATION.md](docs/PREREGISTRATION.md), with this correction as amendment 4.
 
 ## Findings
 
@@ -21,9 +23,9 @@ Flares reveal **big on/off events**, not production levels or moderate disruptio
 | --- | --- | --- | --- |
 | Dussafu (BW Energy) first oil, Sept 2018 | A new flare appears that month | Caught |  |
 | Etame (Vaalco) production ship removed, 2022 | Its flare goes dark for good | Caught |  |
-| Etame shut-in to connect a new storage vessel, late 2022 | All 4 platform flares go quiet | Caught |  |
+| Etame shut-in to connect a new storage vessel, late 2022 | The 4 flares are M'Bya's, not Etame's | Withdrawn (was: Caught) |  |
 | Dussafu output +20%, 2025 | Flare heat +80% | Right direction |  |
-| Etame output -9%, 2025 | Flare heat +24% | Wrong direction |  |
+| Etame output -9%, 2025 | The heat measured was M'Bya's | Withdrawn (was: Wrong direction) |  |
 | Ezanga (Maurel & Prom) pipeline problems, Nov-Dec 2025 | No change | Missed |  |
 | Dussafu annual maintenance (3 weeks), Q3 2025 | Flare almost dark Aug-Sep (1 of 23 clear passes in Aug) | Caught | ~6 weeks (BW Energy disclosed it 15 Oct 2025) |
 | Dussafu well shut in (pump failure), Q3 2026 | Flare heat falls through the summer | Right direction | |
@@ -45,7 +47,8 @@ Two confidence levels are kept apart: is it an oil facility, and which field and
 
 | Field | Operator | How it was identified | Confidence (field) |
 | --- | --- | --- | --- |
-| Etame Marin platforms (C01) | Vaalco (probable) | Platform + flare structure seen at all 4 sites on Sentinel-2 | Medium |
+| M'Bya platforms (C01), first published as Etame | Perenco (World Bank list) | Platform at all 4 sites; World Bank flare list and two published field maps | Medium |
+| Etame Marin, former production ship (C25) | Vaalco | Flare dark since the ship left in October 2022 | Medium |
 | Dussafu, FPSO BW Adolo (C28) | BW Energy | Flare first appears the month of first oil | High |
 | Ezanga central production facility (C11) | Maurel & Prom | Map label "Centre de Production M&P" at the site | Medium |
 | Atora production facility (C19) | Assala / Gabon Oil Company | Operator maps | High |
@@ -145,7 +148,7 @@ them in `data/reference/events.csv`. Code and dashboard read both, nothing is ha
 
 ## Limits and next steps
 
-Small samples (3 scored fields, a few years each); cloud cover handled by proxy for FIRMS; operator scope
+Small samples (2 fields that can be scored, a few years each); cloud cover handled by proxy for FIRMS; operator scope
 and reporting bases differ. Nightfire nightly data (licensed Dec 2026) see our flares about 3 times as often as FIRMS on the same passes
 ([docs/NIGHTFIRE.md](docs/NIGHTFIRE.md)); a Nightfire rule-v2 is the next step. Then more fields, then the Niger Delta,
 where crude theft and illegal refining add a second signal.

@@ -1,5 +1,8 @@
 # VIIRS Nightfire: first look (Dec 2026)
 
+> **Correction, 2 Jan 2027:** the unit called Etame (C01) is M'Bya, a Perenco field. The "Etame" row below counts M'Bya's flares;
+> the comparison of the two sensors still holds. See [CORRECTION_ETAME.md](CORRECTION_ETAME.md).
+
 *This product was made utilizing VIIRS Nightfire (VNF) nightly data produced by the Earth Observation Group,
 Payne Institute for Public Policy, Colorado School of Mines.*
 
