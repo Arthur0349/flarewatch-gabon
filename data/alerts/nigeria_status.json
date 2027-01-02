@@ -1,71 +1,71 @@
 {
- "run": "2027-01-01",
- "data_until": "2026-12-31",
+ "run": "2027-01-02",
+ "data_until": "2027-01-02",
  "rule": "display only, no alarm",
  "fields": [
   {
    "field": "Agbami",
    "unit": "Agbami",
    "state": "normal",
-   "clear_passes_28d": 46,
-   "seen_28d": 28,
-   "usual_share": 0.656
+   "clear_passes_28d": 48,
+   "seen_28d": 30,
+   "usual_share": 0.653
   },
   {
    "field": "Erha",
    "unit": "Erha",
    "state": "normal",
-   "clear_passes_28d": 40,
-   "seen_28d": 24,
-   "usual_share": 0.609
+   "clear_passes_28d": 42,
+   "seen_28d": 26,
+   "usual_share": 0.596
   },
   {
    "field": "Bonga",
    "unit": "Bonga",
    "state": "too faint",
-   "clear_passes_28d": 47,
-   "seen_28d": 8,
-   "usual_share": 0.143
+   "clear_passes_28d": 49,
+   "seen_28d": 9,
+   "usual_share": 0.14
   },
   {
    "field": "Usan",
    "unit": "Usan",
    "state": "too faint",
-   "clear_passes_28d": 45,
+   "clear_passes_28d": 44,
    "seen_28d": 22,
-   "usual_share": 0.305
+   "usual_share": 0.299
   },
   {
    "field": "Abo",
    "unit": "Abo",
    "state": "normal",
-   "clear_passes_28d": 43,
-   "seen_28d": 38,
-   "usual_share": 0.766
+   "clear_passes_28d": 45,
+   "seen_28d": 40,
+   "usual_share": 0.771
   },
   {
    "field": "Yoho",
    "unit": "Yoho",
    "state": "too faint",
-   "clear_passes_28d": 47,
-   "seen_28d": 4,
+   "clear_passes_28d": 46,
+   "seen_28d": 5,
    "usual_share": 0.0
   },
   {
    "field": "Akpo",
    "unit": "Akpo",
    "state": "too faint",
-   "clear_passes_28d": 45,
-   "seen_28d": 16,
+   "clear_passes_28d": 44,
+   "seen_28d": 17,
    "usual_share": 0.01
   },
   {
    "field": "EA",
    "unit": "EA",
    "state": "too faint",
-   "clear_passes_28d": 47,
+   "clear_passes_28d": 49,
    "seen_28d": 1,
-   "usual_share": 0.118
+   "usual_share": 0.115
   }
  ]
 }
