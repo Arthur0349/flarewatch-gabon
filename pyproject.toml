@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "flarewatch"
 version = "0.3.0"
-description = "Satellite gas-flare monitoring of Gabon's oil fields: outage and start-up alarms for a commodity desk"
+description = "Gas flares of West Africa seen from space: named flares, dated field stops and tested outage alarms"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-app = ["streamlit>=1.35", "pydeck>=0.8"]
+app = ["streamlit>=1.50", "pydeck>=0.8"]
 osm = ["osmium>=3.7"]
 clouds = ["netCDF4>=1.6"]
 dev = ["pytest>=8", "ruff"]

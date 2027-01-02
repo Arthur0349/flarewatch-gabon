@@ -15,8 +15,11 @@ outside static publications or an EOG-approved region (1f). So:
   file has a VNF name or VNF column headers.
 - **Committed:** the reader (`src/flarewatch/vnf.py`), the comparison script (`analysis/vnf_compare.py`) and
   aggregate results such as the totals below.
-- **Asked of EOG (4 Dec 2026):** whether scripted download is covered, approval of Gabon as the region for the
+- **Asked of EOG (4 Dec 2026):** whether scripted download is covered, approval of the region for the
   public dashboard (1f iii), and whether alarm dates derived from nightly data may be published.
+- **Update, 2 Jan 2027:** EOG answered the author and allowed the reuse of the nightly data and alarm dates, and of the flare catalog behind the
+  West Africa map. This project publishes less than that: weekly totals and alarm dates for the scored fields, in `data/nightfire/`
+  (`analysis/export_nightfire.py`). Nightly files and detections still stay local, and downloads stay manual.
 
 ## Versions on the EOG server
 | Version | Period | Satellites | File used |
@@ -128,8 +131,9 @@ rule-v1's alarm, unchanged, run on Nightfire passes and the cleaned catalog: `py
 after each download session. Fixed on 5 Dec 2026 (amendment 2 of [PREREGISTRATION.md](PREREGISTRATION.md)).
 On the 54 files of 5 Dec 2026, detection rates on clear passes are 0.42 to 0.80 for the seven named fields
 (Ezanga 0.42 against 0.28 in FIRMS), so all seven can be judged for drops once warmed up: each field needs
-20 clear passes in its 120-day baseline. The episode log stays local (licence); only salted SHA-256 hashes of
+20 clear passes in its 120-day baseline. The episode log stays local; only salted SHA-256 hashes of
 new episodes are committed (`data/alerts/rule_v2_commitments.csv`), which timestamps them without revealing them.
+Since 2 Jan 2027 the alarms and their salts can be published in `data/nightfire/live_alarms.csv`, where anyone can check them against the hashes.
 
 ## Run it
 Put VNF easy files in `data/raw/vnf/`, then `PYTHONPATH=src python analysis/vnf_compare.py`.

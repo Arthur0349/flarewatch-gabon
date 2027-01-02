@@ -6,6 +6,8 @@ data/raw/*
 data/processed/*
 !data/processed/night_site_detections.csv.gz
 !data/processed/night_passes.csv.gz
+!data/processed/nigeria_detections.csv.gz
+!data/processed/nigeria_recent.csv
 data/alerts/new_alerts.md
 *.egg-info/
 

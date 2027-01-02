@@ -146,3 +146,8 @@ is the most likely outcome. That is why section 3 reports the secondary fields, 
    "inconclusive" more likely still.
 6. **Both readings are published.** `analysis/prospective_report.py` prints the corrected score, used for the verdict, and the
    score as first registered, for transparency.
+
+### Amendment 5 (2 Jan 2027): rule-v2 alarms are published
+EOG agreed that alarm dates may be published (amendment 2, point 5). rule-v2's logged alarms are therefore published with their salts in
+`data/nightfire/live_alarms.csv`, and each can be checked against the hash committed earlier. Rule, log, lead-time clock (the commit of the hash)
+and scoring do not change.

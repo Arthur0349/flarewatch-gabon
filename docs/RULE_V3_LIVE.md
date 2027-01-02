@@ -20,6 +20,9 @@ It runs beside rule-v1 and rule-v2 and changes nothing for them ([PREREGISTRATIO
 Alarm dates come from nightly VNF data, so the log stays local. For each new alarm, `data/alerts/rule_v3_commitments.csv` receives
 SHA-256(salt | rule | unit | kind | first alarm). The commit date is the date of the alarm for any claim of being early.
 
+*Added 2 Jan 2027, before any live night:* EOG has agreed that alarm dates may be published. Alarms on the ten scored fields are now also published
+with their salts in `data/nightfire/live_alarms.csv`; alarms on other flares stay hashes, with their number given. Rule, scoring and clock do not change.
+
 ## What counts as a stop
 Searched every quarter for all ten fields, whether or not an alarm was raised:
 - **Nigeria:** a month with output at or below 60% of the median of the six months before it. Months in a row are one stop. The window is

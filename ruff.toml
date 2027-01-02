@@ -1,3 +1,5 @@
 line-length = 165
 [lint]
 select = ["E", "F", "I"]
+[lint.per-file-ignores]
+"app/views/*" = ["E501"]   # pages are mostly prose

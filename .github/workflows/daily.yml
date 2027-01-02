@@ -21,6 +21,12 @@ jobs:
         env:
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
         run: python -m flarewatch.live
+      - name: Nigerian fields, display only   # a failure here must never stop rule-v1's log
+        if: always()
+        continue-on-error: true
+        env:
+          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+        run: python -m flarewatch.regional
       - name: Commit data and alerts
         run: |
           git config user.name "flarewatch-bot"

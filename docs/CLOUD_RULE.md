@@ -59,3 +59,19 @@ beside the others.
 ## Known weaknesses
 - The weights come from NOAA-20 over the same period, with Etame among the four steady fields. This can favour the rule a little.
 - Suomi NPP is assumed to follow the same curve.
+
+## Result (2 Jan 2027): failed, dropped
+Scored once, on the data of commit 6f281e7, with the rule published in commit 0317a1b.
+
+| Jan 2024 to Dec 2026 | Cloud-aware | rule-v1 as it runs | rule-v1, same two satellites |
+| --- | --- | --- | --- |
+| Events caught, of 5 | 0 | 1 (Dussafu 2025) | 1 (Dussafu 2025) |
+| Alarms on the three fields | 3 | 2 | 7 |
+| Alarms matching no event | 3 | 1 | 6 |
+| Caught by luck, random dates | 0.19 | 0.39 (p = 0.33) | 0.68 (p = 0.54) |
+
+- The decision fixed above applies: dropped, with nothing tuned.
+- The same-season chance test gave 0.00 for all three. With so few alarms it has nothing to land on, so its p-values mean nothing here.
+- One deviation, made before any score was seen: the code also asked for 20 Suomi NPP nights in every month, a condition not written above. July 2024
+  has 19, so that check was lowered to 19. Every month has at least 28 nights of cloud data overall, so the written condition is met.
+- The three fields include M'Bya, then called Etame (see the correction at the top).
