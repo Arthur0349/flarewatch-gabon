@@ -339,5 +339,7 @@ ATTRIBUTION = (
 
 def footer():
     html(f"""<div class="author">Built by <b>Arthur Lesbaudy</b>.
-<a href="{LINKEDIN}" target="_blank">LinkedIn</a> <a href="{GITHUB}" target="_blank">Code and data on GitHub</a><br>{ATTRIBUTION}
+<a href="{LINKEDIN}" target="_blank">LinkedIn</a> <a href="{GITHUB}" target="_blank">Code and data on GitHub</a><br>
+Beta: the use of Nightfire data is under review with the Earth Observation Group.
+{ATTRIBUTION}
 Flaring volumes: World Bank, CC BY 4.0. Contains modified Copernicus Sentinel data 2024-2026.</div>""")

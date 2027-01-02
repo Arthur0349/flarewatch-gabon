@@ -13,9 +13,9 @@ SRC = [
         "Earth Observation Group, Colorado School of Mines",
         "April 2022 to June 2024, February 2025 onwards",
         "rule-v2, rule-v3",
-        "Weekly totals and alarms shown with permission; nightly files not shared",
+        "Beta, under review with EOG: weekly totals and alarms only, nightly files not shared",
     ),
-    ("VIIRS Nightfire flare catalog", "Earth Observation Group", "2012 to 2024", "Flare positions, heat in Gabon", "Shown with permission"),
+    ("VIIRS Nightfire flare catalog", "Earth Observation Group", "2012 to 2024", "Flare positions, heat in Gabon", "Non-commercial use with credit; under review with EOG"),
     (
         "Flaring volumes by flare and country",
         "World Bank, Global Flaring and Methane Reduction",

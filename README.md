@@ -89,8 +89,8 @@ them in `data/reference/events.csv`. Code and dashboard read both, nothing is ha
 ## Data sources and credits
 
 - **VIIRS Nightfire:** *This product was made utilizing VIIRS Nightfire (VNF) nightly data produced by the Earth Observation Group, Payne Institute
-  for Public Policy, Colorado School of Mines.* Flare positions come from EOG's multiyear catalogs. Both are reused with EOG's agreement; nightly
-  files are not redistributed ([docs/NIGHTFIRE.md](docs/NIGHTFIRE.md)). Elvidge et al., 2013, *Remote Sensing* 5(9); 2016, *Energies* 9(1).
+  for Public Policy, Colorado School of Mines.* Flare positions come from EOG's multiyear catalogs. This is a beta:
+  what may be published is under review with EOG, and anything they object to will be removed. Nightly files are not redistributed ([docs/NIGHTFIRE.md](docs/NIGHTFIRE.md)). Elvidge et al., 2013, *Remote Sensing* 5(9); 2016, *Energies* 9(1).
 - **NASA FIRMS** VIIRS active fire detections (S-NPP, NOAA-20, NOAA-21).
 - **World Bank, Global Flaring and Methane Reduction Partnership:** flaring volumes by flare, 2012-2025 (CC BY 4.0).
 - **Nigerian output:** Nigerian Upstream Petroleum Regulatory Commission (NUPRC) monthly files, through the copy by

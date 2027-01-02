@@ -148,6 +148,7 @@ is the most likely outcome. That is why section 3 reports the secondary fields, 
    score as first registered, for transparency.
 
 ### Amendment 5 (2 Jan 2027): rule-v2 alarms are published
-EOG agreed that alarm dates may be published (amendment 2, point 5). rule-v2's logged alarms are therefore published with their salts in
+Correction, same day: this amendment first said that EOG had agreed (amendment 2, point 5). That is not confirmed in writing, and EOG has been asked again.
+Meanwhile rule-v2's logged alarms are published, as a beta that will be removed if EOG asks, with their salts in
 `data/nightfire/live_alarms.csv`, and each can be checked against the hash committed earlier. Rule, log, lead-time clock (the commit of the hash)
 and scoring do not change.

@@ -2,7 +2,7 @@
 
     PYTHONPATH=src:analysis python analysis/export_nightfire.py          # after each download session
 
-EOG allowed this reuse (docs/NIGHTFIRE.md). Nightly files and detections still stay local. What becomes public, in data/nightfire/:
+Publication is under review with EOG (docs/NIGHTFIRE.md). Nightly files and detections still stay local. What becomes public, in data/nightfire/:
   weekly.csv       per scored field and week: clear passes, passes with the flare seen. NOAA-20, 1,400 K and above, rule-v3's own reading.
   past_alarms.csv  drop alarms of the two tests on past nights, with the documented stop each one matches, if any. Written once.
   live_alarms.csv  rule-v2 alarms in Gabon and rule-v3 alarms on its ten scored fields, each with its salt: anyone can recompute

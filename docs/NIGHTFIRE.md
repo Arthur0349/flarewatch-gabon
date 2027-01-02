@@ -17,8 +17,9 @@ outside static publications or an EOG-approved region (1f). So:
   aggregate results such as the totals below.
 - **Asked of EOG (4 Dec 2026):** whether scripted download is covered, approval of the region for the
   public dashboard (1f iii), and whether alarm dates derived from nightly data may be published.
-- **Update, 2 Jan 2027:** EOG answered the author and allowed the reuse of the nightly data and alarm dates, and of the flare catalog behind the
-  West Africa map. This project publishes less than that: weekly totals and alarm dates for the scored fields, in `data/nightfire/`
+- **Status, 2 Jan 2027: waiting for EOG's written confirmation.** An earlier version of this page said that EOG had agreed; that answer
+  could not be found, so the statement is withdrawn and the question has been put to EOG again. The dashboard is a beta until they reply.
+  It shows weekly totals and alarm dates for the scored fields, in `data/nightfire/`, which will be removed if EOG asks
   (`analysis/export_nightfire.py`). Nightly files and detections still stay local, and downloads stay manual.
 
 ## Versions on the EOG server
@@ -133,7 +134,7 @@ On the 54 files of 5 Dec 2026, detection rates on clear passes are 0.42 to 0.80 
 (Ezanga 0.42 against 0.28 in FIRMS), so all seven can be judged for drops once warmed up: each field needs
 20 clear passes in its 120-day baseline. The episode log stays local; only salted SHA-256 hashes of
 new episodes are committed (`data/alerts/rule_v2_commitments.csv`), which timestamps them without revealing them.
-Since 2 Jan 2027 the alarms and their salts can be published in `data/nightfire/live_alarms.csv`, where anyone can check them against the hashes.
+Since 2 Jan 2027 the alarms and their salts are in `data/nightfire/live_alarms.csv` (beta, under review with EOG, see the licence section), where anyone can check them against the hashes.
 
 ## Run it
 Put VNF easy files in `data/raw/vnf/`, then `PYTHONPATH=src python analysis/vnf_compare.py`.
