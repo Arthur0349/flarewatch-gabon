@@ -181,6 +181,10 @@ class Rejected(Exception):
     pass
 
 
+class NoDetection(Rejected):
+    """A complete file with a header and no row: EOG has nothing for that night."""
+
+
 def canonical(name: str) -> str | None:
     """'VNF_j01_d20261201_eog_v40.easy (1).csv' and Safari's un-gzipped copies map back to the EOG name."""
     clean = re.sub(r"\s*\(\d+\)", "", name).replace(" ", "")
@@ -256,7 +260,7 @@ def crop(raw_bytes: bytes, box: dict) -> tuple[str, int, int]:
             w.writerow(r)
             kept += 1
     if total == 0:
-        raise Rejected("aucune détection dans le fichier : téléchargement incomplet ?")
+        raise NoDetection("aucune détection dans le fichier EOG")
     return out.getvalue(), total, kept
 
 
@@ -320,6 +324,11 @@ class Session:
                 with self.lock:
                     self.done[r["key"]] = f"{r['kept']} détections gardées / {r['total']}"
                 print(f"  ok  {r['name']}: {r['kept']} rows kept of {r['total']}")
+            except NoDetection as e:  # some past nights: marked absent, or the page would wait for the file for ever
+                m = NAME.search(canonical(p.name))
+                self.skip(f"{m['sat']}_{m['day']}")
+                p.unlink()
+                print(f"  --  {p.name}: {e}, marked absent")
             except Rejected as e:
                 bad = p.with_name(p.name + ".rejete")
                 p.rename(bad)

@@ -160,6 +160,16 @@ def test_session_waits_for_a_stable_size_then_ingests_and_reports(tmp_path, cfg)
     assert "npp_20261201" in vs.have(raw, dt.date(2026, 12, 9))
 
 
+def test_a_night_without_detection_is_marked_absent_not_asked_again(tmp_path, cfg):
+    dl, raw = tmp_path / "dl", tmp_path / "raw"
+    dl.mkdir()
+    s = vs.Session([vs.item("j01", dt.date(2022, 12, 1), cfg)], cfg, dl, raw)
+    f = dl / "VNF_j01_d20221201_noaa_v30-ez.csv.gz"
+    f.write_text(HEADER)
+    s.scan(), s.scan()
+    assert s.status() == {"done": {}, "skipped": ["j01_20221201"], "errors": []} and not f.exists()
+
+
 def test_local_page_serves_status_and_never_calls_eog(tmp_path, cfg, monkeypatch):
     cfg = dict(cfg, port=18765)
     s = vs.Session([vs.item("j01", dt.date(2026, 12, 1), cfg)], cfg, tmp_path, tmp_path / "raw")

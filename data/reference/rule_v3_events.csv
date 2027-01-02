@@ -1,0 +1,12 @@
+area,field,start,end,role,date_basis,source
+Nigeria,Zafiro,2022-09-15,2022-10-13,scored,days,"Water in the production ship, reported 16 Sep 2022, output from 45,000 to 15,000 b/d by November and no full return. Window: first 28 days. https://www.energyvoice.com/?p=445015"
+Nigeria,Agbami,2022-12-01,2022-12-31,scored,month,"Planned maintenance, Q4 2022 (Africa Oil annual report 2022). Month from regulator output: 38% of usual"
+Nigeria,Abo,2023-04-01,2023-05-31,scored,month,"Regulator output 24% of usual in April 2023, zero from May to July. Window: first two months. Maintenance named by https://nairametrics.com/2023/08/19/nigeria-lost-165000-bpd-from-outages-between-january-to-may-2023-report/"
+Nigeria,Usan,2023-04-17,2023-05-31,scored,month,"ExxonMobil force majeure 17-27 Apr 2023 (S&P Global, 27 Apr 2023), then regulator output 12% of usual in May"
+Nigeria,EA,2024-02-01,2024-03-31,scored,month,"Regulator output zero in February and March 2024. Cause not found"
+Nigeria,Akpo,2024-03-15,2024-04-15,scored,days,"One month of planned maintenance, restart in mid-April (Africa Oil Q2 2024 results). Start inferred from the length"
+Angola,Dalia,2023-02-20,2023-03-23,scored,day,"Planned maintenance, ANPG newsletter no. 27"
+Angola,BBLT,2023-03-03,2023-04-08,scored,day,"Planned maintenance, ANPG newsletter no. 27"
+Gabon,Dussafu,2024-05-10,2024-06-10,scored,days,"21 days of planned maintenance, BW Energy Q2 2024 (outage_truth.csv)"
+Gabon,Etame,2022-09-26,2022-10-18,info,day,"Production ship replaced (outage_truth.csv). Already known to go dark in FIRMS, so it does not decide"
+Gabon,Dussafu,2023-02-01,2023-02-28,info,month,"Planned maintenance (outage_truth.csv). Found by looking into a rule-v1 alarm, so it does not decide"
