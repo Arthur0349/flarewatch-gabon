@@ -90,7 +90,7 @@ def read_box(path) -> pd.DataFrame:
     meta = vnf.parse_name(path)
     c = {k: v[1 if meta["version"] >= 40 else 0] for k, v in vnf.COLUMNS.items() if k in ("lat", "lon", "temp_k")}
     d = pd.read_csv(path, usecols=list(c.values()), low_memory=False).rename(columns={v: k for k, v in c.items()})
-    d = d.apply(pd.to_numeric, errors="coerce").replace(vnf.FILL, np.nan)
+    d = d.apply(pd.to_numeric, errors="coerce").astype(float).replace(vnf.FILL, np.nan)  # float: a file can be empty
     d = d[d.lat.between(*BOX["lat"]) & d.lon.between(*BOX["lon"])]
     return d.assign(date=meta["night"], pass_id=f"{meta['night']:%Y-%m-%d}_{meta['satellite']}")
 

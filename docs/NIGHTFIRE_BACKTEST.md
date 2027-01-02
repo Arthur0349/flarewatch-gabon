@@ -99,3 +99,7 @@ The past nights also end the live rule's warm-up, as amendment 2 allows.
 2. **Nights without data.** 28 of the 672 nights are marked absent. For 14 of them EOG has a file with no detection at all:
    3-5, 11-13, 15-17 and 19-21 February, 20 March and 26 May 2026. Twelve fall inside Bonga's stop (1 Feb to 6 Mar 2026), which is
    therefore harder to catch. No other satellite is added to make up for it.
+
+## Amendment 2 (2 Jan 2027, still nothing scored)
+The first scoring run stopped with an error while reading the Nigerian detections, before any result was computed or shown: the
+reader could not handle a file without detections. Fixed in the reader, with a test. Nothing else changed.

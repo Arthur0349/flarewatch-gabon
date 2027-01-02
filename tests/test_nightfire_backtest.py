@@ -96,3 +96,12 @@ def test_check_and_reader_take_both_versions(tmp_path):
     s = pd.DataFrame({"site_id": [7], "lat": [5.0], "lon": [6.001]})
     assert b.load_ng(s, tmp_path).pass_id.tolist() == ["2025-08-15_N20"]
     assert b.load_ng(s, tmp_path, min_temp_k=1400).empty
+
+
+def test_an_empty_file_does_not_break_the_reader(tmp_path):
+    head = "Lat_GMTCO,Lon_GMTCO,Date_Mscan,Temp_primary,RH_primary,Cloud_Mask_Fixed,id_iremitter\n"
+    (tmp_path / "VNF_j01_d20260206_eog_v40.easy.csv").write_text(head)
+    (tmp_path / "VNF_j01_d20260207_eog_v40.easy.csv").write_text(head + "5.0,6.0,x,1700,1,0,\n")
+    s = pd.DataFrame({"site_id": [7], "lat": [5.0], "lon": [6.001]})
+    for k in (None, 1400):
+        assert b.load_ng(s, tmp_path, min_temp_k=k).pass_id.tolist() == ["2026-02-07_N20"]
