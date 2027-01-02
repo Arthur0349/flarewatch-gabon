@@ -103,3 +103,26 @@ The past nights also end the live rule's warm-up, as amendment 2 allows.
 ## Amendment 2 (2 Jan 2027, still nothing scored)
 The first scoring run stopped with an error while reading the Nigerian detections, before any result was computed or shown: the
 reader could not handle a file without detections. Fixed in the reader, with a test. Nothing else changed.
+
+## Result: fail (scored once, 2 Jan 2027, 08:08 UTC)
+| | Needed | rule-v2 |
+| --- | --- | --- |
+| Observable events | 6 | 8 of 9 (Bonga was not) |
+| Caught | at least half | **5 of 8** |
+| Probability of doing as well by chance | under 5% | **2.7%** (2.1 expected) |
+| Drop alarms matching an event | at least 30% | **5 of 17 (29%)** |
+
+- **The third condition is missed by one alarm, so the test fails.** rule-v2 does not go live in Nigeria. It goes on unchanged in
+  Gabon.
+- **No better than the free data:** rule-v1 on FIRMS also catches 5 of the nine events, with 10 drop alarms instead of 17.
+- **By country:** Nigeria 4 caught of 5 observable, 13 alarms. Gabon 1 of 3, 4 alarms.
+- **Version change:** the other flares dropped at 1.07 times their usual rate around it, well under the limit of 2.
+- **1,400 K variant, for information only:** 5 of 7 caught, 6 of 17 alarms matching (35%). It would have passed, but it was
+  declared beforehand as information, so it does not change the verdict.
+
+Seen afterwards, so an idea and not a finding: 9 of the 12 unmatched alarms start between mid-May and the end of August 2026.
+Cloud in the Nigerian rainy season is a possible cause. It was not tested, and those alarms were not checked against output figures.
+Alarm dates are not published: they come from nightly VNF data.
+
+*This product was made utilizing VIIRS Nightfire (VNF) nightly data produced by the Earth Observation Group, Payne Institute for
+Public Policy, Colorado School of Mines.*
